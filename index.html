@@ -3054,9 +3054,6 @@
                   <strong>Format:</strong> Hall Ticket: <code class="font-mono text-indigo-700 font-bold bg-white px-1 border rounded">2606A01</code> | Password: DOB as <code class="font-mono text-emerald-700 font-bold bg-white px-1 border rounded">DDMMYYYY</code>
                 </p>
                 <div class="flex items-center gap-2 self-end sm:self-auto">
-                  <button type="button" onclick="fillDemoResultCredentials('exam')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3 py-2 rounded-lg transition flex items-center gap-1 cursor-pointer">
-                    <i class="fa-solid fa-wand-magic-sparkles text-indigo-500"></i> Try Demo
-                  </button>
                   <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2 text-xs rounded-lg shadow-sm transition flex items-center gap-1.5 cursor-pointer">
                     <i class="fa-solid fa-magnifying-glass"></i> <span>Get Result</span>
                   </button>
@@ -3136,9 +3133,6 @@
                 <strong>Format:</strong> Hall Ticket: <code class="font-mono text-indigo-700 font-bold bg-white px-1 border rounded">2606A01</code> | Password: DOB as <code class="font-mono text-emerald-700 font-bold bg-white px-1 border rounded">DDMMYYYY</code> (e.g. 01012014)
               </p>
               <div class="flex items-center gap-2 self-end sm:self-auto">
-                <button type="button" onclick="fillDemoResultCredentials('portal')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3 py-2 rounded-lg transition flex items-center gap-1 cursor-pointer">
-                  <i class="fa-solid fa-wand-magic-sparkles text-indigo-500"></i> Try Demo
-                </button>
                 <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2 text-xs rounded-lg shadow-sm transition flex items-center gap-1.5 cursor-pointer">
                   <i class="fa-solid fa-magnifying-glass"></i> <span>Get Result</span>
                 </button>
@@ -17065,27 +17059,6 @@ var currentTimetableClass = 'Class 10';
 
       container.classList.remove('hidden');
       container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    // Automatically fills a sample student's credentials for convenient testing
-    function fillDemoResultCredentials(mode) {
-      var isPortal = (mode === 'portal');
-      var sampleStudent = studentList[0];
-      if (!sampleStudent) return;
-
-      var htNo = generateHallTicketNumber(sampleStudent);
-      var dobRaw = sampleStudent.dob || '02/02/2014';
-      var cleanDob = normalizeDobToDDMMYYYY(dobRaw);
-
-      var htInput = document.getElementById(isPortal ? 'portal-res-ht' : 'exam-res-ht');
-      var dobInput = document.getElementById(isPortal ? 'portal-res-dob' : 'exam-res-dob');
-      var examSelect = document.getElementById(isPortal ? 'portal-res-exam' : 'exam-res-exam');
-
-      if (htInput) htInput.value = htNo;
-      if (dobInput) dobInput.value = cleanDob;
-      if (examSelect) examSelect.value = 'SA-1';
-
-      checkAndDisplayResult(mode);
     }
 
     // Toggle password visibility for DOB password input
