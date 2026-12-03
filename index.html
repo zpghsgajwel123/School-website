@@ -749,7 +749,7 @@
         <a href="#emagazine" onclick="switchTab('emagazine')" id="nav-emagazine" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
           <i class="fa-solid fa-book-open-reader w-5 text-center text-purple-600"></i>
           <span data-en="E-Magazine: 'Sankalp'" data-te="ఈ-మ్యాగజైన్: 'సంకల్ప్'">E-Magazine: 'Sankalp'</span>
-          <span class="ml-auto text-[10px] bg-purple-100 text-purple-800 font-bold px-1.5 py-0.5 rounded-full border border-purple-200">New</span>
+          <span id="nav-emag-count-badge" class="ml-auto text-[10px] bg-purple-100 text-purple-800 font-bold px-1.5 py-0.5 rounded-full border border-purple-200">7 Articles</span>
         </a>
         <a href="#holidays" onclick="switchTab('holidays')" id="nav-holidays" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
           <i class="fa-solid fa-umbrella-beach w-5 text-center"></i>
@@ -786,7 +786,7 @@
         </div>
         <div>
           <div class="text-xs font-bold text-slate-800" data-en="E-Magazine: 'Sankalp'" data-te="ఈ-మ్యాగజైన్: 'సంకల్ప్'">E-Magazine: 'Sankalp'</div>
-          <div class="text-[10px] text-purple-700 font-medium">The Echoes of ZPGHS Gajwel</div>
+          <div class="text-[10px] text-purple-700 font-medium">The Echoes of ZPGHS Gajwel • <span id="sidebar-emag-count" class="font-bold">7 Articles</span></div>
         </div>
         <button type="button" onclick="switchTab('emagazine')" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-1.5 px-2 rounded-lg text-xs transition flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer">
           <i class="fa-solid fa-book-open text-[11px]"></i> <span data-en="Read E-Magazine" data-te="ఈ-మ్యాగజైన్ చదవండి">Read E-Magazine</span>
@@ -3367,7 +3367,7 @@
 
               <!-- CTA Buttons -->
               <div class="pt-2 flex items-center justify-center lg:justify-start gap-3 flex-wrap">
-                <button type="button" onclick="openEmagazineReaderModal(1)" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition flex items-center gap-2 shadow-lg cursor-pointer">
+                <button type="button" onclick="openEmagazineReaderModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition flex items-center gap-2 shadow-lg cursor-pointer">
                   <i class="fa-solid fa-book-open"></i> <span>Read Online Issue</span>
                 </button>
                 <button type="button" onclick="downloadEmagazineIssue()" class="bg-white/15 hover:bg-white/25 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition flex items-center gap-2 border border-white/30 cursor-pointer">
@@ -6151,8 +6151,8 @@
         <i class="fa-solid fa-xmark text-xl"></i>
       </button>
 
-      <div class="border-b border-slate-200 pb-3 flex items-center justify-between pr-8">
-        <div class="flex items-center gap-2">
+      <div class="border-b border-slate-200 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 pr-8">
+        <div class="flex items-center gap-2 flex-wrap">
           <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-900 border border-purple-200" id="emag-reader-category">
             Editorial
           </span>
@@ -6163,6 +6163,10 @@
           </div>
           <span class="text-xs text-slate-500 font-medium" id="emag-reader-issue">Sankalp: The Echoes of ZPGHS Gajwel</span>
           <span class="text-[10px] bg-amber-100 text-amber-900 font-black px-2 py-0.5 rounded border border-amber-300">Present Year: 2026-27</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="emag-reader-position" class="text-[11px] font-bold text-purple-800 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded-md whitespace-nowrap">Article 1 of 7</span>
+          <select id="emag-reader-jump-select" onchange="jumpEmagazineReaderTo(this.value)" class="max-w-[200px] border border-slate-300 rounded-lg px-2 py-1 text-[11px] font-semibold text-slate-700 bg-white outline-none focus:ring-2 focus:ring-purple-500 cursor-pointer" title="Jump to any article in this issue"></select>
         </div>
       </div>
 
@@ -6219,8 +6223,8 @@
   </div>
 
   <!-- MODAL: ADD / PUBLISH E-MAGAZINE ARTICLE -->
-  <div id="modal-add-emagazine" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden z-50">
-    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-lg w-full p-6 space-y-4 relative">
+  <div id="modal-add-emagazine" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden z-50 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-lg w-full p-6 space-y-4 relative max-h-[92vh] overflow-y-auto my-4">
       <button onclick="closeModal('modal-add-emagazine')" class="absolute right-4 top-4 text-slate-400 hover:text-slate-600">
         <i class="fa-solid fa-xmark text-lg"></i>
       </button>
@@ -6778,10 +6782,16 @@
       }
     ];
 
+    function cloneDefaultArray(defaultData) {
+      return Array.isArray(defaultData) ? defaultData.map(function(item) {
+        return (item && typeof item === 'object') ? Object.assign({}, item) : item;
+      }) : defaultData;
+    }
+
     function loadStorageArray(key, defaultData) {
       try {
         var raw = localStorage.getItem(key);
-        if (!raw) return defaultData;
+        if (!raw) return cloneDefaultArray(defaultData);
         var parsed = JSON.parse(raw);
         if (Array.isArray(parsed) && parsed.length > 0) {
           return parsed;
@@ -6789,7 +6799,7 @@
       } catch (err) {
         console.warn('Error reading ' + key + ' from storage:', err);
       }
-      return defaultData;
+      return cloneDefaultArray(defaultData);
     }
 
     function loadStorageObject(key, defaultData) {
@@ -7852,6 +7862,44 @@
             schoolStamp = cloudData.zphs_school_stamp || '';
             try { localStorage.setItem('zphs_school_stamp', schoolStamp); } catch(e){}
           }
+          if (cloudData.zphs_emagazines !== undefined && typeof emagazineArticles !== 'undefined') {
+            var cloudEmag = extractArray(cloudData.zphs_emagazines);
+            var alreadyMigrated = false;
+            try { alreadyMigrated = (localStorage.getItem('zphs_emagazines_cloud_migrated') === '1'); } catch(e) {}
+            if (!alreadyMigrated) {
+              var cloudIds = new Set(cloudEmag.map(function(a) { return String(a.id); }));
+              var defaultIds = new Set((typeof defaultEmagazineArticles !== 'undefined' ? defaultEmagazineArticles : []).map(function(a) { return String(a.id); }));
+              var localCustom = (emagazineArticles || []).filter(function(a) {
+                return a && !cloudIds.has(String(a.id)) && !defaultIds.has(String(a.id));
+              });
+              if (cloudEmag.length === 0 && emagazineArticles && emagazineArticles.length > 0) {
+                cloudEmag = emagazineArticles.slice();
+              }
+              var mergedEmag = localCustom.concat(cloudEmag);
+              if (mergedEmag.length > 0) emagazineArticles = mergedEmag;
+              try {
+                localStorage.setItem('zphs_emagazines', JSON.stringify(emagazineArticles));
+                localStorage.setItem('zphs_emagazines_cloud_migrated', '1');
+              } catch(e){}
+              if (localCustom.length > 0 && typeof syncToCloud === 'function') {
+                syncToCloud('zphs_emagazines', emagazineArticles);
+              }
+            } else if (cloudEmag.length > 0) {
+              emagazineArticles = cloudEmag;
+              try { localStorage.setItem('zphs_emagazines', JSON.stringify(emagazineArticles)); } catch(e){}
+            }
+          }
+          if (cloudData.zphs_deleted_past_magazines !== undefined) {
+            var delPastArr = extractArray(cloudData.zphs_deleted_past_magazines);
+            try { localStorage.setItem('zphs_deleted_past_magazines', JSON.stringify(delPastArr)); } catch(e){}
+          }
+          if (cloudData.zphs_past_magazines !== undefined && typeof pastMagazinesList !== 'undefined') {
+            var cloudPast = extractArray(cloudData.zphs_past_magazines);
+            if (cloudPast.length > 0) {
+              pastMagazinesList = (typeof filterDeletedPastMagazines === 'function') ? filterDeletedPastMagazines(cloudPast) : cloudPast;
+              try { localStorage.setItem('zphs_past_magazines', JSON.stringify(pastMagazinesList)); } catch(e){}
+            }
+          }
           if (typeof syncOfficialDobs === 'function') {
             syncOfficialDobs();
           }
@@ -7895,6 +7943,16 @@
         if (!data.zphs_class_teacher_assignments) syncToCloud('zphs_class_teacher_assignments', classTeacherAssignments);
         if (data.zphs_headmaster_sign === undefined && headmasterSign) syncToCloud('zphs_headmaster_sign', headmasterSign);
         if (data.zphs_school_stamp === undefined && schoolStamp) syncToCloud('zphs_school_stamp', schoolStamp);
+        if ((!data.zphs_emagazines || extractArray(data.zphs_emagazines).length === 0) && typeof emagazineArticles !== 'undefined' && emagazineArticles.length > 0) {
+          syncToCloud('zphs_emagazines', emagazineArticles);
+          try { localStorage.setItem('zphs_emagazines_cloud_migrated', '1'); } catch(e) {}
+        }
+        if ((!data.zphs_past_magazines || extractArray(data.zphs_past_magazines).length === 0) && typeof pastMagazinesList !== 'undefined') {
+          var seedPast = pastMagazinesList.map(function(m) {
+            return (m && m.pdfDataUrl && m.pdfDataUrl.startsWith('blob:')) ? Object.assign({}, m, { pdfDataUrl: '' }) : m;
+          });
+          syncToCloud('zphs_past_magazines', seedPast);
+        }
       })
       .catch(function() {});
     }
@@ -7922,6 +7980,7 @@
       renderNotices();
       renderHolidays();
       renderActivities();
+      if (typeof renderEmagazine === 'function') renderEmagazine();
       renderTimetable(currentTimetableClass || 'Class 10');
       if (typeof renderClasswiseStudents === 'function') renderClasswiseStudents();
       if (currentUser && currentUser.role === 'student' && typeof renderStudentPortalView === 'function') renderStudentPortalView();
@@ -14015,6 +14074,28 @@
       return [];
     }
 
+    function saveAndSyncEmagazineArticles() {
+      try {
+        localStorage.setItem('zphs_emagazines', JSON.stringify(emagazineArticles));
+        localStorage.setItem('zphs_emagazines_cloud_migrated', '1');
+      } catch(e) {}
+      if (typeof syncToCloud === 'function') {
+        syncToCloud('zphs_emagazines', emagazineArticles);
+      }
+    }
+
+    function saveAndSyncPastMagazines() {
+      try {
+        localStorage.setItem('zphs_past_magazines', JSON.stringify(pastMagazinesList));
+      } catch(e) {}
+      if (typeof syncToCloud === 'function') {
+        var cloudPast = (pastMagazinesList || []).map(function(m) {
+          return (m && m.pdfDataUrl && m.pdfDataUrl.startsWith('blob:')) ? Object.assign({}, m, { pdfDataUrl: '' }) : m;
+        });
+        syncToCloud('zphs_past_magazines', cloudPast);
+      }
+    }
+
     function markPastMagazineDeleted(id) {
       try {
         var list = getDeletedPastMagazineIds();
@@ -14022,6 +14103,9 @@
         if (!list.includes(strId)) {
           list.push(strId);
           localStorage.setItem('zphs_deleted_past_magazines', JSON.stringify(list));
+          if (typeof syncToCloud === 'function') {
+            syncToCloud('zphs_deleted_past_magazines', list);
+          }
         }
       } catch(e) {}
     }
@@ -14066,7 +14150,7 @@
       var hmFullName = getEmagHeadmasterName();
 
       if (!emagazineArticles || emagazineArticles.length === 0) {
-        emagazineArticles = defaultEmagazineArticles.slice();
+        emagazineArticles = cloneDefaultArray(defaultEmagazineArticles);
         try {
           localStorage.setItem('zphs_emagazines', JSON.stringify(emagazineArticles));
         } catch(e) {}
@@ -14074,7 +14158,7 @@
         // Auto-migrate any cached "Prathibha" naming to "Sankalp", and "M. Ramana Kumar" to current Headmistress
         var migrated = false;
         emagazineArticles.forEach(function(art) {
-          if (art.author && (art.author.toLowerCase().includes('ramana') || (art.category === 'Editorial' && !art.author.toLowerCase().includes('shaheen')))) {
+          if (art.author && (art.author.toLowerCase().includes('ramana') || (art.id === 1 && art.category === 'Editorial' && !art.author.toLowerCase().includes('shaheen')))) {
             art.author = hmFullName;
             art.role = 'Headmistress, ZPGHS Gajwel';
             art.classVal = "Headmistress's Desk";
@@ -14188,6 +14272,14 @@
       if (counter) {
         counter.textContent = 'Showing ' + filtered.length + ' of ' + emagazineArticles.length + ' Articles';
       }
+      var navBadge = document.getElementById('nav-emag-count-badge');
+      if (navBadge) {
+        navBadge.textContent = emagazineArticles.length + (emagazineArticles.length === 1 ? ' Article' : ' Articles');
+      }
+      var sidebarCount = document.getElementById('sidebar-emag-count');
+      if (sidebarCount) {
+        sidebarCount.textContent = emagazineArticles.length + (emagazineArticles.length === 1 ? ' Article' : ' Articles');
+      }
 
       if (filtered.length === 0) {
         grid.innerHTML = '<div class="col-span-full py-12 text-center bg-white rounded-2xl border border-dashed border-slate-300 p-8 space-y-3"><i class="fa-solid fa-book-open text-4xl text-purple-300"></i><h4 class="text-base font-bold text-slate-700">No articles in this section yet</h4><p class="text-xs text-slate-500 max-w-sm mx-auto">Be the first to publish an article or poem in this category.</p><div class="flex items-center justify-center gap-2"><button onclick="filterEmagazineCategory(\'All\')" class="px-3.5 py-1.5 bg-purple-100 text-purple-700 hover:bg-purple-200 text-xs font-bold rounded-lg transition">View All Articles</button><button onclick="restoreDefaultEmagazineArticles()" class="px-3.5 py-1.5 bg-purple-600 text-white hover:bg-purple-700 text-xs font-bold rounded-lg transition shadow-2xs">Restore Default Articles</button></div></div>';
@@ -14266,9 +14358,7 @@
         return;
       }
       emagazineArticles = emagazineArticles.filter(function(a) { return a.id != id; });
-      try {
-        localStorage.setItem('zphs_emagazines', JSON.stringify(emagazineArticles));
-      } catch(e) {}
+      saveAndSyncEmagazineArticles();
       renderEmagazine();
       alert('Article deleted successfully.');
     }
@@ -14286,9 +14376,7 @@
       }
       var deletedTitle = art.title;
       emagazineArticles.splice(currentReaderArticleIndex, 1);
-      try {
-        localStorage.setItem('zphs_emagazines', JSON.stringify(emagazineArticles));
-      } catch(e) {}
+      saveAndSyncEmagazineArticles();
       closeModal('modal-emagazine-reader');
       renderEmagazine();
       alert('Article "' + deletedTitle + '" has been deleted.');
@@ -14296,29 +14384,55 @@
 
     function restoreDefaultEmagazineArticles() {
       if (confirm('Restore default school e-magazine articles for "Sankalp: The Echoes of ZPGHS Gajwel" (2026-27)?')) {
-        emagazineArticles = defaultEmagazineArticles.slice();
-        try {
-          localStorage.setItem('zphs_emagazines', JSON.stringify(emagazineArticles));
-        } catch(e) {}
+        emagazineArticles = cloneDefaultArray(defaultEmagazineArticles);
+        saveAndSyncEmagazineArticles();
         renderEmagazine();
       }
     }
 
     function openEmagazineReaderModal(id) {
-      var idx = emagazineArticles.findIndex(function(a) { return a.id == id; });
+      if (!emagazineArticles || emagazineArticles.length === 0) {
+        emagazineArticles = defaultEmagazineArticles.slice();
+      }
+      var idx = (id !== undefined && id !== null)
+        ? emagazineArticles.findIndex(function(a) { return a.id == id; })
+        : 0;
       if (idx === -1) idx = 0;
       currentReaderArticleIndex = idx;
       populateReaderModalWithCurrent();
       openModal('modal-emagazine-reader');
     }
 
+    function jumpEmagazineReaderTo(idxStr) {
+      var idx = parseInt(idxStr, 10);
+      if (!isNaN(idx) && idx >= 0 && idx < emagazineArticles.length) {
+        currentReaderArticleIndex = idx;
+        populateReaderModalWithCurrent();
+        var scrollContainer = document.querySelector('#modal-emagazine-reader .overflow-y-auto');
+        if (scrollContainer) scrollContainer.scrollTop = 0;
+      }
+    }
+
     function populateReaderModalWithCurrent() {
       if (!emagazineArticles || emagazineArticles.length === 0) return;
+      if (currentReaderArticleIndex < 0 || currentReaderArticleIndex >= emagazineArticles.length) {
+        currentReaderArticleIndex = 0;
+      }
       var art = emagazineArticles[currentReaderArticleIndex];
       if (!art) return;
 
       var catEl = document.getElementById('emag-reader-category');
       if (catEl) catEl.textContent = art.category;
+
+      var posEl = document.getElementById('emag-reader-position');
+      if (posEl) posEl.textContent = 'Article ' + (currentReaderArticleIndex + 1) + ' of ' + emagazineArticles.length;
+
+      var jumpSel = document.getElementById('emag-reader-jump-select');
+      if (jumpSel) {
+        jumpSel.innerHTML = emagazineArticles.map(function(item, i) {
+          return '<option value="' + i + '"' + (i === currentReaderArticleIndex ? ' selected' : '') + '>' + (i + 1) + '. ' + escapeEmagText(item.title || 'Untitled') + '</option>';
+        }).join('');
+      }
 
       var titleEl = document.getElementById('emag-reader-title');
       if (titleEl) titleEl.textContent = art.title;
@@ -14349,8 +14463,8 @@
         bodyEl.textContent = art.body || art.summary || 'No content provided.';
       }
 
-      var prevBtn = document.getElementById('emag-reader-prev-btn');
-      var nextBtn = document.getElementById('emag-reader-next-btn');
+      var prevBtn = document.getElementById('emag-reader-prev');
+      var nextBtn = document.getElementById('emag-reader-next');
       if (prevBtn) prevBtn.disabled = (currentReaderArticleIndex <= 0);
       if (nextBtn) nextBtn.disabled = (currentReaderArticleIndex >= emagazineArticles.length - 1);
 
@@ -14382,21 +14496,26 @@
         alert('Please allow popups to print the magazine article.');
         return;
       }
+      var baseHref = (typeof window !== 'undefined' && window.location && window.location.href) ? escapeEmagText(window.location.href.split('#')[0]) : '';
+      var imgBlock = art.image ? '<div style="margin:15px 0 20px 0;text-align:center;"><img src="' + escapeEmagText(art.image) + '" style="max-width:100%;max-height:360px;border-radius:10px;border:1px solid #cbd5e1;object-fit:cover;" alt="Article Photo"></div>' : '';
+      var titleTeBlock = art.titleTe ? '<div style="font-size:15px;color:#475569;margin-bottom:8px;">' + escapeEmagText(art.titleTe) + '</div>' : '';
       printWin.document.write(
-        '<!DOCTYPE html><html><head><title>' + escapeEmagText(art.title) + ' - ZPHS Girls Gajwel E-Magazine</title>' +
+        '<!DOCTYPE html><html><head>' + (baseHref ? '<base href="' + baseHref + '">' : '') + '<title>' + escapeEmagText(art.title) + ' - ZPHS Girls Gajwel E-Magazine</title>' +
         '<style>body{font-family:Georgia,serif;line-height:1.8;color:#1e293b;max-width:800px;margin:40px auto;padding:20px;}' +
         '.header{text-align:center;border-bottom:2px solid #7c3aed;padding-bottom:20px;margin-bottom:30px;}' +
         '.header h1{margin:0;font-size:24px;color:#581c87;}' +
         '.header p{margin:5px 0 0 0;font-size:14px;color:#64748b;font-family:sans-serif;}' +
         '.badge{display:inline-block;background:#f3e8ff;color:#6b21a8;font-weight:bold;padding:3px 10px;border-radius:12px;font-size:12px;font-family:sans-serif;}' +
         '.title{font-size:22px;font-weight:bold;margin:15px 0 5px 0;color:#0f172a;}' +
-        '.meta{font-size:13px;color:#64748b;font-family:sans-serif;margin-bottom:25px;}' +
+        '.meta{font-size:13px;color:#64748b;font-family:sans-serif;margin-bottom:20px;}' +
         '.content{white-space:pre-line;font-size:15px;color:#334155;}' +
         '.footer{margin-top:50px;border-top:1px solid #cbd5e1;padding-top:15px;font-size:12px;color:#94a3b8;font-family:sans-serif;text-align:center;}' +
         '</style></head><body>' +
         '<div class="header"><h1>ZILLA PARISHAD HIGH SCHOOL (GIRLS) GAJWEL</h1><p>Annual School E-Magazine: \"Sankalp\" - The Echoes of ZPGHS Gajwel (సంకల్ప్) • 2026-27 Edition</p></div>' +
         '<div><span class="badge">' + escapeEmagText(art.category) + '</span><div class="title">' + escapeEmagText(art.title) + '</div>' +
+        titleTeBlock +
         '<div class="meta">By: <strong>' + escapeEmagText(art.author) + '</strong> (' + escapeEmagText(art.classVal || art.role || 'Contributor') + ') | Date: ' + escapeEmagText(art.date || '2026-27') + '</div>' +
+        imgBlock +
         '<div class="content">' + escapeEmagText(art.body || art.summary || '') + '</div></div>' +
         '<div class="footer">Printed from ZPHS Girls Gajwel Official Portal • U-DISE: 36181802720</div>' +
         '<script>window.onload=function(){window.print();};<\/script></body></html>'
@@ -14406,25 +14525,40 @@
 
     function downloadEmagazineIssue() {
       var hmFullName = getEmagHeadmasterName();
-      var fullHtml = '<!DOCTYPE html><html><head><title>SANKALP - Annual School E-Magazine 2026-27 (ZPHS Girls Gajwel)</title>' +
+      var baseHref = (typeof window !== 'undefined' && window.location && window.location.href) ? escapeEmagText(window.location.href.split('#')[0]) : '';
+      var tocRows = emagazineArticles.map(function(art, i) {
+        return '<tr><td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;font-weight:bold;color:#6b21a8;">' + (i + 1) + '</td>' +
+          '<td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;font-weight:bold;color:#0f172a;">' + escapeEmagText(art.title) + '</td>' +
+          '<td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;color:#475569;">' + escapeEmagText(art.category) + '</td>' +
+          '<td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;color:#334155;">' + escapeEmagText(art.author) + '</td></tr>';
+      }).join('');
+
+      var fullHtml = '<!DOCTYPE html><html><head>' + (baseHref ? '<base href="' + baseHref + '">' : '') + '<title>SANKALP - Annual School E-Magazine 2026-27 (ZPHS Girls Gajwel)</title>' +
         '<style>@media print{.page-break{page-break-after:always;}}' +
         'body{font-family:Georgia,serif;line-height:1.8;color:#1e293b;max-width:850px;margin:40px auto;padding:20px;}' +
         '.cover{text-align:center;padding:80px 20px;border:8px double #6b21a8;border-radius:20px;background:#faf5ff;margin-bottom:50px;}' +
         '.cover h1{font-size:38px;color:#581c87;margin:10px 0;letter-spacing:2px;}' +
         '.cover h2{font-size:20px;color:#9333ea;font-family:sans-serif;margin-top:0;}' +
         '.cover p{font-size:16px;color:#475569;font-family:sans-serif;}' +
+        '.toc{margin-bottom:50px;padding:25px;border:1px solid #e2e8f0;border-radius:14px;background:#fff;font-family:sans-serif;font-size:13px;}' +
         '.article{margin-bottom:50px;padding-bottom:30px;border-bottom:1px dashed #cbd5e1;}' +
         '.article-cat{font-family:sans-serif;font-size:12px;font-weight:bold;color:#7e22ce;text-transform:uppercase;}' +
         '.article-title{font-size:22px;color:#0f172a;margin:8px 0;font-weight:bold;}' +
         '.article-meta{font-family:sans-serif;font-size:13px;color:#64748b;margin-bottom:15px;}' +
         '.article-body{font-size:14.5px;line-height:1.8;color:#334155;white-space:pre-line;}' +
         '</style></head><body>' +
-        '<div class="cover page-break"><p style="font-weight:bold;letter-spacing:1px;">ZILLA PARISHAD HIGH SCHOOL (GIRLS) GAJWEL</p><div style="display:flex;align-items:center;justify-content:center;gap:15px;margin-bottom:15px;"><img src="school_emblem_logo.jpg" style="max-height:85px;border-radius:50%;border:2px solid #f59e0b;padding:2px;background:#fff;"><img src="sankalp_magazine_logo.jpg" style="max-height:85px;border-radius:10px;background:#ded7c8;padding:4px;"></div><h1 style="color:#1e3a8a;font-weight:900;">SANKALP (సంకల్ప్)</h1><h3 style="color:#ea580c;margin:0 0 10px 0;font-weight:bold;letter-spacing:1px;">THE ECHOES OF ZPGHS GAJWEL</h3><h2>ANNUAL SCHOOL E-MAGAZINE 2026-27</h2><div style="font-style:italic;color:#b45309;font-size:14px;margin:15px 0;">“Lead me from darkness to light • అసతోమా సద్గమయ • చీకటి నుంచి వెలుగు వైపుగా”</div><p style="margin-top:20px;">Inspiring Girls Education, Literary Expression, Arts & Scientific Innovation</p><p style="font-size:13px;color:#64748b;margin-top:40px;">Patron: ' + hmFullName + ', Headmistress<br>Editorial Committee: ZPHS Language & Science Faculty<br>Published: Gajwel, Siddipet District, Telangana</p></div>' +
+        '<div class="cover page-break"><p style="font-weight:bold;letter-spacing:1px;">ZILLA PARISHAD HIGH SCHOOL (GIRLS) GAJWEL</p><div style="display:flex;align-items:center;justify-content:center;gap:15px;margin-bottom:15px;"><img src="school_emblem_logo.jpg" style="max-height:85px;border-radius:50%;border:2px solid #f59e0b;padding:2px;background:#fff;"><img src="sankalp_magazine_logo.jpg" style="max-height:85px;border-radius:10px;background:#ded7c8;padding:4px;"></div><h1 style="color:#1e3a8a;font-weight:900;">SANKALP (సంకల్ప్)</h1><h3 style="color:#ea580c;margin:0 0 10px 0;font-weight:bold;letter-spacing:1px;">THE ECHOES OF ZPGHS GAJWEL</h3><h2>ANNUAL SCHOOL E-MAGAZINE 2026-27</h2><div style="font-style:italic;color:#b45309;font-size:14px;margin:15px 0;">“Lead me from darkness to light • అసతోమా సద్గమయ • చీకటి నుంచి వెలుగు వైపుగా”</div><p style="margin-top:20px;">Inspiring Girls Education, Literary Expression, Arts & Scientific Innovation</p><p style="font-size:13px;color:#64748b;margin-top:40px;">Patron: ' + hmFullName + ', Headmistress<br>Editorial Committee: ZPHS Language & Science Faculty<br>Published: Gajwel, Siddipet District, Telangana • ' + emagazineArticles.length + ' Articles</p></div>' +
+        '<div class="toc page-break"><h2 style="margin:0 0 12px 0;color:#581c87;font-size:20px;border-bottom:2px solid #e9d5ff;padding-bottom:8px;">Contents (' + emagazineArticles.length + ' Articles)</h2>' +
+        '<table style="width:100%;border-collapse:collapse;text-align:left;"><thead><tr style="background:#faf5ff;color:#6b21a8;"><th style="padding:8px;">#</th><th style="padding:8px;">Article Title</th><th style="padding:8px;">Section</th><th style="padding:8px;">Author</th></tr></thead><tbody>' + tocRows + '</tbody></table></div>' +
         emagazineArticles.map(function(art, i) {
+          var imgHtml = art.image ? '<div style="margin:12px 0 16px 0;text-align:center;"><img src="' + escapeEmagText(art.image) + '" style="max-width:100%;max-height:320px;border-radius:10px;border:1px solid #cbd5e1;object-fit:cover;" alt="' + escapeEmagText(art.title) + '"></div>' : '';
+          var titleTeHtml = art.titleTe ? '<div style="font-size:14px;color:#475569;margin-bottom:6px;">' + escapeEmagText(art.titleTe) + '</div>' : '';
           return '<div class="article ' + (i < emagazineArticles.length - 1 ? 'page-break' : '') + '">' +
-            '<div class="article-cat">' + escapeEmagText(art.category) + '</div>' +
+            '<div class="article-cat">' + (i + 1) + '. ' + escapeEmagText(art.category) + '</div>' +
             '<div class="article-title">' + escapeEmagText(art.title) + '</div>' +
+            titleTeHtml +
             '<div class="article-meta">Author: <strong>' + escapeEmagText(art.author) + '</strong> (' + escapeEmagText(art.classVal || art.role || 'Contributor') + ') • Date: ' + escapeEmagText(art.date || '2026-27') + '</div>' +
+            imgHtml +
             '<div class="article-body">' + escapeEmagText(art.body || art.summary || '') + '</div>' +
           '</div>';
         }).join('') +
@@ -14865,7 +14999,7 @@
 
       var wordCount = body.split(/\s+/).filter(Boolean).length;
       var readTime = Math.max(2, Math.ceil(wordCount / 150)) + ' min read';
-      var summary = body.substring(0, 150) + '...';
+      var summary = body.length > 150 ? (body.substring(0, 150) + '...') : body;
 
       if (editId) {
         var idx = emagazineArticles.findIndex(function(a) { return a.id == editId; });
@@ -14880,10 +15014,11 @@
           emagazineArticles[idx].summary = summary;
           emagazineArticles[idx].readTime = readTime;
 
-          try {
-            localStorage.setItem('zphs_emagazines', JSON.stringify(emagazineArticles));
-          } catch(err) {}
+          saveAndSyncEmagazineArticles();
 
+          if (currentEmagazineFilter !== 'All' && category.toLowerCase() !== currentEmagazineFilter.toLowerCase()) {
+            currentEmagazineFilter = 'All';
+          }
           closeModal('modal-add-emagazine');
           renderEmagazine();
           var readerModal = document.getElementById('modal-emagazine-reader');
@@ -14910,9 +15045,8 @@
       };
 
       emagazineArticles.unshift(newArticle);
-      try {
-        localStorage.setItem('zphs_emagazines', JSON.stringify(emagazineArticles));
-      } catch(err) {}
+      saveAndSyncEmagazineArticles();
+      currentEmagazineFilter = 'All';
       closeModal('modal-add-emagazine');
       renderEmagazine();
       alert('Article published successfully to School E-Magazine!');
@@ -15055,12 +15189,7 @@
       };
 
       pastMagazinesList.unshift(newMag);
-      try {
-        localStorage.setItem('zphs_past_magazines', JSON.stringify(pastMagazinesList));
-      } catch(err) {
-        console.warn('Storage save error (file might be large):', err);
-        alert('Note: The PDF is saved for this active browser session. If clearing cache, please re-upload or provide a cloud link.');
-      }
+      saveAndSyncPastMagazines();
 
       closeModal('modal-upload-past-magazine');
       renderPastMagazines();
@@ -15355,9 +15484,7 @@
       }
       markPastMagazineDeleted(id);
       pastMagazinesList = pastMagazinesList.filter(function(m) { return String(m.id) != String(id); });
-      try {
-        localStorage.setItem('zphs_past_magazines', JSON.stringify(pastMagazinesList));
-      } catch(e) {}
+      saveAndSyncPastMagazines();
       renderPastMagazines();
       alert('Archived magazine "' + title + '" deleted.');
     }
