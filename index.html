@@ -2237,7 +2237,8 @@
               <select id="admin-register-filter-type" onchange="filterAdministrationRegister()" class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-amber-500 bg-white">
                 <option value="all">All Certificate Types</option>
                 <option value="Present Student">Present Student</option>
-                <option value="Left Student">Left Student</option>
+                <option value="Left Student">Left Student (All)</option>
+                <option value="Left Student (Mid-Year)">Left Student (Mid-Year TC / Personal)</option>
               </select>
               <button onclick="exportBonafideRegisterToExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition flex items-center gap-1 shadow-2xs cursor-pointer" title="Export to Excel Spreadsheet">
                 <i class="fa-solid fa-file-excel"></i> <span>Excel (.csv)</span>
@@ -4183,6 +4184,10 @@
                 <input type="radio" name="bonafide-cert-type" value="left" onchange="onCertTypeToggle('left')" class="text-orange-600 focus:ring-orange-500 w-3.5 h-3.5">
                 <span>2. Left Student</span>
               </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer px-2.5 py-1 rounded-lg border transition font-bold text-xs bg-slate-100 text-slate-700 border-slate-300" id="lbl-cert-type-midyear-left">
+                <input type="radio" name="bonafide-cert-type" value="midyear-left" onchange="onCertTypeToggle('midyear-left')" class="text-orange-600 focus:ring-orange-500 w-3.5 h-3.5">
+                <span>3. TC / Left (Mid-Year)</span>
+              </label>
             </div>
           </div>
 
@@ -4229,6 +4234,8 @@
               <option value="Hostel Admission">5. Hostel Admission</option>
               <option value="For correction in certificates like Aadhaar, Birth Certificates">6. For correction in certificates like Aadhaar, Birth Certificates</option>
               <option value="For Caste and Income Certificate">7. For Caste and Income Certificate</option>
+              <option value="Transfer Certificate (TC) / Admission to Another School">8. Transfer Certificate (TC) / Admission to Another School</option>
+              <option value="Discontinued Studies / Personal Reasons">9. Discontinued Studies / Personal Reasons</option>
               <option value="custom">Other / Custom Purpose...</option>
             </select>
             <input type="text" id="cert-input-purpose" value="Higher Education / Further Studies" oninput="updateBonafidePreview()" class="w-full border border-slate-300 rounded-lg p-1.5 bg-white font-medium outline-none focus:ring-2 focus:ring-orange-500 mt-1.5 hidden text-xs" placeholder="Type custom purpose...">
@@ -4287,8 +4294,8 @@
               <span class="text-[11px] text-amber-700 italic">Enter or edit student particulars below to update certificate immediately</span>
             </div>
 
-            <!-- Custom Editable Fields for the 8 Particulars -->
-            <div class="grid grid-cols-1 sm:grid-cols-4 lg:grid-cols-8 gap-2 pt-1">
+            <!-- Custom Editable Fields for the 9 Particulars (including Date of Leaving) -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 pt-1">
               <div>
                 <label class="block text-[11px] font-bold text-amber-950 mb-0.5">Adm No:</label>
                 <input type="text" id="cert-left-adm" oninput="updateBonafidePreview()" placeholder="Adm No" class="w-full border border-amber-300 rounded-md p-1.5 bg-white font-bold text-xs text-orange-900 outline-none focus:ring-2 focus:ring-orange-500 font-mono">
@@ -4314,6 +4321,13 @@
                 <input type="text" id="cert-left-doa" oninput="updateBonafidePreview()" placeholder="DD/MM/YYYY" class="w-full border border-amber-300 rounded-md p-1.5 bg-white font-bold text-xs text-slate-900 outline-none focus:ring-2 focus:ring-orange-500">
               </div>
               <div>
+                <label class="block text-[11px] font-bold text-rose-900 mb-0.5">Date of Leaving:</label>
+                <div class="flex items-center gap-1">
+                  <input type="text" id="cert-left-dol" oninput="updateBonafidePreview()" placeholder="DD/MM/YYYY" class="w-full border border-rose-300 rounded-md p-1.5 bg-white font-bold text-xs text-rose-950 outline-none focus:ring-2 focus:ring-orange-500 font-mono">
+                  <input type="date" id="cert-left-dol-picker" onchange="syncPickerToDateInput('cert-left-dol-picker', 'cert-left-dol')" class="w-8 border border-rose-300 rounded-md p-1 bg-white text-[11px] cursor-pointer shrink-0" title="Pick Date of Leaving">
+                </div>
+              </div>
+              <div>
                 <label class="block text-[11px] font-bold text-amber-950 mb-0.5">Aadhaar No:</label>
                 <input type="text" id="cert-left-aadhaar" oninput="updateBonafidePreview()" placeholder="Aadhaar" class="w-full border border-amber-300 rounded-md p-1.5 bg-white font-bold text-xs text-slate-900 outline-none focus:ring-2 focus:ring-orange-500 font-mono">
               </div>
@@ -4321,6 +4335,54 @@
                 <label class="block text-[11px] font-bold text-amber-950 mb-0.5">PEN:</label>
                 <input type="text" id="cert-left-pen" oninput="updateBonafidePreview()" placeholder="PEN" class="w-full border border-amber-300 rounded-md p-1.5 bg-white font-bold text-xs text-indigo-950 outline-none focus:ring-2 focus:ring-orange-500 font-mono">
               </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mid-Year TC / Personal Reasons Leaving Inputs (Shown when 3. TC / Left (Mid-Year) is selected) -->
+        <div id="wrapper-midyear-left-fields" class="hidden space-y-2.5 pt-2 border-t border-rose-200 bg-rose-50/70 p-3 rounded-xl border border-rose-300">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-rose-950 flex items-center gap-1.5">
+              <i class="fa-solid fa-file-circle-minus text-rose-600"></i>
+              Mid-Year TC / Personal Reasons — Past-Tense Bonafide Details
+            </span>
+            <span class="text-[11px] text-rose-700 font-medium">Certificate automatically uses past tense ("was a Bonafide student", "studied", "left the school on")</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block font-bold text-rose-950 mb-1">Date of Leaving (DOL) <span class="text-rose-600">*</span>:</label>
+              <div class="flex items-center gap-1">
+                <input type="text" id="cert-midyear-dol" oninput="updateBonafidePreview()" placeholder="DD/MM/YYYY" class="w-full border border-rose-300 rounded-lg p-2 bg-white font-bold text-slate-900 outline-none focus:ring-2 focus:ring-rose-500 text-xs font-mono">
+                <input type="date" id="cert-midyear-dol-picker" onchange="syncPickerToDateInput('cert-midyear-dol-picker', 'cert-midyear-dol')" class="w-9 border border-rose-300 rounded-lg p-1.5 bg-white text-xs cursor-pointer shrink-0" title="Pick Date of Leaving from Calendar">
+              </div>
+            </div>
+            <div>
+              <label class="block font-bold text-rose-950 mb-1">Leaving Reason:</label>
+              <select id="cert-midyear-reason" onchange="onMidYearReasonChange()" class="w-full border border-rose-300 rounded-lg p-2 bg-white font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-rose-500 text-xs">
+                <option value="TC Issued">Transfer Certificate (TC) Taken</option>
+                <option value="Personal Reasons">Left due to Personal Reasons</option>
+                <option value="Date Only">Date of Leaving Only</option>
+                <option value="custom">Other / Custom Reason...</option>
+              </select>
+              <input type="text" id="cert-midyear-reason-custom" oninput="updateBonafidePreview()" placeholder="Enter custom leaving reason..." class="w-full border border-rose-300 rounded-lg p-1.5 bg-white font-medium outline-none focus:ring-2 focus:ring-rose-500 mt-1.5 hidden text-xs">
+            </div>
+            <div>
+              <label class="block font-bold text-rose-950 mb-1">Class Studied:</label>
+              <select id="cert-midyear-class" onchange="updateBonafidePreview()" class="w-full border border-rose-300 rounded-lg p-2 bg-white font-bold text-slate-800 outline-none focus:ring-2 focus:ring-rose-500 text-xs">
+                <option value="Class VI">Class VI</option>
+                <option value="Class VII">Class VII</option>
+                <option value="Class VIII">Class VIII</option>
+                <option value="Class IX">Class IX</option>
+                <option value="Class X">Class X</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-rose-950 mb-1">Section:</label>
+              <select id="cert-midyear-section" onchange="updateBonafidePreview()" class="w-full border border-rose-300 rounded-lg p-2 bg-white font-bold text-slate-800 outline-none focus:ring-2 focus:ring-rose-500 text-xs">
+                <option value="A">Section A</option>
+                <option value="B">Section B</option>
+                <option value="C">Section C</option>
+              </select>
             </div>
           </div>
         </div>
@@ -4386,9 +4448,18 @@
                 Year From <span id="preview-left-year-from" class="font-extrabold border-b-2 border-black px-1.5 bg-amber-50 text-black">2022-23</span> 
                 to <span id="preview-left-year-to" class="font-extrabold border-b-2 border-black px-1.5 bg-amber-50 text-black">2026-27</span>.
               </p>
+              <!-- Mid-Year TC / Personal Reasons Past-Tense Study Sentence -->
+              <p id="preview-block-midyear-left" class="hidden">
+                He/ She studied Class <span id="preview-midyear-class" class="font-extrabold border-b-2 border-black px-1.5 bg-amber-50 text-black">_______</span> 
+                Section <span id="preview-midyear-section" class="font-extrabold border-b-2 border-black px-1.5 bg-amber-50 text-black">____</span> 
+                in Medium <span id="preview-cert-medium-midyear" class="font-extrabold border-b-2 border-black px-1.5 bg-amber-50 text-black">English</span> 
+                during the academic year <span id="preview-midyear-ay" class="font-extrabold border-b-2 border-black px-1.5 bg-amber-50 text-black">2026-27</span> 
+                and left the school on <span id="preview-midyear-dol" class="font-extrabold font-mono border-b-2 border-black px-1.5 bg-amber-50 text-black">____________</span><span id="preview-midyear-reason-phrase"> after taking Transfer Certificate (TC)</span>.
+              </p>
               <p>
                 His/ Her Admission Number is <span id="preview-cert-adm" class="font-extrabold font-mono border-b-2 border-black px-1.5 bg-amber-50 text-black">____________</span>, 
                 Date of Admission is <span id="preview-cert-doa" class="font-extrabold font-mono border-b-2 border-black px-1.5 bg-amber-50 text-black">____________</span>, 
+                <span id="preview-cert-dol-wrap" class="hidden">Date of Leaving is <span id="preview-cert-dol" class="font-extrabold font-mono border-b-2 border-black px-1.5 bg-amber-50 text-black">____________</span>, </span>
                 PEN is <span id="preview-cert-pen" class="font-extrabold font-mono border-b-2 border-black px-1.5 bg-amber-50 text-black">____________</span>, 
                 Aadhaar Number is <span id="preview-cert-aadhaar" class="font-extrabold font-mono border-b-2 border-black px-1.5 bg-amber-50 text-black">________________</span> 
                 and Date of Birth is <span id="preview-cert-dob" class="font-extrabold font-mono border-b-2 border-black px-1.5 bg-amber-50 text-black">____________</span> 
@@ -4717,12 +4788,15 @@
       </div>
 
       <div class="flex flex-wrap justify-between items-center gap-2 pt-3 border-t border-slate-200">
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <button type="button" onclick="openEditStudentFromViewModal()" class="admin-only hidden bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-2 text-xs font-bold rounded-lg shadow-xs flex items-center gap-1.5 transition" title="Edit Student Details">
             <i class="fa-solid fa-pen-to-square text-amber-200"></i> <span>Edit Details</span>
           </button>
           <button type="button" id="btn-view-modal-bonafide" onclick="openBonafideModalFromCurrentView()" class="bg-orange-600 hover:bg-orange-700 text-white px-3.5 py-2 text-xs font-bold rounded-lg shadow-xs flex items-center gap-1.5 transition">
             <i class="fa-solid fa-file-signature text-amber-200"></i> <span>Generate Bonafide (Half-A4)</span>
+          </button>
+          <button type="button" id="btn-view-modal-midyear-left-bonafide" onclick="openMidYearLeftBonafideFromCurrentView()" class="bg-amber-600 hover:bg-amber-700 text-white px-3.5 py-2 text-xs font-bold rounded-lg shadow-xs flex items-center gap-1.5 transition cursor-pointer" title="Issue Past-Tense Bonafide with Date of Leaving for Mid-Year TC / Personal Reasons">
+            <i class="fa-solid fa-file-circle-minus text-amber-100"></i> <span>TC / Left Bonafide</span>
           </button>
         </div>
         <button type="button" onclick="closeModal('modal-view-student')" class="px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 rounded-lg border border-slate-300 transition">Close</button>
@@ -4891,8 +4965,8 @@
           </div>
         </div>
 
-        <!-- Class Studied, Section, DOB -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <!-- Class Studied, Section, DOB, Date of Leaving -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Class Studied</label>
             <select id="old-student-class" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs bg-white font-semibold outline-none focus:ring-2 focus:ring-amber-500">
@@ -4914,6 +4988,10 @@
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Date of Birth (DOB)</label>
             <input type="text" id="old-student-dob" placeholder="DD/MM/YYYY" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Date of Leaving (DOL)</label>
+            <input type="text" id="old-student-dol" placeholder="DD/MM/YYYY" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs outline-none focus:ring-2 focus:ring-amber-500">
           </div>
         </div>
 
@@ -7294,9 +7372,10 @@
                   <button onclick="viewStudent(${st.id})" class="bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 px-2.5 py-1 rounded-md font-semibold text-xs inline-flex items-center gap-1 transition shadow-2xs" title="View Profile">
                     <i class="fa-solid fa-eye text-[11px]"></i> View
                   </button>
-                  ${isAdmin ? `<button onclick="openStudentModal(${st.id})" class="admin-only bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-md font-semibold text-xs inline-flex items-center gap-1 transition shadow-2xs" title="Edit Student">` : ''}
-                    <i class="fa-solid fa-pen-to-square text-[11px]"></i> Edit
+                  <button onclick="openMidYearLeftBonafideModal(${st.id})" class="bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-md font-semibold text-xs inline-flex items-center gap-1 transition shadow-2xs cursor-pointer" title="Issue Past-Tense Bonafide Certificate (Mid-Year TC / Left with Personal Reasons)">
+                    <i class="fa-solid fa-file-circle-minus text-[11px] text-amber-700"></i> TC / Left Bonafide
                   </button>
+                  ${isAdmin ? `<button onclick="openStudentModal(${st.id})" class="admin-only bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-md font-semibold text-xs inline-flex items-center gap-1 transition shadow-2xs" title="Edit Student"><i class="fa-solid fa-pen-to-square text-[11px]"></i> Edit</button>` : ''}
                 ` : `
                   <button onclick="openBonafideModalForPastStudent(${st.id}, '${year}')" class="bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-md font-semibold text-xs inline-flex items-center gap-1 transition shadow-2xs" title="Generate Left Student Bonafide">
                     <i class="fa-solid fa-certificate text-[11px] text-amber-600"></i> Bonafide
@@ -7366,6 +7445,8 @@
       document.getElementById('old-student-name').value = '';
       document.getElementById('old-student-aadhaar').value = '';
       document.getElementById('old-student-dob').value = '01/01/2010';
+      var oldDolAdd = document.getElementById('old-student-dol');
+      if (oldDolAdd) oldDolAdd.value = '';
       document.getElementById('old-student-father').value = '';
       document.getElementById('old-student-mother').value = '';
 
@@ -7403,6 +7484,8 @@
       document.getElementById('old-student-class').value = student.classVal || 'Class X';
       document.getElementById('old-student-section').value = student.section || 'A';
       document.getElementById('old-student-dob').value = student.dob || '';
+      var oldDolEdit = document.getElementById('old-student-dol');
+      if (oldDolEdit) oldDolEdit.value = student.dol || '';
       document.getElementById('old-student-father').value = student.fatherName || '';
       document.getElementById('old-student-mother').value = student.motherName || '';
 
@@ -7442,6 +7525,7 @@
       var classVal = document.getElementById('old-student-class').value;
       var section = document.getElementById('old-student-section').value;
       var dob = document.getElementById('old-student-dob').value.trim() || '01/01/2010';
+      var dol = (document.getElementById('old-student-dol')?.value || '').trim();
       var fatherName = document.getElementById('old-student-father').value.trim().toUpperCase() || 'Not recorded';
       var motherName = document.getElementById('old-student-mother').value.trim().toUpperCase() || 'Not recorded';
 
@@ -7453,14 +7537,14 @@
           var idx = studentList.findIndex(s => s.id === targetId);
           if (idx !== -1) {
             studentList[idx] = Object.assign({}, studentList[idx], {
-              admNo, pen, rollNo, name, aadhaar, classVal, section, dob, fatherName, motherName
+              admNo, pen, rollNo, name, aadhaar, classVal, section, dob, dol, fatherName, motherName
             });
             savedCurrent = studentList[idx];
           }
         } else {
           var newId = (studentList.length > 0) ? (Math.max(...studentList.map(s => s.id)) + 1) : 1;
           savedCurrent = {
-            id: newId, admNo, pen, rollNo, name, aadhaar, classVal, section, dob, fatherName, motherName,
+            id: newId, admNo, pen, rollNo, name, aadhaar, classVal, section, dob, dol, fatherName, motherName,
             gender: 'Female', category: 'General', contact: '+91 9848011220'
           };
           studentList.push(savedCurrent);
@@ -7479,13 +7563,13 @@
           var idx = yearwiseStudentsStore[year].findIndex(s => s.id === targetId);
           if (idx !== -1) {
             yearwiseStudentsStore[year][idx] = Object.assign({}, yearwiseStudentsStore[year][idx], {
-              admNo, pen, rollNo, name, aadhaar, classVal, section, dob, fatherName, motherName, status, academicYear: year
+              admNo, pen, rollNo, name, aadhaar, classVal, section, dob, dol, fatherName, motherName, status, academicYear: year
             });
           }
         } else {
           var newId = Date.now();
           yearwiseStudentsStore[year].push({
-            id: newId, academicYear: year, admNo, pen, rollNo, name, aadhaar, classVal, section, dob, fatherName, motherName, status
+            id: newId, academicYear: year, admNo, pen, rollNo, name, aadhaar, classVal, section, dob, dol, fatherName, motherName, status
           });
         }
         try { localStorage.setItem('zphs_yearwise_students', JSON.stringify(yearwiseStudentsStore)); } catch(e) {}
@@ -7513,18 +7597,8 @@
       switchTab('certificates');
 
       // 2. Select Left Student format radio & UI styles
-      var radioLeft = document.querySelector('input[name="bonafide-cert-type"][value="left"]');
-      if (radioLeft) radioLeft.checked = true;
-      var radioPresent = document.querySelector('input[name="bonafide-cert-type"][value="present"]');
-      if (radioPresent) radioPresent.checked = false;
-
       currentCertType = 'left';
-      var lblLeft = document.getElementById('lbl-cert-type-left');
-      var lblPresent = document.getElementById('lbl-cert-type-present');
-      if (lblLeft) lblLeft.className = 'inline-flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-lg border transition font-bold bg-white text-orange-800 border-orange-400 shadow-2xs';
-      if (lblPresent) lblPresent.className = 'inline-flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-lg border transition font-bold bg-slate-100 text-slate-700 border-slate-300';
-      var wrapLeftFields = document.getElementById('wrapper-left-student-fields');
-      if (wrapLeftFields) wrapLeftFields.classList.remove('hidden');
+      syncCertTypeRadioUI('left');
 
       // 3. Set Academic Year inputs to this student's year
       var elAY = document.getElementById('cert-input-ay');
@@ -10782,6 +10856,9 @@
                 <button onclick="openBonafideModal(${st.id})" class="bg-orange-50 text-orange-700 hover:bg-orange-100 border border-orange-200 px-2 py-1 rounded-md font-semibold text-xs inline-flex items-center gap-1 transition shadow-2xs" title="Issue Bonafide Certificate">
                   <i class="fa-solid fa-certificate text-orange-600 text-[11px]"></i> <span>Bonafide</span>
                 </button>
+                <button onclick="openMidYearLeftBonafideModal(${st.id})" class="bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-300 px-2 py-1 rounded-md font-semibold text-xs inline-flex items-center gap-1 transition shadow-2xs cursor-pointer" title="Issue Past-Tense Bonafide Certificate (Mid-Year TC / Left with Personal Reasons)">
+                  <i class="fa-solid fa-file-circle-minus text-amber-700 text-[11px]"></i> <span>TC / Left</span>
+                </button>
                 ${canUserEditClass(st.classVal, st.section) ? `
                 <button onclick="openStudentModal(${st.id})" class="bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 px-2 py-1 rounded-md font-semibold text-xs inline-flex items-center gap-1 transition shadow-2xs cursor-pointer" title="Edit Student Record">
                   <i class="fa-solid fa-pen-to-square text-[11px] text-blue-600"></i>
@@ -10915,6 +10992,28 @@
       }
     }
 
+    function convertDDMMYYYYToISO(dateStr) {
+      if (!dateStr) return '';
+      var clean = String(dateStr).trim();
+      var m = /^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/.exec(clean);
+      if (m) {
+        return m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
+      }
+      if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) return clean;
+      return '';
+    }
+
+    function syncPickerToDateInput(pickerId, textInputId) {
+      var picker = document.getElementById(pickerId);
+      var textEl = document.getElementById(textInputId);
+      if (!picker || !textEl || !picker.value) return;
+      var parts = picker.value.split('-');
+      if (parts.length === 3) {
+        textEl.value = parts[2] + '/' + parts[1] + '/' + parts[0];
+      }
+      updateBonafidePreview();
+    }
+
     function syncLeftStudentFields(student) {
       if (!student) return;
       var admEl = document.getElementById('cert-left-adm');
@@ -10924,6 +11023,8 @@
       var motherEl = document.getElementById('cert-left-mother');
       var dobEl = document.getElementById('cert-left-dob');
       var doaEl = document.getElementById('cert-left-doa');
+      var dolEl = document.getElementById('cert-left-dol');
+      var dolPicker = document.getElementById('cert-left-dol-picker');
       var aadhaarEl = document.getElementById('cert-left-aadhaar');
       var penEl = document.getElementById('cert-left-pen');
 
@@ -10932,8 +11033,29 @@
       if (motherEl) motherEl.value = (student.motherName && student.motherName !== 'Not recorded') ? student.motherName : '';
       if (dobEl) dobEl.value = student.dob || '01/01/2014';
       if (doaEl) doaEl.value = student.doa || '12/06/2024';
+      if (dolEl) dolEl.value = student.dol || '';
+      if (dolPicker) dolPicker.value = convertDDMMYYYYToISO(student.dol || '');
       if (aadhaarEl) aadhaarEl.value = (student.aadhaar && student.aadhaar !== 'Not Available') ? student.aadhaar : '';
       if (penEl) penEl.value = (student.pen && student.pen !== 'NA') ? student.pen : '';
+    }
+
+    function syncMidYearLeftFields(student) {
+      if (!student) return;
+      var clsEl = document.getElementById('cert-midyear-class');
+      var secEl = document.getElementById('cert-midyear-section');
+      var dolEl = document.getElementById('cert-midyear-dol');
+      var dolPicker = document.getElementById('cert-midyear-dol-picker');
+      var reasonEl = document.getElementById('cert-midyear-reason');
+      var reasonCustomEl = document.getElementById('cert-midyear-reason-custom');
+
+      if (clsEl) clsEl.value = student.classVal || 'Class X';
+      if (secEl) secEl.value = student.section || 'A';
+      if (dolEl) dolEl.value = student.dol || '';
+      if (dolPicker) dolPicker.value = convertDDMMYYYYToISO(student.dol || '');
+      if (reasonEl && !reasonEl.value) reasonEl.value = 'TC Issued';
+      if (reasonCustomEl && reasonEl && reasonEl.value !== 'custom') {
+        reasonCustomEl.classList.add('hidden');
+      }
     }
 
     function getStudentsForYear(year) {
@@ -11026,55 +11148,89 @@
       updateBonafidePreview();
     }
 
+    function syncCertTypeRadioUI(type) {
+      var modes = [
+        { val: 'present', lblId: 'lbl-cert-type-present' },
+        { val: 'left', lblId: 'lbl-cert-type-left' },
+        { val: 'midyear-left', lblId: 'lbl-cert-type-midyear-left' }
+      ];
+      var activeCls = 'inline-flex items-center gap-1.5 cursor-pointer px-2.5 py-1 rounded-lg border transition font-bold text-xs bg-white text-orange-800 border-orange-400 shadow-2xs';
+      var inactiveCls = 'inline-flex items-center gap-1.5 cursor-pointer px-2.5 py-1 rounded-lg border transition font-bold text-xs bg-slate-100 text-slate-700 border-slate-300';
+
+      modes.forEach(function(m) {
+        var radio = document.querySelector('input[name="bonafide-cert-type"][value="' + m.val + '"]');
+        if (radio) radio.checked = (m.val === type);
+        var lbl = document.getElementById(m.lblId);
+        if (lbl) lbl.className = (m.val === type) ? activeCls : inactiveCls;
+      });
+
+      var wrapLeftFields = document.getElementById('wrapper-left-student-fields');
+      var wrapMidYearFields = document.getElementById('wrapper-midyear-left-fields');
+      if (wrapLeftFields) wrapLeftFields.classList.toggle('hidden', type !== 'left');
+      if (wrapMidYearFields) wrapMidYearFields.classList.toggle('hidden', type !== 'midyear-left');
+    }
+
+    function onMidYearReasonChange() {
+      var select = document.getElementById('cert-midyear-reason');
+      var customInput = document.getElementById('cert-midyear-reason-custom');
+      if (select && customInput) {
+        if (select.value === 'custom') {
+          customInput.classList.remove('hidden');
+          customInput.focus();
+        } else {
+          customInput.classList.add('hidden');
+        }
+      }
+      updateBonafidePreview();
+    }
+
+    function getMidYearReasonData() {
+      var select = document.getElementById('cert-midyear-reason');
+      var customInput = document.getElementById('cert-midyear-reason-custom');
+      var val = select ? select.value : 'TC Issued';
+      if (val === 'Personal Reasons') {
+        return { code: 'Personal Reasons', label: 'Left due to Personal Reasons', phrase: ' due to personal reasons' };
+      }
+      if (val === 'Date Only') {
+        return { code: 'Date Only', label: 'Left School', phrase: '' };
+      }
+      if (val === 'custom') {
+        var cVal = customInput ? customInput.value.trim() : '';
+        return { code: 'Custom', label: cVal || 'Left School', phrase: cVal ? (' (' + cVal + ')') : '' };
+      }
+      return { code: 'TC Issued', label: 'Transfer Certificate (TC) Taken', phrase: ' after taking Transfer Certificate (TC)' };
+    }
+
     function onCertTypeToggle(type) {
       currentCertType = type;
-      var lblPresent = document.getElementById('lbl-cert-type-present');
-      var lblLeft = document.getElementById('lbl-cert-type-left');
       var wrapAY = document.getElementById('wrapper-input-ay');
-      var wrapLeftFields = document.getElementById('wrapper-left-student-fields');
-
-      // Keep Academic Year selector visible beside Purpose of Certificate for both types
       if (wrapAY) wrapAY.classList.remove('hidden');
 
-      var currentAY = (document.getElementById('cert-input-ay')?.value || (type === 'left' ? '2025-26' : '2026-27')).trim();
+      syncCertTypeRadioUI(type);
+
+      var elAY = document.getElementById('cert-input-ay');
+      var elSelAY = document.getElementById('cert-select-ay-quick');
+      var currentAY = '2026-27';
 
       if (type === 'left') {
-        var elAY = document.getElementById('cert-input-ay');
-        var elSelAY = document.getElementById('cert-select-ay-quick');
         if (elAY && (elAY.value === '2026-27' || !elAY.value)) {
           elAY.value = '2025-26';
           if (elSelAY) elSelAY.value = '2025-26';
         }
         currentAY = (elAY ? elAY.value : '2025-26').trim();
-
-        if (lblLeft) {
-          lblLeft.className = 'inline-flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-lg border transition font-bold bg-white text-orange-800 border-orange-400 shadow-2xs';
-        }
-        if (lblPresent) {
-          lblPresent.className = 'inline-flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-lg border transition font-bold bg-slate-100 text-slate-700 border-slate-300';
-        }
-        if (wrapLeftFields) wrapLeftFields.classList.remove('hidden');
-
-        // Populate student list matching the selected academic year
-        populateBonafideSelect(currentCertStudentId, currentAY);
       } else {
-        var elAY = document.getElementById('cert-input-ay');
-        var elSelAY = document.getElementById('cert-select-ay-quick');
         if (elAY && elAY.value !== '2026-27') {
           elAY.value = '2026-27';
           if (elSelAY) elSelAY.value = '2026-27';
         }
+        currentAY = '2026-27';
+      }
 
-        if (lblPresent) {
-          lblPresent.className = 'inline-flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-lg border transition font-bold bg-white text-orange-800 border-orange-400 shadow-2xs';
-        }
-        if (lblLeft) {
-          lblLeft.className = 'inline-flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-lg border transition font-bold bg-slate-100 text-slate-700 border-slate-300';
-        }
-        if (wrapLeftFields) wrapLeftFields.classList.add('hidden');
+      populateBonafideSelect(currentCertStudentId, currentAY);
 
-        // Reset to current academic year 2026-27 student list
-        populateBonafideSelect(currentCertStudentId, '2026-27');
+      if (type === 'midyear-left') {
+        var stObj = findStudentByIdAndYear(currentCertStudentId, currentAY);
+        if (stObj) syncMidYearLeftFields(stObj);
       }
 
       updateBonafidePreview();
@@ -11126,6 +11282,8 @@
 
           if (currentCertType === 'left') {
             syncLeftStudentFullDetails(matched, currentAY);
+          } else if (currentCertType === 'midyear-left') {
+            syncMidYearLeftFields(matched);
           }
         } else {
           select.disabled = false;
@@ -11158,7 +11316,23 @@
         alert('Access Restricted: Bonafide certificates are issued by school administration only. Students have view-only access to their Progress Card.');
         return;
       }
-      var currentAY = (document.getElementById('cert-input-ay')?.value || '2026-27').trim();
+      currentCertType = 'present';
+      syncCertTypeRadioUI('present');
+
+      var elAY = document.getElementById('cert-input-ay');
+      var elSelAY = document.getElementById('cert-select-ay-quick');
+      if (elAY) elAY.value = '2026-27';
+      if (elSelAY) elSelAY.value = '2026-27';
+
+      var purposeSel = document.getElementById('cert-select-purpose');
+      var purposeCustom = document.getElementById('cert-input-purpose');
+      if (purposeSel) purposeSel.value = 'Higher Education / Further Studies';
+      if (purposeCustom) {
+        purposeCustom.value = 'Higher Education / Further Studies';
+        purposeCustom.classList.add('hidden');
+      }
+
+      var currentAY = '2026-27';
       var targetId = studentId || (studentList && studentList.length > 0 ? studentList[0].id : null);
       currentCertStudentId = targetId;
 
@@ -11168,19 +11342,64 @@
         if (certDoaInput) {
           certDoaInput.value = stObj.doa || '12/06/2024';
         }
-        if (currentCertType === 'left') {
-          syncLeftStudentFullDetails(stObj, currentAY);
-        } else {
-          var leftClsToInput = document.getElementById('cert-left-class-to');
-          if (leftClsToInput) leftClsToInput.value = stObj.classVal || 'Class X';
-          syncLeftStudentFields(stObj);
-        }
+        var leftClsToInput = document.getElementById('cert-left-class-to');
+        if (leftClsToInput) leftClsToInput.value = stObj.classVal || 'Class X';
+        syncLeftStudentFields(stObj);
       }
 
       populateBonafideSelect(targetId, currentAY);
       updateBonafidePreview();
       var modal = document.getElementById('modal-bonafide-cert');
       if (modal) modal.classList.remove('hidden');
+    }
+
+    function openMidYearLeftBonafideModal(studentId) {
+      if (typeof currentUser !== 'undefined' && currentUser && currentUser.role === 'student') {
+        alert('Access Restricted: Bonafide certificates are issued by school administration only. Students have view-only access to their Progress Card.');
+        return;
+      }
+      currentCertType = 'midyear-left';
+      syncCertTypeRadioUI('midyear-left');
+
+      var elAY = document.getElementById('cert-input-ay');
+      var elSelAY = document.getElementById('cert-select-ay-quick');
+      if (elAY) elAY.value = '2026-27';
+      if (elSelAY) elSelAY.value = '2026-27';
+
+      var purposeSel = document.getElementById('cert-select-purpose');
+      var purposeCustom = document.getElementById('cert-input-purpose');
+      if (purposeSel) purposeSel.value = 'Transfer Certificate (TC) / Admission to Another School';
+      if (purposeCustom) {
+        purposeCustom.value = 'Transfer Certificate (TC) / Admission to Another School';
+        purposeCustom.classList.add('hidden');
+      }
+
+      var currentAY = '2026-27';
+      var targetId = studentId || (studentList && studentList.length > 0 ? studentList[0].id : null);
+      currentCertStudentId = targetId;
+
+      var stObj = findStudentByIdAndYear(targetId, currentAY);
+      if (stObj) {
+        var certDoaInput = document.getElementById('cert-input-doa');
+        if (certDoaInput) {
+          certDoaInput.value = stObj.doa || '12/06/2024';
+        }
+        syncLeftStudentFields(stObj);
+        syncMidYearLeftFields(stObj);
+      }
+
+      populateBonafideSelect(targetId, currentAY);
+      updateBonafidePreview();
+      var modal = document.getElementById('modal-bonafide-cert');
+      if (modal) modal.classList.remove('hidden');
+      setTimeout(function() { focusLeftField('cert-midyear-dol'); }, 80);
+    }
+
+    function openMidYearLeftBonafideFromCurrentView() {
+      if (typeof currentViewStudentId !== 'undefined' && currentViewStudentId) {
+        closeModal('modal-view-student');
+        openMidYearLeftBonafideModal(currentViewStudentId);
+      }
     }
 
     function openBonafideModalFromCurrentView() {
@@ -11209,6 +11428,9 @@
           var leftClsToInput = document.getElementById('cert-left-class-to');
           if (leftClsToInput) leftClsToInput.value = stObj.classVal || 'Class X';
           syncLeftStudentFields(stObj);
+          if (currentCertType === 'midyear-left') {
+            syncMidYearLeftFields(stObj);
+          }
         }
       }
       updateBonafidePreview();
@@ -11216,6 +11438,18 @@
 
     function onCertStaffFilledChange() {
       updateBonafidePreview();
+    }
+
+    function applyBonafideModeBlocks(scopePrefix, mode) {
+      var blockPresent = document.getElementById(scopePrefix + '-block-present');
+      var blockLeft = document.getElementById(scopePrefix + '-block-left');
+      var blockMidyear = document.getElementById(scopePrefix + '-block-midyear-left');
+      var dolWrap = document.getElementById(scopePrefix + '-cert-dol-wrap');
+
+      if (blockPresent) blockPresent.classList.toggle('hidden', mode !== 'present');
+      if (blockLeft) blockLeft.classList.toggle('hidden', mode !== 'left');
+      if (blockMidyear) blockMidyear.classList.toggle('hidden', mode !== 'midyear-left');
+      if (dolWrap) dolWrap.classList.toggle('hidden', mode === 'present');
     }
 
     function updateBonafidePreview() {
@@ -11230,7 +11464,6 @@
         student = { id: 0, name: '', fatherName: '', motherName: '', admNo: '', dob: '', doa: '', aadhaar: '', pen: '', classVal: 'Class X', section: 'A' };
       }
 
-      var ay = document.getElementById('cert-input-ay')?.value.trim() || '2026-27';
       var purposeSelect = document.getElementById('cert-select-purpose');
       var customInput = document.getElementById('cert-input-purpose');
       var purpose = '';
@@ -11254,9 +11487,10 @@
       var doaVal = inputDoa || student.doa || '12/06/2024';
       var aadhaarVal = student.aadhaar || 'Not Available';
       var penVal = student.pen || 'NA';
-      var bonafideVerb = (currentCertType === 'left') ? 'was' : 'is';
+      var bonafideVerb = (currentCertType === 'left' || currentCertType === 'midyear-left') ? 'was' : 'is';
+      var dolVal = '';
 
-      // If Left Student Bonafide is selected, allow override from the 8 customizable inputs
+      // If Left Student Bonafide is selected, allow override from the customizable inputs
       if (currentCertType === 'left') {
         var ovAdm = document.getElementById('cert-left-adm')?.value.trim();
         var ovName = document.getElementById('cert-left-name')?.value.trim();
@@ -11264,6 +11498,7 @@
         var ovMother = document.getElementById('cert-left-mother')?.value.trim();
         var ovDob = document.getElementById('cert-left-dob')?.value.trim();
         var ovDoa = document.getElementById('cert-left-doa')?.value.trim();
+        var ovDol = document.getElementById('cert-left-dol')?.value.trim();
         var ovAadhaar = document.getElementById('cert-left-aadhaar')?.value.trim();
         var ovPen = document.getElementById('cert-left-pen')?.value.trim();
 
@@ -11273,8 +11508,12 @@
         if (ovMother) motherName = ovMother;
         if (ovDob) dobVal = ovDob;
         if (ovDoa) doaVal = ovDoa;
+        dolVal = ovDol || student.dol || '____________';
         if (ovAadhaar) aadhaarVal = ovAadhaar;
         if (ovPen) penVal = ovPen;
+      } else if (currentCertType === 'midyear-left') {
+        var midDol = document.getElementById('cert-midyear-dol')?.value.trim();
+        dolVal = midDol || student.dol || '____________';
       }
 
       var dobWords = dateToEnglishWords(dobVal);
@@ -11285,23 +11524,15 @@
       var leftYearFrom = document.getElementById('cert-left-year-from')?.value.trim() || '2022-23';
       var leftYearTo = document.getElementById('cert-left-year-to')?.value.trim() || '2026-27';
 
-      // Switch visibility of present vs left sentences in preview & print
-      var prevBlockPresent = document.getElementById('preview-block-present');
-      var prevBlockLeft = document.getElementById('preview-block-left');
-      var printBlockPresent = document.getElementById('print-block-present');
-      var printBlockLeft = document.getElementById('print-block-left');
+      // Mid-Year TC / Personal Reasons dynamic values
+      var midClassRaw = document.getElementById('cert-midyear-class')?.value.trim() || student.classVal || 'Class VI';
+      var midClassShort = midClassRaw.replace(/^Class\s+/i, '');
+      var midSection = document.getElementById('cert-midyear-section')?.value.trim() || student.section || 'A';
+      var midReasonData = getMidYearReasonData();
 
-      if (currentCertType === 'left') {
-        if (prevBlockPresent) prevBlockPresent.classList.add('hidden');
-        if (prevBlockLeft) prevBlockLeft.classList.remove('hidden');
-        if (printBlockPresent) printBlockPresent.classList.add('hidden');
-        if (printBlockLeft) printBlockLeft.classList.remove('hidden');
-      } else {
-        if (prevBlockPresent) prevBlockPresent.classList.remove('hidden');
-        if (prevBlockLeft) prevBlockLeft.classList.add('hidden');
-        if (printBlockPresent) printBlockPresent.classList.remove('hidden');
-        if (printBlockLeft) printBlockLeft.classList.add('hidden');
-      }
+      // Switch visibility of present vs left vs midyear-left sentences in preview & print
+      applyBonafideModeBlocks('preview', currentCertType);
+      applyBonafideModeBlocks('print', currentCertType);
 
       // Update Modal Preview
       var elDate = document.getElementById('preview-cert-date'); if (elDate) elDate.innerText = today;
@@ -11315,6 +11546,7 @@
       var elAY = document.getElementById('preview-cert-ay'); if (elAY) elAY.innerText = ay;
       var elAdm = document.getElementById('preview-cert-adm'); if (elAdm) elAdm.innerText = admVal;
       var elDOA = document.getElementById('preview-cert-doa'); if (elDOA) elDOA.innerText = doaVal;
+      var elDOL = document.getElementById('preview-cert-dol'); if (elDOL) elDOL.innerText = dolVal || '____________';
       var elVerb = document.getElementById('preview-cert-verb-bonafide'); if (elVerb) elVerb.innerText = bonafideVerb;
       var elPEN = document.getElementById('preview-cert-pen'); if (elPEN) elPEN.innerText = penVal;
       var elAadhaar = document.getElementById('preview-cert-aadhaar'); if (elAadhaar) elAadhaar.innerText = aadhaarVal;
@@ -11356,15 +11588,23 @@
       var medText = currentCertMedium || 'English';
       var pMedPres = document.getElementById('preview-cert-medium-present'); if (pMedPres) pMedPres.innerText = medText;
       var pMedLeft = document.getElementById('preview-cert-medium-left'); if (pMedLeft) pMedLeft.innerText = medText;
+      var pMedMid = document.getElementById('preview-cert-medium-midyear'); if (pMedMid) pMedMid.innerText = medText;
       var prMedPres = document.getElementById('print-cert-medium-present'); if (prMedPres) prMedPres.innerText = medText;
       var prMedLeft = document.getElementById('print-cert-medium-left'); if (prMedLeft) prMedLeft.innerText = medText;
-
+      var prMedMid = document.getElementById('print-cert-medium-midyear'); if (prMedMid) prMedMid.innerText = medText;
 
       // Update Left Student Preview Spans
       var pLeftClsFrom = document.getElementById('preview-left-class-from'); if (pLeftClsFrom) pLeftClsFrom.innerText = leftClassFrom;
       var pLeftClsTo = document.getElementById('preview-left-class-to'); if (pLeftClsTo) pLeftClsTo.innerText = leftClassTo;
       var pLeftYrFrom = document.getElementById('preview-left-year-from'); if (pLeftYrFrom) pLeftYrFrom.innerText = leftYearFrom;
       var pLeftYrTo = document.getElementById('preview-left-year-to'); if (pLeftYrTo) pLeftYrTo.innerText = leftYearTo;
+
+      // Update Mid-Year TC / Left Preview Spans
+      var pMidCls = document.getElementById('preview-midyear-class'); if (pMidCls) pMidCls.innerText = midClassShort;
+      var pMidSec = document.getElementById('preview-midyear-section'); if (pMidSec) pMidSec.innerText = midSection;
+      var pMidAY = document.getElementById('preview-midyear-ay'); if (pMidAY) pMidAY.innerText = ay;
+      var pMidDol = document.getElementById('preview-midyear-dol'); if (pMidDol) pMidDol.innerText = dolVal || '____________';
+      var pMidReason = document.getElementById('preview-midyear-reason-phrase'); if (pMidReason) pMidReason.innerText = midReasonData.phrase;
 
       // Update Print-Only Container
       var pDate = document.getElementById('print-cert-date'); if (pDate) pDate.innerText = today;
@@ -11377,6 +11617,7 @@
       var pAY = document.getElementById('print-cert-ay'); if (pAY) pAY.innerText = ay;
       var pAdm = document.getElementById('print-cert-adm'); if (pAdm) pAdm.innerText = admVal;
       var pDOA = document.getElementById('print-cert-doa'); if (pDOA) pDOA.innerText = doaVal;
+      var pDOL = document.getElementById('print-cert-dol'); if (pDOL) pDOL.innerText = dolVal || '____________';
       var prVerb = document.getElementById('print-cert-verb-bonafide'); if (prVerb) prVerb.innerText = bonafideVerb;
       var pPEN = document.getElementById('print-cert-pen'); if (pPEN) pPEN.innerText = penVal;
       var pAadhaar = document.getElementById('print-cert-aadhaar'); if (pAadhaar) pAadhaar.innerText = aadhaarVal;
@@ -11389,6 +11630,13 @@
       var prLeftClsTo = document.getElementById('print-left-class-to'); if (prLeftClsTo) prLeftClsTo.innerText = leftClassTo;
       var prLeftYrFrom = document.getElementById('print-left-year-from'); if (prLeftYrFrom) prLeftYrFrom.innerText = leftYearFrom;
       var prLeftYrTo = document.getElementById('print-left-year-to'); if (prLeftYrTo) prLeftYrTo.innerText = leftYearTo;
+
+      // Update Mid-Year TC / Left Print Spans
+      var prMidCls = document.getElementById('print-midyear-class'); if (prMidCls) prMidCls.innerText = midClassShort;
+      var prMidSec = document.getElementById('print-midyear-section'); if (prMidSec) prMidSec.innerText = midSection;
+      var prMidAY = document.getElementById('print-midyear-ay'); if (prMidAY) prMidAY.innerText = ay;
+      var prMidDol = document.getElementById('print-midyear-dol'); if (prMidDol) prMidDol.innerText = dolVal || '____________';
+      var prMidReason = document.getElementById('print-midyear-reason-phrase'); if (prMidReason) prMidReason.innerText = midReasonData.phrase;
 
       // Staff Incharge / Clerk info: automatically filled from logged-in employee credentials
       // For student logins: replace with XXXXXXXXX as requested
@@ -11461,10 +11709,20 @@
       if (studentId) {
         currentCertStudentId = studentId;
       }
-      updateBonafidePreview();
 
       var assignedSerial = '';
       if (!isReprint) {
+        if (currentCertType === 'midyear-left') {
+          var midDolVal = (document.getElementById('cert-midyear-dol')?.value || '').trim();
+          if (!midDolVal) {
+            alert('Please enter the Date of Leaving (DD/MM/YYYY) before printing this Mid-Year TC / Left Bonafide Certificate.');
+            focusLeftField('cert-midyear-dol');
+            return;
+          }
+        }
+
+        updateBonafidePreview();
+
         assignedSerial = getNextBonafideSerial();
         var pSerial = document.getElementById('print-cert-serial'); if (pSerial) pSerial.innerText = assignedSerial;
         var prevSerial = document.getElementById('preview-cert-serial'); if (prevSerial) prevSerial.innerText = assignedSerial;
@@ -11499,14 +11757,27 @@
         var sPen = document.getElementById('print-cert-pen')?.innerText || document.getElementById('preview-cert-pen')?.innerText || '';
         var sFather = document.getElementById('print-cert-father')?.innerText || document.getElementById('preview-cert-father')?.innerText || '';
         var sMother = document.getElementById('print-cert-mother')?.innerText || document.getElementById('preview-cert-mother')?.innerText || '';
-        var sClass = document.getElementById('print-cert-class')?.innerText || document.getElementById('preview-cert-class')?.innerText || '';
-        var sSection = document.getElementById('print-cert-section')?.innerText || document.getElementById('preview-cert-section')?.innerText || '';
+        var sClass = (currentCertType === 'midyear-left')
+          ? (document.getElementById('cert-midyear-class')?.value || 'Class X').replace(/^Class\s+/i, '')
+          : (currentCertType === 'left'
+            ? (document.getElementById('cert-left-class-to')?.value || 'Class X').replace(/^Class\s+/i, '')
+            : (document.getElementById('print-cert-class')?.innerText || document.getElementById('preview-cert-class')?.innerText || ''));
+        var sSection = (currentCertType === 'midyear-left')
+          ? (document.getElementById('cert-midyear-section')?.value || 'A')
+          : (document.getElementById('print-cert-section')?.innerText || document.getElementById('preview-cert-section')?.innerText || '');
         var sAY = document.getElementById('print-cert-ay')?.innerText || document.getElementById('preview-cert-ay')?.innerText || '2026-27';
         var sDOA = document.getElementById('print-cert-doa')?.innerText || document.getElementById('preview-cert-doa')?.innerText || '';
+        var sDOL = (currentCertType === 'present')
+          ? ''
+          : ((document.getElementById(currentCertType === 'midyear-left' ? 'cert-midyear-dol' : 'cert-left-dol')?.value || '').trim());
         var sDOB = document.getElementById('print-cert-dob')?.innerText || document.getElementById('preview-cert-dob')?.innerText || '';
         var sAadhaar = document.getElementById('print-cert-aadhaar')?.innerText || document.getElementById('preview-cert-aadhaar')?.innerText || '';
         var sPurpose = document.getElementById('print-cert-purpose')?.innerText || document.getElementById('preview-cert-purpose')?.innerText || '';
         var sMedium = currentCertMedium || 'English';
+        var midReason = (currentCertType === 'midyear-left') ? getMidYearReasonData() : null;
+        var certTypeLabel = (currentCertType === 'left')
+          ? 'Left Student'
+          : (currentCertType === 'midyear-left' ? 'Left Student (Mid-Year)' : 'Present Student');
 
         var record = {
           serialNo: assignedSerial,
@@ -11523,9 +11794,17 @@
           medium: sMedium,
           academicYear: sAY,
           doa: sDOA,
+          dol: sDOL,
           dob: sDOB,
           aadhaar: sAadhaar,
-          certType: (currentCertType === 'left') ? 'Left Student' : 'Present Student',
+          certMode: currentCertType,
+          certType: certTypeLabel,
+          leavingReason: midReason ? midReason.label : '',
+          leavingReasonPhrase: midReason ? midReason.phrase : '',
+          leftClassFrom: currentCertType === 'left' ? (document.getElementById('cert-left-class-from')?.value.trim() || 'Class VI') : '',
+          leftClassTo: currentCertType === 'left' ? (document.getElementById('cert-left-class-to')?.value.trim() || 'Class X') : '',
+          leftYearFrom: currentCertType === 'left' ? (document.getElementById('cert-left-year-from')?.value.trim() || '2022-23') : '',
+          leftYearTo: currentCertType === 'left' ? (document.getElementById('cert-left-year-to')?.value.trim() || '2026-27') : '',
           purpose: sPurpose,
           preparedBy: preparedByInfo,
           issuedByRole: (typeof isAdmin !== 'undefined' && isAdmin) ? 'Administrator' : 'Staff',
@@ -11542,6 +11821,8 @@
         if (typeof renderAdministrationSection === 'function') {
           renderAdministrationSection();
         }
+      } else if (typeof updateAllSealSignElements === 'function') {
+        updateAllSealSignElements();
       }
 
       // Clear all other print flags
@@ -11566,7 +11847,7 @@
       var todayPrefix = getBonafideDatePrefix();
       var todayCount = bonafideRegister.filter(r => r.serialNo && r.serialNo.startsWith(todayPrefix)).length;
       var presentCount = bonafideRegister.filter(r => r.certType === 'Present Student').length;
-      var leftCount = bonafideRegister.filter(r => r.certType === 'Left Student').length;
+      var leftCount = bonafideRegister.filter(r => r.certType && r.certType.startsWith('Left Student')).length;
 
       var statTotal = document.getElementById('admin-stat-total'); if (statTotal) statTotal.innerText = total;
       var statToday = document.getElementById('admin-stat-today'); if (statToday) statToday.innerText = todayCount;
@@ -11607,11 +11888,15 @@
       }
 
       var filtered = bonafideRegister.filter(function(r) {
-        if (typeFilter !== 'all' && r.certType !== typeFilter) return false;
+        if (typeFilter === 'Left Student') {
+          if (!r.certType || !r.certType.startsWith('Left Student')) return false;
+        } else if (typeFilter !== 'all' && r.certType !== typeFilter) {
+          return false;
+        }
         if (!query) return true;
         var hay = [
           r.serialNo, r.studentName, r.admNo, r.pen, r.fatherName, r.motherName,
-          r.classVal, r.section, r.medium, r.purpose, r.preparedBy, r.issueDate
+          r.classVal, r.section, r.medium, r.purpose, r.preparedBy, r.issueDate, r.dol || '', r.leavingReason || ''
         ].join(' ').toLowerCase();
         return hay.includes(query);
       });
@@ -11632,7 +11917,7 @@
       }
 
       tbody.innerHTML = filtered.map(function(r) {
-        var isLeft = r.certType === 'Left Student';
+        var isLeft = r.certType && r.certType.startsWith('Left Student');
         var badgeBg = isLeft ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-emerald-100 text-emerald-900 border-emerald-300';
         return `
           <tr class="hover:bg-slate-50 transition border-b border-slate-100">
@@ -11661,6 +11946,7 @@
               <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${badgeBg} inline-block mb-1">
                 ${escapeText(r.certType)}
               </span>
+              ${r.dol ? `<div class="text-[10px] font-mono font-bold text-rose-800">DOL: ${escapeText(r.dol)}${r.leavingReason ? ' • ' + escapeText(r.leavingReason) : ''}</div>` : ''}
               <div class="text-[11px] text-slate-600 truncate max-w-[140px]" title="${escapeText(r.purpose || '')}">
                 ${escapeText(r.purpose || 'Verification')}
               </div>
@@ -11694,36 +11980,52 @@
         return;
       }
 
+      var mode = record.certMode || ((record.certType === 'Left Student (Mid-Year)') ? 'midyear-left' : ((record.certType && record.certType.startsWith('Left Student')) ? 'left' : 'present'));
+      var shortClass = (record.classVal || 'Class X').replace(/^Class\s+/i, '');
+      var med = record.medium || 'English';
+      var ayVal = record.academicYear || '2026-27';
+
       var pSerial = document.getElementById('print-cert-serial'); if (pSerial) pSerial.innerText = record.serialNo;
       var prevSerial = document.getElementById('preview-cert-serial'); if (prevSerial) prevSerial.innerText = record.serialNo;
       var pDate = document.getElementById('print-cert-date'); if (pDate) pDate.innerText = record.issueDate;
       var pName = document.getElementById('print-cert-name'); if (pName) pName.innerText = record.studentName;
       var pFather = document.getElementById('print-cert-father'); if (pFather) pFather.innerText = record.fatherName;
       var pMother = document.getElementById('print-cert-mother'); if (pMother) pMother.innerText = record.motherName;
-      var pClass = document.getElementById('print-cert-class'); if (pClass) pClass.innerText = (record.classVal || 'Class X').replace('Class ', '');
+      var pClass = document.getElementById('print-cert-class'); if (pClass) pClass.innerText = shortClass;
       var pSection = document.getElementById('print-cert-section'); if (pSection) pSection.innerText = record.section || 'A';
-      var pAY = document.getElementById('print-cert-ay'); if (pAY) pAY.innerText = record.academicYear || '2026-27';
+      var pAY = document.getElementById('print-cert-ay'); if (pAY) pAY.innerText = ayVal;
       var pAdm = document.getElementById('print-cert-adm'); if (pAdm) pAdm.innerText = record.admNo || '-';
       var pDOA = document.getElementById('print-cert-doa'); if (pDOA) pDOA.innerText = record.doa || '-';
-      var prVerb = document.getElementById('print-cert-verb-bonafide'); if (prVerb) prVerb.innerText = (record.certType === 'Left Student') ? 'was' : 'is';
+      var pDOL = document.getElementById('print-cert-dol'); if (pDOL) pDOL.innerText = record.dol || '____________';
+      var prVerb = document.getElementById('print-cert-verb-bonafide'); if (prVerb) prVerb.innerText = (mode === 'present') ? 'is' : 'was';
       var pPEN = document.getElementById('print-cert-pen'); if (pPEN) pPEN.innerText = record.pen || 'NA';
       var pAadhaar = document.getElementById('print-cert-aadhaar'); if (pAadhaar) pAadhaar.innerText = record.aadhaar || 'Not Available';
       var pDOB = document.getElementById('print-cert-dob'); if (pDOB) pDOB.innerText = record.dob || '-';
       var pDOBWords = document.getElementById('print-cert-dob-words'); if (pDOBWords) pDOBWords.innerText = dateToEnglishWords(record.dob);
       var pPurpose = document.getElementById('print-cert-purpose'); if (pPurpose) pPurpose.innerText = record.purpose || '';
-      var prMedPres = document.getElementById('print-cert-medium-present'); if (prMedPres) prMedPres.innerText = record.medium || 'English';
-      var prMedLeft = document.getElementById('print-cert-medium-left'); if (prMedLeft) prMedLeft.innerText = record.medium || 'English';
+      var prMedPres = document.getElementById('print-cert-medium-present'); if (prMedPres) prMedPres.innerText = med;
+      var prMedLeft = document.getElementById('print-cert-medium-left'); if (prMedLeft) prMedLeft.innerText = med;
+      var prMedMid = document.getElementById('print-cert-medium-midyear'); if (prMedMid) prMedMid.innerText = med;
       var printClerk = document.getElementById('print-cert-clerk-info'); if (printClerk) printClerk.innerText = 'Emp Code: ' + record.preparedBy;
 
-      var printBlockPresent = document.getElementById('print-block-present');
-      var printBlockLeft = document.getElementById('print-block-left');
-      if (record.certType === 'Left Student') {
-        if (printBlockPresent) printBlockPresent.classList.add('hidden');
-        if (printBlockLeft) printBlockLeft.classList.remove('hidden');
-      } else {
-        if (printBlockPresent) printBlockPresent.classList.remove('hidden');
-        if (printBlockLeft) printBlockLeft.classList.add('hidden');
+      // Restore left / mid-year specific spans
+      var prLeftClsFrom = document.getElementById('print-left-class-from'); if (prLeftClsFrom) prLeftClsFrom.innerText = record.leftClassFrom || 'Class VI';
+      var prLeftClsTo = document.getElementById('print-left-class-to'); if (prLeftClsTo) prLeftClsTo.innerText = record.leftClassTo || record.classVal || 'Class X';
+      var prLeftYrFrom = document.getElementById('print-left-year-from'); if (prLeftYrFrom) prLeftYrFrom.innerText = record.leftYearFrom || '2022-23';
+      var prLeftYrTo = document.getElementById('print-left-year-to'); if (prLeftYrTo) prLeftYrTo.innerText = record.leftYearTo || ayVal;
+
+      var prMidCls = document.getElementById('print-midyear-class'); if (prMidCls) prMidCls.innerText = shortClass;
+      var prMidSec = document.getElementById('print-midyear-section'); if (prMidSec) prMidSec.innerText = record.section || 'A';
+      var prMidAY = document.getElementById('print-midyear-ay'); if (prMidAY) prMidAY.innerText = ayVal;
+      var prMidDol = document.getElementById('print-midyear-dol'); if (prMidDol) prMidDol.innerText = record.dol || '____________';
+      var prMidReason = document.getElementById('print-midyear-reason-phrase');
+      if (prMidReason) {
+        prMidReason.innerText = (record.leavingReasonPhrase !== undefined)
+          ? record.leavingReasonPhrase
+          : (record.leavingReason ? (' (' + record.leavingReason + ')') : '');
       }
+
+      applyBonafideModeBlocks('print', mode);
 
       printBonafideHalfA4(null, true);
     }
@@ -11749,6 +12051,8 @@
         "Medium",
         "Academic Year",
         "Date of Admission",
+        "Date of Leaving",
+        "Leaving Reason",
         "Date of Birth",
         "Aadhaar Number",
         "Certificate Type",
@@ -11775,6 +12079,8 @@
           row.medium || '',
           row.academicYear || '',
           row.doa || '',
+          row.dol || '',
+          row.leavingReason || '',
           row.dob || '',
           row.aadhaar || '',
           row.certType || '',
@@ -12625,9 +12931,16 @@
             <td class="p-3 font-medium text-slate-700">${escapeText(st.classVal || 'Class X')} - Sec ${escapeText(st.section || 'A')}</td>
             <td class="p-3 text-slate-600">${escapeText(st.dob || '01/01/2014')}</td>
             <td class="p-3 text-center">
-              <button onclick="${bonafideAction}" class="bg-orange-50 text-orange-700 hover:bg-orange-100 border border-orange-200 px-3 py-1.5 rounded-lg font-semibold inline-flex items-center gap-1.5 transition shadow-2xs" title="Generate Half-A4 Bonafide Certificate">
-                <i class="fa-solid fa-file-signature text-orange-600 text-xs"></i> <span>Issue Bonafide</span>
-              </button>
+              <div class="inline-flex items-center gap-1.5 justify-center flex-wrap">
+                <button onclick="${bonafideAction}" class="bg-orange-50 text-orange-700 hover:bg-orange-100 border border-orange-200 px-3 py-1.5 rounded-lg font-semibold inline-flex items-center gap-1.5 transition shadow-2xs" title="Generate Half-A4 Bonafide Certificate">
+                  <i class="fa-solid fa-file-signature text-orange-600 text-xs"></i> <span>Issue Bonafide</span>
+                </button>
+                ${!isPastYear ? `
+                <button onclick="openMidYearLeftBonafideModal(${st.id})" class="bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-300 px-2.5 py-1.5 rounded-lg font-semibold inline-flex items-center gap-1 transition shadow-2xs cursor-pointer" title="Issue Past-Tense Bonafide Certificate (Mid-Year TC / Left with Personal Reasons)">
+                  <i class="fa-solid fa-file-circle-minus text-amber-700 text-xs"></i> <span>TC / Left</span>
+                </button>
+                ` : ''}
+              </div>
             </td>
             <td class="p-3 text-center">
               ${isLeftStudent ? `
@@ -12698,6 +13011,9 @@
               ` : '')}
               <button onclick="viewStudent(${st.id})" class="bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 px-2.5 py-1 rounded-md font-semibold text-xs inline-flex items-center gap-1 transition shadow-2xs cursor-pointer" title="View Full Profile">
                 <i class="fa-solid fa-eye text-[11px]"></i> <span>View</span>
+              </button>
+              <button onclick="openMidYearLeftBonafideModal(${st.id})" class="bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-md font-semibold text-xs inline-flex items-center gap-1 transition shadow-2xs cursor-pointer" title="Issue Past-Tense Bonafide Certificate for Mid-Year TC / Left with Personal Reasons">
+                <i class="fa-solid fa-file-circle-minus text-[11px] text-amber-700"></i> <span>TC / Left Bonafide</span>
               </button>
               ${canUserEditClass(st.classVal, st.section) ? `
               <button onclick="deleteStudent(${st.id})" class="text-rose-600 hover:text-rose-800 p-1.5 rounded hover:bg-rose-50 transition cursor-pointer" title="Delete Student">
@@ -19751,9 +20067,18 @@ var currentTimetableClass = 'Class 10';
             Year From <span id="print-left-year-from" class="cert-value-fill">2022-23</span> 
             to <span id="print-left-year-to" class="cert-value-fill">2026-27</span>.
           </p>
+          <!-- Mid-Year TC / Personal Reasons Past-Tense Print Block -->
+          <p id="print-block-midyear-left" class="hidden">
+            He/ She studied Class <span id="print-midyear-class" class="cert-value-fill">_______</span> 
+            Section <span id="print-midyear-section" class="cert-value-fill">____</span> 
+            in Medium <span id="print-cert-medium-midyear" class="cert-value-fill font-bold">English</span> 
+            during the academic year <span id="print-midyear-ay" class="cert-value-fill">2026-27</span> 
+            and left the school on <span id="print-midyear-dol" class="cert-value-fill font-mono">____________</span><span id="print-midyear-reason-phrase"> after taking Transfer Certificate (TC)</span>.
+          </p>
           <p>
             His/ Her Admission Number is <span id="print-cert-adm" class="cert-value-fill font-mono">____________</span>, 
             Date of Admission is <span id="print-cert-doa" class="cert-value-fill font-mono">____________</span>, 
+            <span id="print-cert-dol-wrap" class="hidden">Date of Leaving is <span id="print-cert-dol" class="cert-value-fill font-mono">____________</span>, </span>
             PEN is <span id="print-cert-pen" class="cert-value-fill font-mono">____________</span>, 
             Aadhaar Number is <span id="print-cert-aadhaar" class="cert-value-fill font-mono">________________</span> 
             and Date of Birth is <span id="print-cert-dob" class="cert-value-fill font-mono">____________</span> 
