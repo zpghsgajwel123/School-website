@@ -4136,7 +4136,7 @@
 
       <div class="flex items-center justify-between pt-3 border-t border-slate-200">
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="openEditStaffFromViewModal()" class="admin-only hidden bg-blue-600 hover:bg-blue-700 text-white font-bold px-3.5 py-2 rounded-lg text-xs transition shadow-xs flex items-center gap-1.5" title="Edit Staff Details">
+          <button type="button" id="btn-view-staff-edit" onclick="openEditStaffFromViewModal()" class="hidden bg-blue-600 hover:bg-blue-700 text-white font-bold px-3.5 py-2 rounded-lg text-xs transition shadow-xs flex items-center gap-1.5" title="Edit Staff Details">
             <i class="fa-solid fa-pen-to-square text-amber-200"></i> <span>Edit Details</span>
           </button>
           <button type="button" onclick="openServiceCertFromViewModal()" class="bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white font-bold px-3.5 py-2 rounded-lg text-xs transition shadow-xs flex items-center gap-1.5">
@@ -8720,8 +8720,8 @@
     }
 
     function openStaffModal(forcedType, staffId) {
-      if (!isAdmin) {
-        alert('Access Denied: Only administrators have permission to make changes.');
+      if (!currentUser || currentUser.role === 'student') {
+        alert('Access Denied: Please login with a staff account to edit your details.');
         if (typeof openLoginModal === 'function') openLoginModal();
         return;
       }
@@ -8736,6 +8736,13 @@
         } else {
           member = staffList.find(s => s.id === staffId);
         }
+        if (!canEditStaffRecord(member, type)) {
+          alert('Access Denied: You can only edit your own staff details. Only Shaheen Sulthana, Anil Kumar, and Revathi can edit all staff details.');
+          return;
+        }
+      } else if (!canEditAllStaffDetails(currentUser)) {
+        alert('Access Denied: Only Shaheen Sulthana, Anil Kumar, and Revathi can add new staff records.');
+        return;
       }
 
       document.getElementById('staff-id').value = isEdit ? staffId : '';
@@ -9615,6 +9622,29 @@
       if (desig.includes('record assistant') || desig.includes('office assistant') || desig.includes('subordinate') || desig.includes('attender')) return true;
       var code = String(u.code || '').trim();
       if (code === '1782341' || code === '1845442') return true;
+      return false;
+    }
+
+    function canEditAllStaffDetails(u) {
+      if (!u || u.role === 'student') return false;
+      if (isUserHeadmaster(u)) return true;
+      var name = String(u.name || '').toLowerCase();
+      if (name.includes('shaheen') || name.includes('anil kumar') || name.includes('revathi')) return true;
+      return false;
+    }
+
+    function canEditStaffRecord(member, targetType, u) {
+      var user = (u !== undefined) ? u : currentUser;
+      if (!user || user.role === 'student') return false;
+      if (canEditAllStaffDetails(user)) return true;
+      if (!member) return false;
+      var uCode = String(user.code || '').trim().toLowerCase();
+      var mState = String(member.stateStaffCode || '').trim().toLowerCase();
+      var mNat = String(member.nationalCode || '').trim().toLowerCase();
+      if (uCode && ((mState && uCode === mState) || (mNat && uCode === mNat))) return true;
+      var uType = user.isNonTeaching ? 'non-teaching' : 'teaching';
+      var mType = targetType || 'teaching';
+      if (uType === mType && user.id !== undefined && member.id !== undefined && String(user.id) === String(member.id)) return true;
       return false;
     }
 
@@ -12732,6 +12762,12 @@
       document.getElementById('view-staff-cat-gender').innerText = (member.category || 'General') + ' / ' + (member.gender || 'Not specified');
       document.getElementById('view-staff-appointment').innerText = member.appointment || 'Regular';
 
+      var viewEditBtn = document.getElementById('btn-view-staff-edit');
+      if (viewEditBtn) {
+        if (canEditStaffRecord(member, type)) viewEditBtn.classList.remove('hidden');
+        else viewEditBtn.classList.add('hidden');
+      }
+
       document.getElementById('modal-view-staff').classList.remove('hidden');
     }
 
@@ -12792,6 +12828,11 @@
                 <button onclick="viewStaff(${s.id}, 'teaching')" class="bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 px-2.5 py-1 rounded-md font-semibold text-xs inline-flex items-center gap-1 transition shadow-2xs" title="View Details">
                   <i class="fa-solid fa-eye text-[11px]"></i> <span>View</span>
                 </button>
+                ${canEditStaffRecord(s, 'teaching') ? `
+                  <button onclick="openStaffModal('teaching', ${s.id})" class="bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-md font-semibold text-xs inline-flex items-center gap-1 transition shadow-2xs cursor-pointer" title="Edit Staff Details">
+                    <i class="fa-solid fa-pen-to-square text-[11px]"></i> <span>Edit</span>
+                  </button>
+                ` : ''}
                 ${isHM ? `
                   <button onclick="resetStaffPasswordByHM('${escapeText(s.stateStaffCode || s.nationalCode)}', '${escapeText(s.name)}')" class="bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-300 px-2 py-1 rounded-md font-semibold text-xs inline-flex items-center gap-1 transition shadow-2xs cursor-pointer" title="Headmaster 1-Click Reset to Gajwel@123">
                     <i class="fa-solid fa-rotate-left text-[10px]"></i> <span>Reset Pwd</span>
@@ -12827,6 +12868,11 @@
                   <button onclick="viewStaff(${s.id}, 'teaching')" class="bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 px-2.5 py-1 rounded-md font-semibold text-xs inline-flex items-center gap-1 transition shadow-2xs" title="View Full Details">
                     <i class="fa-solid fa-eye text-[11px]"></i> <span>View</span>
                   </button>
+                  ${canEditStaffRecord(s, 'teaching') ? `
+                    <button onclick="openStaffModal('teaching', ${s.id})" class="bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-md font-semibold text-xs inline-flex items-center gap-1 transition shadow-2xs cursor-pointer" title="Edit Staff Details">
+                      <i class="fa-solid fa-pen-to-square text-[11px]"></i> <span>Edit</span>
+                    </button>
+                  ` : ''}
                   ${isHM ? `
                     <button onclick="resetStaffPasswordByHM('${escapeText(s.stateStaffCode || s.nationalCode)}', '${escapeText(s.name)}')" class="bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-300 px-2 py-1 rounded-md font-semibold text-xs inline-flex items-center gap-1 transition shadow-2xs cursor-pointer" title="Headmaster 1-Click Reset to Gajwel@123">
                       <i class="fa-solid fa-rotate-left text-[10px]"></i> <span>Reset Pwd</span>
@@ -18098,14 +18144,20 @@ var currentTimetableClass = 'Class 10';
         if (isEdit) {
           var targetId = parseInt(idVal, 10);
           var idx = nonTeachingList.findIndex(s => s.id === targetId);
-          if (idx !== -1) {
-            nonTeachingList[idx] = Object.assign({}, nonTeachingList[idx], {
-              name, designation, role: subject, stateStaffCode, nationalCode, contact,
-              qualification, professionalQualification, dojService, dojSchool, dob, gender, category,
-              photo: photo || (nonTeachingList[idx].photo || '')
-            });
+          if (idx === -1 || !canEditStaffRecord(nonTeachingList[idx], 'non-teaching')) {
+            alert('Access Denied: You can only edit your own staff details.');
+            return;
           }
+          nonTeachingList[idx] = Object.assign({}, nonTeachingList[idx], {
+            name, designation, role: subject, stateStaffCode, nationalCode, contact,
+            qualification, professionalQualification, dojService, dojSchool, dob, gender, category,
+            photo: photo || (nonTeachingList[idx].photo || '')
+          });
         } else {
+          if (!canEditAllStaffDetails(currentUser)) {
+            alert('Access Denied: Only Shaheen Sulthana, Anil Kumar, and Revathi can add new staff records.');
+            return;
+          }
           var newId = (nonTeachingList.length > 0) ? (Math.max(...nonTeachingList.map(s => s.id)) + 1) : 1;
           nonTeachingList.push({
             id: newId, name, designation, role: subject, stateStaffCode, nationalCode, contact,
@@ -18119,14 +18171,20 @@ var currentTimetableClass = 'Class 10';
         if (isEdit) {
           var targetId = parseInt(idVal, 10);
           var idx = staffList.findIndex(s => s.id === targetId);
-          if (idx !== -1) {
-            staffList[idx] = Object.assign({}, staffList[idx], {
-              name, designation, subject, stateStaffCode, nationalCode, contact,
-              qualification, professionalQualification, dojService, dojSchool, dob, gender, category,
-              photo: photo || (staffList[idx].photo || '')
-            });
+          if (idx === -1 || !canEditStaffRecord(staffList[idx], 'teaching')) {
+            alert('Access Denied: You can only edit your own staff details.');
+            return;
           }
+          staffList[idx] = Object.assign({}, staffList[idx], {
+            name, designation, subject, stateStaffCode, nationalCode, contact,
+            qualification, professionalQualification, dojService, dojSchool, dob, gender, category,
+            photo: photo || (staffList[idx].photo || '')
+          });
         } else {
+          if (!canEditAllStaffDetails(currentUser)) {
+            alert('Access Denied: Only Shaheen Sulthana, Anil Kumar, and Revathi can add new staff records.');
+            return;
+          }
           var newId = (staffList.length > 0) ? (Math.max(...staffList.map(s => s.id)) + 1) : 1;
           staffList.push({
             id: newId, name, designation, subject, stateStaffCode, nationalCode, contact,
