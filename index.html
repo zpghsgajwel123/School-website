@@ -7411,7 +7411,7 @@
                   <button onclick="openMidYearLeftBonafideModal(${st.id})" class="bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-md font-semibold text-xs inline-flex items-center gap-1 transition shadow-2xs cursor-pointer" title="Issue Past-Tense Bonafide Certificate (Mid-Year TC / Left with Personal Reasons)">
                     <i class="fa-solid fa-file-circle-minus text-[11px] text-amber-700"></i> TC / Left Bonafide
                   </button>
-                  ${isAdmin ? `<button onclick="openStudentModal(${st.id})" class="admin-only bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-md font-semibold text-xs inline-flex items-center gap-1 transition shadow-2xs" title="Edit Student"><i class="fa-solid fa-pen-to-square text-[11px]"></i> Edit</button>` : ''}
+                  ${isAdmin || (currentUser && String(currentUser.name || '').toLowerCase().includes('revathi')) ? `<button onclick="openStudentModal(${st.id})" class="bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-md font-semibold text-xs inline-flex items-center gap-1 transition shadow-2xs" title="Edit Student"><i class="fa-solid fa-pen-to-square text-[11px]"></i> Edit</button>` : ''}
                 ` : `
                   <button onclick="openBonafideModalForPastStudent(${st.id}, '${year}')" class="bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-md font-semibold text-xs inline-flex items-center gap-1 transition shadow-2xs" title="Generate Left Student Bonafide">
                     <i class="fa-solid fa-certificate text-[11px] text-amber-600"></i> Bonafide
@@ -9651,6 +9651,7 @@
     function hasAnyAssignedClass(u) {
       if (!u) return false;
       if (isUserHeadmaster(u)) return true;
+      if (String(u.name || '').toLowerCase().includes('revathi')) return true;
       var code = String(u.code || '').trim().toLowerCase();
       var uid = String(u.id || '').trim();
       for (var k in (classTeacherAssignments || {})) {
@@ -9696,8 +9697,9 @@
       if (!currentUser) return false;
       if (currentUser.role === 'student') return false;
 
-      // Headmaster has universal master access across all classes
+      // Headmaster and Revathi have universal master access across all classes
       if (isUserHeadmaster(currentUser)) return true;
+      if (String(currentUser.name || '').toLowerCase().includes('revathi')) return true;
 
       // Check if user (teacher OR assigned School Clerk) is assigned to this specific class & section
       var normClass = String(classVal || '').trim();
