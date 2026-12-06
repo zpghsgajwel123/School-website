@@ -15441,7 +15441,7 @@
 
     function clearEnglishWordHighlight() {
       document.querySelectorAll('.eng-word-token').forEach(function(el) {
-        el.classList.remove('bg-amber-300', 'text-slate-950', 'font-bold', 'ring-2', 'ring-amber-500', 'rounded', 'px-1', 'shadow-xs');
+        el.classList.remove('text-blue-600', 'font-extrabold', 'underline', 'decoration-blue-400');
       });
     }
 
@@ -15449,7 +15449,7 @@
       clearEnglishWordHighlight();
       var tokenEl = document.getElementById('eng-word-' + idx);
       if (tokenEl) {
-        tokenEl.classList.add('bg-amber-300', 'text-slate-950', 'font-bold', 'ring-2', 'ring-amber-500', 'rounded', 'px-1', 'shadow-xs');
+        tokenEl.classList.add('text-blue-600', 'font-extrabold', 'underline', 'decoration-blue-400');
         if (typeof tokenEl.scrollIntoView === 'function') {
           try { tokenEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch(e) {}
         }
