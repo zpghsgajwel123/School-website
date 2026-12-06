@@ -3495,6 +3495,7 @@
           </div>
           <span class="text-xs text-slate-500 font-semibold" id="english-filter-counter">Showing 15 Passages</span>
         </div>
+        <div class="flex items-center gap-1.5 flex-wrap pb-1 hidden" id="english-unit-filters"></div>
 
         <div id="english-passages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           <!-- Dynamically populated by renderStudentEnglish() -->
@@ -15332,7 +15333,21 @@
       return loaded;
     })();
     var currentEnglishLevelFilter = 'All';
+    var currentEnglishUnitFilter = 'All';
     var currentEnglishReaderIndex = 0;
+
+    function getEnglishUnitInfo(title) {
+      var t = String(title || '');
+      var uMatch = /unit\s*(\d+)/i.exec(t);
+      var pMatch = /(?:part\s*|\()(\d+)\)?/i.exec(t.replace(/unit\s*\d+/i, ''));
+      var unitNum = uMatch ? parseInt(uMatch[1], 10) : 999;
+      var partNum = pMatch ? parseInt(pMatch[1], 10) : 0;
+      return {
+        unitNum: unitNum,
+        partNum: partNum,
+        unitLabel: uMatch ? ('Unit ' + unitNum) : 'Other'
+      };
+    }
     var currentEnglishFontSize = 16;
 
     function getCompletedEnglishIds() {
@@ -15369,8 +15384,46 @@
       var navBadge = document.getElementById('nav-english-count-badge');
       if (navBadge) navBadge.textContent = englishPassages.length + (englishPassages.length === 1 ? ' Lesson' : ' Lessons');
 
-      var filtered = englishPassages.filter(function(p) {
+      var classFiltered = englishPassages.filter(function(p) {
         return currentEnglishLevelFilter === 'All' || (p.level || '').toLowerCase() === currentEnglishLevelFilter.toLowerCase();
+      });
+
+      var unitsMap = {};
+      classFiltered.forEach(function(p) {
+        var info = getEnglishUnitInfo(p.title);
+        unitsMap[info.unitLabel] = info.unitNum;
+      });
+      var unitLabels = Object.keys(unitsMap).sort(function(a, b) { return unitsMap[a] - unitsMap[b]; });
+      var unitFiltersEl = document.getElementById('english-unit-filters');
+      if (unitFiltersEl) {
+        if (unitLabels.length > 0) {
+          unitFiltersEl.classList.remove('hidden');
+          var allUnitActive = (currentEnglishUnitFilter === 'All');
+          var html = '<button type="button" onclick="filterEnglishUnit(\'All\')" class="px-2.5 py-1 rounded-md text-[11px] ' + (allUnitActive ? 'font-bold bg-sky-600 text-white shadow-2xs' : 'font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200') + ' transition cursor-pointer">All Units</button>';
+          html += unitLabels.map(function(u) {
+            var act = (currentEnglishUnitFilter === u);
+            return '<button type="button" onclick="filterEnglishUnit(\'' + escapeEmagText(u) + '\')" class="px-2.5 py-1 rounded-md text-[11px] ' + (act ? 'font-bold bg-sky-600 text-white shadow-2xs' : 'font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200') + ' transition cursor-pointer">' + escapeEmagText(u) + '</button>';
+          }).join('');
+          unitFiltersEl.innerHTML = html;
+        } else {
+          unitFiltersEl.classList.add('hidden');
+          unitFiltersEl.innerHTML = '';
+        }
+      }
+
+      var classOrder = { 'Class VI': 6, 'Class VII': 7, 'Class VIII': 8, 'Class IX': 9, 'Class X': 10 };
+      var filtered = classFiltered.filter(function(p) {
+        if (currentEnglishUnitFilter === 'All') return true;
+        return getEnglishUnitInfo(p.title).unitLabel === currentEnglishUnitFilter;
+      }).slice().sort(function(a, b) {
+        var ca = classOrder[a.level] || 99;
+        var cb = classOrder[b.level] || 99;
+        if (ca !== cb) return ca - cb;
+        var ia = getEnglishUnitInfo(a.title);
+        var ib = getEnglishUnitInfo(b.title);
+        if (ia.unitNum !== ib.unitNum) return ia.unitNum - ib.unitNum;
+        if (ia.partNum !== ib.partNum) return ia.partNum - ib.partNum;
+        return String(a.title || '').localeCompare(String(b.title || ''));
       });
 
       var counter = document.getElementById('english-filter-counter');
@@ -15416,6 +15469,7 @@
 
     function filterEnglishLevel(level) {
       currentEnglishLevelFilter = level;
+      currentEnglishUnitFilter = 'All';
       document.querySelectorAll('.btn-eng-filter').forEach(function(btn) {
         var txt = btn.textContent.trim().toLowerCase();
         var active = (level === 'All' && txt.includes('all')) || txt === level.toLowerCase();
@@ -15423,6 +15477,11 @@
           ? 'btn-eng-filter px-3 py-1.5 rounded-lg text-xs font-bold transition bg-emerald-600 text-white shadow-2xs cursor-pointer'
           : 'btn-eng-filter px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer';
       });
+      renderStudentEnglish();
+    }
+
+    function filterEnglishUnit(unitLabel) {
+      currentEnglishUnitFilter = unitLabel || 'All';
       renderStudentEnglish();
     }
 
