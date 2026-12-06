@@ -6340,8 +6340,12 @@
           <label class="text-[11px] font-semibold text-emerald-900 flex items-center gap-1.5 ml-1">
             <span>Voice:</span>
             <select id="eng-reader-voice" class="border border-emerald-300 rounded-md px-2 py-1 text-[11px] font-bold bg-white text-slate-700 outline-none">
-              <option value="female">Indian Female</option>
-              <option value="male">Indian Male</option>
+              <option value="female-1">Indian Female 1 (Clear)</option>
+              <option value="female-2">Indian Female 2 (Gentle)</option>
+              <option value="female-3">Indian Female 3 (Storyteller)</option>
+              <option value="male-1">Indian Male 1 (Deep)</option>
+              <option value="male-2">Indian Male 2 (Calm)</option>
+              <option value="male-3">Indian Male 3 (Storyteller)</option>
             </select>
           </label>
           <label class="text-[11px] font-semibold text-emerald-900 flex items-center gap-1.5 ml-1">
@@ -15423,20 +15427,24 @@
     var currentEnglishWordRanges = [];
     var englishFallbackTimer = null;
 
-    function getIndianEnglishVoice(gender) {
+    function getIndianEnglishVoice(voiceKey) {
       if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
       var voices = window.speechSynthesis.getVoices() || [];
       var enInVoices = voices.filter(function(v) { return (v.lang || '').toLowerCase().replace('_', '-').startsWith('en-in'); });
       var pool = enInVoices.length > 0 ? enInVoices : voices.filter(function(v) { return (v.lang || '').toLowerCase().startsWith('en'); });
       if (pool.length === 0) return null;
+      var key = String(voiceKey || 'female-1').toLowerCase();
+      var isMale = key.startsWith('male');
+      var variantIdx = Math.max(0, (parseInt(key.split('-')[1], 10) || 1) - 1);
       var femaleHints = ['female', 'heera', 'neerja', 'raveena', 'aditi', 'priya', 'kanya', 'samantha', 'zira', 'aria'];
       var maleHints = ['male', 'ravi', 'prabhat', 'rishi', 'david', 'mark', 'daniel', 'alex'];
-      var hints = (gender === 'male') ? maleHints : femaleHints;
-      var matched = pool.find(function(v) {
+      var hints = isMale ? maleHints : femaleHints;
+      var matches = pool.filter(function(v) {
         var n = (v.name || '').toLowerCase();
         return hints.some(function(h) { return n.includes(h); });
       });
-      return matched || pool[0];
+      var list = matches.length > 0 ? matches : pool;
+      return list[variantIdx % list.length];
     }
 
     function clearEnglishWordHighlight() {
@@ -15463,10 +15471,11 @@
         var utter = new SpeechSynthesisUtterance(text);
         utter.lang = 'en-IN';
         utter.rate = rate || 0.9;
-        var voiceGender = gender || (document.getElementById('eng-reader-voice')?.value || 'female');
-        var selectedVoice = getIndianEnglishVoice(voiceGender);
+        var voiceKey = gender || (document.getElementById('eng-reader-voice')?.value || 'female-1');
+        var selectedVoice = getIndianEnglishVoice(voiceKey);
         if (selectedVoice) utter.voice = selectedVoice;
-        utter.pitch = (voiceGender === 'male') ? 0.85 : 1.1;
+        var pitchMap = { 'female-1': 1.08, 'female-2': 1.20, 'female-3': 0.98, 'male-1': 0.85, 'male-2': 0.95, 'male-3': 0.75 };
+        utter.pitch = pitchMap[voiceKey] || (String(voiceKey).startsWith('male') ? 0.85 : 1.08);
         if (onWordBoundary) utter.onboundary = onWordBoundary;
         if (onEnd) utter.onend = onEnd;
         window.speechSynthesis.speak(utter);
