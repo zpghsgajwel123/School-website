@@ -8114,7 +8114,12 @@
           }
           if (cloudData.zphs_english_passages !== undefined && typeof englishPassages !== 'undefined') {
             var cloudEng = extractArray(cloudData.zphs_english_passages);
-            if (cloudEng.length > 0) {
+            var isCloudLegacyEng = cloudEng.length > 0 && cloudEng.every(function(p) { return p && String(p.id || '').startsWith('eng-'); });
+            if (isCloudLegacyEng && typeof defaultEnglishPassages !== 'undefined') {
+              englishPassages = cloneDefaultArray(defaultEnglishPassages);
+              try { localStorage.setItem('zphs_english_passages', JSON.stringify(englishPassages)); } catch(e){}
+              if (typeof syncToCloud === 'function') syncToCloud('zphs_english_passages', englishPassages);
+            } else if (cloudEng.length > 0) {
               englishPassages = cloudEng;
               try { localStorage.setItem('zphs_english_passages', JSON.stringify(englishPassages)); } catch(e){}
             }
