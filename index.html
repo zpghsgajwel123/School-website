@@ -3415,6 +3415,16 @@
         </div>
 
         <!-- Filter Tabs for Articles -->
+        <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-bold">
+          <button type="button" id="btn-eng-tab-passages" onclick="switchEnglishCornerTab('passages')" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white shadow-2xs transition cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-book-open text-[11px]"></i> <span>Textbook Passages</span>
+          </button>
+          <button type="button" id="btn-eng-tab-pictures" onclick="switchEnglishCornerTab('pictures')" class="px-3.5 py-1.5 rounded-lg text-slate-700 hover:text-slate-900 transition cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-image text-[11px]"></i> <span>Picture Reading &amp; Speaking</span>
+          </button>
+        </div>
+
+        <div id="english-passages-panel" class="space-y-5">
         <div class="flex items-center justify-between gap-3 flex-wrap border-b border-slate-200 pb-2">
           <div class="flex items-center gap-1.5 flex-wrap" id="emagazine-category-filters">
             <button type="button" onclick="filterEmagazineCategory('All')" class="btn-emag-filter px-3 py-1.5 rounded-lg text-xs font-bold transition bg-purple-600 text-white shadow-2xs cursor-pointer">
@@ -3484,6 +3494,16 @@
           </button>
         </div>
 
+        <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-bold">
+          <button type="button" id="btn-eng-tab-passages" onclick="switchEnglishCornerTab('passages')" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white shadow-2xs transition cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-book-open text-[11px]"></i> <span>Textbook Passages</span>
+          </button>
+          <button type="button" id="btn-eng-tab-pictures" onclick="switchEnglishCornerTab('pictures')" class="px-3.5 py-1.5 rounded-lg text-slate-700 hover:text-slate-900 transition cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-image text-[11px]"></i> <span>Picture Reading &amp; Speaking</span>
+          </button>
+        </div>
+
+        <div id="english-passages-panel" class="space-y-5">
         <div class="flex items-center justify-between gap-3 flex-wrap border-b border-slate-200 pb-2">
           <div class="flex items-center gap-1.5 flex-wrap" id="english-level-filters">
             <button type="button" onclick="filterEnglishLevel('All')" class="btn-eng-filter px-3 py-1.5 rounded-lg text-xs font-bold transition bg-emerald-600 text-white shadow-2xs cursor-pointer">All Classes</button>
@@ -3499,6 +3519,29 @@
 
         <div id="english-passages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           <!-- Dynamically populated by renderStudentEnglish() -->
+        </div>
+        </div>
+
+        <!-- PICTURE READING & SPEAKING PANEL -->
+        <div id="english-picture-reading-panel" class="hidden space-y-6">
+          <div class="bg-gradient-to-r from-indigo-800 via-purple-800 to-emerald-800 rounded-2xl p-5 text-white shadow-md flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 font-black text-[11px] px-2.5 py-0.5 rounded-full">
+                <i class="fa-solid fa-microphone-lines text-[10px]"></i> <span>Class VI–IX Speaking Skills</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-extrabold">Picture Reading: Speak Step by Step</h3>
+              <p class="text-xs text-indigo-100 max-w-2xl">Choose a picture on Family, Environment, Education, or Career and follow the 5-step speaking guide with audio support.</p>
+            </div>
+          </div>
+
+          <div id="english-pictures-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+          <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5 space-y-3">
+            <h4 class="text-sm font-extrabold text-amber-950 flex items-center gap-2">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i> <span>Suggested Pictures for Classroom Speaking Practice</span>
+            </h4>
+            <div id="english-suggested-pictures" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
         </div>
       </section>
 
@@ -6405,6 +6448,43 @@
             Close
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PICTURE READING STEP-BY-STEP SPEAKING STUDIO -->
+  <div id="modal-picture-speaking" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 hidden z-50">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-4xl w-full p-5 sm:p-7 space-y-4 relative flex flex-col max-h-[92vh]">
+      <button type="button" onclick="closePictureSpeakingModal()" class="absolute right-4 top-4 text-slate-400 hover:text-slate-700 transition p-1 cursor-pointer">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+      <div class="border-b border-slate-200 pb-3 pr-8 flex items-center gap-2 flex-wrap">
+        <span id="pic-modal-theme" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-900 border border-indigo-200">Family</span>
+        <span id="pic-modal-class" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-200">Class VI–VII</span>
+        <h3 id="pic-modal-title" class="text-base sm:text-lg font-extrabold text-slate-900">Picture Title</h3>
+      </div>
+      <div class="overflow-y-auto space-y-5 pr-1 flex-1">
+        <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100 max-h-72 flex items-center justify-center">
+          <img id="pic-modal-img" src="" alt="Picture Reading" class="w-full h-64 object-cover">
+        </div>
+        <div class="space-y-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-900 flex items-center gap-1.5">
+            <i class="fa-solid fa-shoe-prints text-indigo-600"></i> <span>5-Step Speaking Guide</span>
+          </h4>
+          <div id="pic-modal-steps" class="space-y-2.5"></div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-900">Model 5-Sentence Speech</h4>
+            <button type="button" onclick="speakCurrentPictureModel()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer flex items-center gap-1.5">
+              <i class="fa-solid fa-volume-high text-[10px]"></i> <span>Listen to Speech</span>
+            </button>
+          </div>
+          <p id="pic-modal-model" class="text-sm text-slate-800 font-serif leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="border-t border-slate-200 pt-3 flex justify-end">
+        <button type="button" onclick="closePictureSpeakingModal()" class="px-4 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition cursor-pointer">Close</button>
       </div>
     </div>
   </div>
@@ -15817,6 +15897,165 @@
       englishPassages = englishPassages.filter(function(x) { return String(x.id) !== String(id); });
       saveAndSyncEnglishPassages();
       renderStudentEnglish();
+    }
+
+    // --- PICTURE READING & SPEAKING SKILLS (CLASS VI-IX) ---
+    var defaultEnglishPictureLessons = [
+      {
+        id: 'pic-family',
+        theme: 'Family',
+        classRange: 'Class VI–VII',
+        title: 'A Happy Evening with Family',
+        image: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=80',
+        steps: [
+          { step: 'Step 1: What do you see?', prompt: 'Name the people and objects.', starter: 'In this picture, I see a happy family — parents, grandparents, and children sitting together.' },
+          { step: 'Step 2: What are they doing?', prompt: 'Use action words (is/are + -ing).', starter: 'They are smiling, talking warmly, and spending quality time together.' },
+          { step: 'Step 3: Where & When?', prompt: 'Describe the place and time.', starter: 'This scene takes place at home during a peaceful evening.' },
+          { step: 'Step 4: Why is it important?', prompt: 'Share the value or message.', starter: 'Family time builds love, respect, and emotional support for children.' },
+          { step: 'Step 5: Your Opinion', prompt: 'Connect to your own life.', starter: 'I also enjoy talking with my parents and helping my elders every evening.' }
+        ],
+        modelSpeech: 'In this picture, I see a happy family sitting together. The parents and children are smiling and talking warmly with one another. This scene takes place at home during a peaceful evening. Spending time with family teaches us love, care, and respect for elders. I also love sharing my school stories with my family every day.'
+      },
+      {
+        id: 'pic-environment',
+        theme: 'Environment',
+        classRange: 'Class VI–VIII',
+        title: 'Planting Trees for a Green Earth',
+        image: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1000&q=80',
+        steps: [
+          { step: 'Step 1: What do you see?', prompt: 'Name the people, plants, and tools.', starter: 'In this picture, I see green saplings, soil, and caring hands planting a young tree.' },
+          { step: 'Step 2: What are they doing?', prompt: 'Describe the action.', starter: 'Someone is gently planting a sapling in fresh soil to help it grow.' },
+          { step: 'Step 3: Where & When?', prompt: 'Describe the surroundings.', starter: 'This activity is happening outdoors in a bright, natural garden.' },
+          { step: 'Step 4: Why is it important?', prompt: 'Explain how trees help us.', starter: 'Trees give us oxygen, shade, rain, and keep our environment clean and cool.' },
+          { step: 'Step 5: Your Opinion', prompt: 'What can you do?', starter: 'Every student should plant at least one tree and water it regularly.' }
+        ],
+        modelSpeech: 'In this picture, I see a young green sapling being planted in fresh soil. Caring hands are placing the plant gently so it can grow strong. This takes place outdoors in a bright garden. Trees are very important because they give us oxygen, shade, and clean air. At our school, we should all plant and protect trees to keep our Earth green.'
+      },
+      {
+        id: 'pic-education',
+        theme: 'Education',
+        classRange: 'Class VII–IX',
+        title: 'Girls Learning in the Classroom',
+        image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=80',
+        steps: [
+          { step: 'Step 1: What do you see?', prompt: 'Name the students, books, and classroom.', starter: 'In this picture, I see girl students sitting at desks with notebooks and textbooks.' },
+          { step: 'Step 2: What are they doing?', prompt: 'Describe their learning activity.', starter: 'They are listening attentively, writing notes, and raising their hands to answer.' },
+          { step: 'Step 3: Where & When?', prompt: 'Mention the setting.', starter: 'This scene is inside a bright school classroom during a morning lesson.' },
+          { step: 'Step 4: Why is it important?', prompt: 'Explain the value of education.', starter: 'Education empowers girls with knowledge, confidence, and independence.' },
+          { step: 'Step 5: Your Opinion', prompt: 'Share your goal.', starter: 'I feel proud to study hard at ZPGHS Gajwel and achieve my dreams.' }
+        ],
+        modelSpeech: 'In this picture, I see girl students sitting in a bright classroom with their books open. They are listening carefully and actively participating in the lesson. This scene takes place at school during study hours. Education is very important because it gives girls knowledge, confidence, and a bright future. I love learning new things every day with my classmates.'
+      },
+      {
+        id: 'pic-career',
+        theme: 'Career',
+        classRange: 'Class VIII–IX',
+        title: 'Exploring Future Careers & Dreams',
+        image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1000&q=80',
+        steps: [
+          { step: 'Step 1: What do you see?', prompt: 'Identify the lab/workplace and tools.', starter: 'In this picture, I see a science laboratory with test tubes, beakers, and research equipment.' },
+          { step: 'Step 2: What are they doing?', prompt: 'Describe the professional work.', starter: 'A young researcher is carefully testing samples and observing results.' },
+          { step: 'Step 3: Where & When?', prompt: 'Mention the workplace.', starter: 'This takes place in a modern science and technology laboratory.' },
+          { step: 'Step 4: Why is it important?', prompt: 'Connect to careers.', starter: 'Careers in science, medicine, teaching, and engineering help solve real-world problems.' },
+          { step: 'Step 5: Your Opinion', prompt: 'State your ambition.', starter: 'I want to study well and build a meaningful career to serve society.' }
+        ],
+        modelSpeech: 'In this picture, I see a science laboratory filled with glass beakers and testing equipment. A researcher is carefully conducting an experiment to discover new solutions. This takes place in a modern laboratory. Science and technology careers help society by improving health, farming, and education. My goal is to work hard in school and become a successful professional.'
+      }
+    ];
+
+    var suggestedEnglishPictures = [
+      { theme: 'Family', title: 'Grandparents & Story Time', prompt: 'Describe how elders share wisdom and stories with children at home.' },
+      { theme: 'Environment', title: 'Clean & Plastic-Free Village', prompt: 'Talk about sorting dry/wet waste and keeping streets and water clean.' },
+      { theme: 'Education', title: 'School Library Reading Hour', prompt: 'Describe students choosing storybooks and dictionaries in the library.' },
+      { theme: 'Career', title: 'Doctor, Teacher & Engineer', prompt: 'Compare different professions and explain which career inspires you.' },
+      { theme: 'Environment', title: 'Rainwater Harvesting at School', prompt: 'Explain how saving rainwater helps plants and prevents water shortage.' },
+      { theme: 'Education', title: 'District Science Fair Exhibit', prompt: 'Describe students presenting a working model to judges and visitors.' }
+    ];
+
+    var currentPictureLesson = null;
+
+    function switchEnglishCornerTab(tab) {
+      var isPic = (tab === 'pictures');
+      var passPanel = document.getElementById('english-passages-panel');
+      var picPanel = document.getElementById('english-picture-reading-panel');
+      var btnPass = document.getElementById('btn-eng-tab-passages');
+      var btnPic = document.getElementById('btn-eng-tab-pictures');
+      var activeCls = 'px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white shadow-2xs transition cursor-pointer flex items-center gap-1.5';
+      var inactiveCls = 'px-3.5 py-1.5 rounded-lg text-slate-700 hover:text-slate-900 transition cursor-pointer flex items-center gap-1.5';
+      if (passPanel) passPanel.classList.toggle('hidden', isPic);
+      if (picPanel) picPanel.classList.toggle('hidden', !isPic);
+      if (btnPass) btnPass.className = isPic ? inactiveCls : activeCls;
+      if (btnPic) btnPic.className = isPic ? activeCls : inactiveCls;
+      if (isPic) renderEnglishPictureReading();
+    }
+
+    function renderEnglishPictureReading() {
+      var grid = document.getElementById('english-pictures-grid');
+      if (grid) {
+        grid.innerHTML = defaultEnglishPictureLessons.map(function(pic) {
+          var safeId = '\'' + escapeEmagText(pic.id) + '\'';
+          return '<div class="bg-white rounded-2xl border border-slate-200 shadow-2xs hover:shadow-md transition overflow-hidden flex flex-col">' +
+            '<div class="h-48 w-full bg-slate-100 relative overflow-hidden">' +
+              '<img src="' + escapeEmagText(pic.image) + '" alt="' + escapeEmagText(pic.title) + '" class="w-full h-full object-cover" loading="lazy">' +
+              '<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-600 text-white shadow-xs">' + escapeEmagText(pic.theme) + '</span>' +
+              '<span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/90 text-slate-800">' + escapeEmagText(pic.classRange) + '</span>' +
+            '</div>' +
+            '<div class="p-4 flex-1 flex flex-col justify-between space-y-3">' +
+              '<div>' +
+                '<h4 class="text-base font-bold text-slate-800">' + escapeEmagText(pic.title) + '</h4>' +
+                '<p class="text-xs text-slate-500 mt-1">5-step guided speaking practice + model speech audio</p>' +
+              '</div>' +
+              '<button type="button" onclick="openPictureSpeakingModal(' + safeId + ')" class="w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5">' +
+                '<i class="fa-solid fa-microphone-lines text-[11px]"></i> <span>Practice Speaking Step by Step</span>' +
+              '</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+      var sugEl = document.getElementById('english-suggested-pictures');
+      if (sugEl) {
+        sugEl.innerHTML = suggestedEnglishPictures.map(function(s) {
+          return '<div class="bg-white rounded-xl border border-amber-200 p-3 space-y-1">' +
+            '<span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">' + escapeEmagText(s.theme) + '</span>' +
+            '<div class="text-xs font-bold text-slate-800 pt-1">' + escapeEmagText(s.title) + '</div>' +
+            '<p class="text-[11px] text-slate-600 leading-relaxed">' + escapeEmagText(s.prompt) + '</p>' +
+          '</div>';
+        }).join('');
+      }
+    }
+
+    function openPictureSpeakingModal(id) {
+      var pic = defaultEnglishPictureLessons.find(function(x) { return x.id === id; }) || defaultEnglishPictureLessons[0];
+      if (!pic) return;
+      currentPictureLesson = pic;
+      document.getElementById('pic-modal-theme').textContent = pic.theme;
+      document.getElementById('pic-modal-class').textContent = pic.classRange;
+      document.getElementById('pic-modal-title').textContent = pic.title;
+      document.getElementById('pic-modal-img').src = pic.image;
+      document.getElementById('pic-modal-model').textContent = pic.modelSpeech;
+      document.getElementById('pic-modal-steps').innerHTML = pic.steps.map(function(st) {
+        var safeStarter = escapeEmagText(st.starter);
+        return '<div class="bg-slate-50 rounded-xl border border-slate-200 p-3 space-y-1">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<span class="text-xs font-extrabold text-indigo-800">' + escapeEmagText(st.step) + '</span>' +
+            '<button type="button" onclick="speakEnglishText(\'' + safeStarter + '\', 0.88)" class="px-2 py-0.5 rounded-md bg-indigo-100 hover:bg-indigo-200 text-indigo-800 text-[10px] font-bold cursor-pointer"><i class="fa-solid fa-volume-high mr-1"></i>Listen</button>' +
+          '</div>' +
+          '<div class="text-[11px] text-slate-500 font-medium">' + escapeEmagText(st.prompt) + '</div>' +
+          '<div class="text-xs text-slate-800 font-serif italic">"' + safeStarter + '"</div>' +
+        '</div>';
+      }).join('');
+      openModal('modal-picture-speaking');
+    }
+
+    function closePictureSpeakingModal() {
+      stopEnglishPassageAudio();
+      closeModal('modal-picture-speaking');
+    }
+
+    function speakCurrentPictureModel() {
+      if (currentPictureLesson && currentPictureLesson.modelSpeech) {
+        speakEnglishText(currentPictureLesson.modelSpeech, 0.88);
+      }
     }
 
     function handleEmagCategoryChange() {
