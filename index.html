@@ -6361,7 +6361,7 @@
             </select>
           </label>
         </div>
-        <span class="text-[11px] text-emerald-800 font-medium"><i class="fa-regular fa-hand-pointer mr-1"></i>Tap any word to hear pronunciation</span>
+        <span class="text-[11px] text-emerald-800 font-medium"><i class="fa-regular fa-hand-pointer mr-1"></i>Tap any word to start reading from there</span>
       </div>
 
       <div id="eng-reader-scroll" class="overflow-y-auto space-y-5 pr-1 flex-1">
@@ -15486,6 +15486,7 @@
     }
 
     var currentEnglishWordRanges = [];
+    var currentEnglishStartWordIndex = 0;
     var englishFallbackTimer = null;
 
     function getIndianEnglishVoice(voiceKey) {
@@ -15550,6 +15551,7 @@
         clearInterval(englishFallbackTimer);
         englishFallbackTimer = null;
       }
+      currentEnglishStartWordIndex = 0;
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         try { window.speechSynthesis.cancel(); } catch(e) {}
       }
@@ -15605,8 +15607,7 @@
             var end = charCursor + tok.length;
             currentEnglishWordRanges.push({ idx: idx, start: start, end: end });
             charCursor = end;
-            var safeWord = escapeEmagText(cleanWord);
-            return '<span id="eng-word-' + idx + '" onclick="speakEnglishText(\'' + safeWord + '\', 0.85)" class="eng-word-token cursor-pointer hover:bg-emerald-100 hover:text-emerald-900 rounded transition">' + escapeEmagText(tok) + '</span>';
+            return '<span id="eng-word-' + idx + '" onclick="playEnglishPassageAudio(' + idx + ')" class="eng-word-token cursor-pointer hover:bg-emerald-100 hover:text-emerald-900 rounded transition">' + escapeEmagText(tok) + '</span>';
           }).join('');
           if (pIdx < paragraphs.length - 1) charCursor += 1;
           return '<p class="mb-3 last:mb-0">' + tokens + '</p>';
@@ -15659,19 +15660,27 @@
       openEditEnglishPassageModal(p.id);
     }
 
-    function playEnglishPassageAudio() {
+    function playEnglishPassageAudio(startWordIdx) {
       var p = englishPassages[currentEnglishReaderIndex];
       if (!p) return;
+      var startIdx = (typeof startWordIdx === 'number' && !isNaN(startWordIdx) && startWordIdx >= 0 && startWordIdx < currentEnglishWordRanges.length)
+        ? startWordIdx
+        : currentEnglishStartWordIndex;
       stopEnglishPassageAudio();
+      currentEnglishStartWordIndex = startIdx;
+
       var speedSel = document.getElementById('eng-reader-speed');
       var rate = speedSel ? parseFloat(speedSel.value) || 0.9 : 0.9;
-      var voiceGender = document.getElementById('eng-reader-voice')?.value || 'female';
+      var voiceGender = document.getElementById('eng-reader-voice')?.value || 'female-1';
       var plainText = String(p.body || '').replace(/\s+/g, ' ').trim();
+      var startRange = currentEnglishWordRanges[startIdx];
+      var charOffset = startRange ? startRange.start : 0;
+      var spokenText = plainText.slice(charOffset);
       var boundaryFired = false;
-      var fallbackIdx = 0;
+      var fallbackIdx = startIdx;
 
       if (currentEnglishWordRanges.length > 0) {
-        highlightEnglishWordAt(0);
+        highlightEnglishWordAt(startIdx);
         var msPerWord = Math.round(380 / rate);
         englishFallbackTimer = setInterval(function() {
           if (boundaryFired) {
@@ -15689,10 +15698,10 @@
         }, msPerWord);
       }
 
-      speakEnglishText(plainText, rate, function(ev) {
+      speakEnglishText(spokenText, rate, function(ev) {
         if (ev && typeof ev.charIndex === 'number') {
           boundaryFired = true;
-          var ci = ev.charIndex;
+          var ci = charOffset + ev.charIndex;
           var match = currentEnglishWordRanges.find(function(r) { return ci >= r.start && ci <= r.end; });
           if (!match) {
             match = currentEnglishWordRanges.find(function(r) { return r.start >= ci; });
