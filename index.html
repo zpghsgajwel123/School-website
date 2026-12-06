@@ -15460,6 +15460,7 @@
       var completedCount = englishPassages.filter(function(p) { return completed.includes(String(p.id)); }).length;
       var progBadge = document.getElementById('english-progress-badge');
       if (progBadge) progBadge.textContent = completedCount + ' / ' + englishPassages.length + ' Completed';
+      if (typeof renderEnglishPictureReading === 'function') renderEnglishPictureReading();
 
       var navBadge = document.getElementById('nav-english-count-badge');
       if (navBadge) navBadge.textContent = englishPassages.length + (englishPassages.length === 1 ? ' Lesson' : ' Lessons');
@@ -16066,7 +16067,7 @@
         return '<div class="bg-slate-50 rounded-xl border border-slate-200 p-3 space-y-1">' +
           '<div class="flex items-center justify-between gap-2">' +
             '<span class="text-xs font-extrabold text-indigo-800">' + escapeEmagText(st.step) + '</span>' +
-            '<button type="button" onclick="speakEnglishText(\'' + safeStarter + '\', 0.88)" class="px-2 py-0.5 rounded-md bg-indigo-100 hover:bg-indigo-200 text-indigo-800 text-[10px] font-bold cursor-pointer"><i class="fa-solid fa-volume-high mr-1"></i>Listen</button>' +
+            '<button type="button" data-speak="' + safeStarter + '" onclick="speakEnglishText(this.getAttribute(\'data-speak\'), 0.88)" class="px-2 py-0.5 rounded-md bg-indigo-100 hover:bg-indigo-200 text-indigo-800 text-[10px] font-bold cursor-pointer"><i class="fa-solid fa-volume-high mr-1"></i>Listen</button>' +
           '</div>' +
           '<div class="text-[11px] text-slate-500 font-medium">' + escapeEmagText(st.prompt) + '</div>' +
           '<div class="text-xs text-slate-800 font-serif italic">"' + safeStarter + '"</div>' +
