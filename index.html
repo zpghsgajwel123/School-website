@@ -751,6 +751,12 @@
           <span data-en="E-Magazine: 'Sankalp'" data-te="ఈ-మ్యాగజైన్: 'సంకల్ప్'">E-Magazine: 'Sankalp'</span>
           <span id="nav-emag-count-badge" class="ml-auto text-[10px] bg-purple-100 text-purple-800 font-bold px-1.5 py-0.5 rounded-full border border-purple-200">7 Articles</span>
         </a>
+        <!-- Student English Reading Nav Button -->
+        <a href="#student-english" onclick="switchTab('student-english')" id="nav-student-english" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+          <i class="fa-solid fa-headphones-simple w-5 text-center text-emerald-600"></i>
+          <span data-en="Student English" data-te="విద్యార్థుల ఇంగ్లీష్ రీడింగ్">Student English</span>
+          <span id="nav-english-count-badge" class="ml-auto text-[10px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.5 rounded-full border border-emerald-200">6 Lessons</span>
+        </a>
         <a href="#holidays" onclick="switchTab('holidays')" id="nav-holidays" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
           <i class="fa-solid fa-umbrella-beach w-5 text-center"></i>
           <span data-en="Holidays List" data-te="సెలవుల జాబితా">Holidays List</span>
@@ -3439,6 +3445,57 @@
         <!-- Articles Grid Container -->
         <div id="emagazine-articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           <!-- Dynamically populated by renderEmagazine() -->
+        </div>
+      </section>
+
+      <!-- SECTION 13: STUDENT ENGLISH READING LAB -->
+      <section id="section-student-english" class="content-section hidden space-y-6">
+        <div class="pb-3 border-b border-slate-200 flex flex-col sm:flex-row justify-between sm:items-center gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+              <h2 class="text-xl font-bold text-slate-800" data-en="Student English" data-te="విద్యార్థుల ఇంగ్లీష్ రీడింగ్">Student English</h2>
+              <span class="text-xs bg-emerald-100 text-emerald-900 font-bold px-2.5 py-0.5 rounded-full border border-emerald-200">Reading &amp; Fluency Lab</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5" data-en="Graded English reading passages with Read-Aloud audio, vocabulary meanings, and comprehension practice." data-te="విద్యార్థుల ఆంగ్ల పఠన సామర్థ్యాన్ని పెంచేందుకు ఆడియో పఠనం, పదాల అర్థాలు మరియు ప్రశ్నలతో కూడిన పాఠాలు.">
+              Graded English reading passages with Read-Aloud audio, vocabulary meanings, and comprehension practice.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="english-progress-badge" class="text-xs font-bold bg-sky-50 text-sky-800 border border-sky-200 px-3 py-1.5 rounded-lg">0 / 6 Completed</span>
+            <button type="button" onclick="openAddEnglishPassageModal()" class="english-admin-action hidden bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition flex items-center gap-1.5 shadow-2xs cursor-pointer">
+              <i class="fa-solid fa-plus"></i> <span>Add Passage</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-r from-emerald-800 via-teal-800 to-sky-900 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="space-y-1.5 text-center md:text-left">
+            <div class="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 font-black text-[11px] px-2.5 py-0.5 rounded-full">
+              <i class="fa-solid fa-volume-high text-[10px]"></i> <span>Interactive Read-Aloud &amp; Vocabulary</span>
+            </div>
+            <h3 class="text-lg sm:text-2xl font-extrabold">Enhance Your English Reading Ability</h3>
+            <p class="text-xs sm:text-sm text-emerald-100 max-w-2xl">
+              Listen to clear pronunciation, tap any word to hear it spoken, learn meanings, and test your understanding with quick questions.
+            </p>
+          </div>
+          <button type="button" onclick="openEnglishReaderModal()" class="shrink-0 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition flex items-center gap-2 shadow-lg cursor-pointer">
+            <i class="fa-solid fa-play"></i> <span>Start Reading Lesson 1</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 flex-wrap border-b border-slate-200 pb-2">
+          <div class="flex items-center gap-1.5 flex-wrap" id="english-level-filters">
+            <button type="button" onclick="filterEnglishLevel('All')" class="btn-eng-filter px-3 py-1.5 rounded-lg text-xs font-bold transition bg-emerald-600 text-white shadow-2xs cursor-pointer">All Levels</button>
+            <button type="button" onclick="filterEnglishLevel('Beginner')" class="btn-eng-filter px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">Beginner (Class VI–VII)</button>
+            <button type="button" onclick="filterEnglishLevel('Intermediate')" class="btn-eng-filter px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">Intermediate (Class VIII–IX)</button>
+            <button type="button" onclick="filterEnglishLevel('Advanced')" class="btn-eng-filter px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">Advanced (Class X)</button>
+          </div>
+          <span class="text-xs text-slate-500 font-semibold" id="english-filter-counter">Showing 6 Passages</span>
+        </div>
+
+        <div id="english-passages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Dynamically populated by renderStudentEnglish() -->
         </div>
       </section>
 
@@ -6248,6 +6305,131 @@
     </div>
   </div>
 
+  <!-- MODAL: STUDENT ENGLISH READING STUDIO -->
+  <div id="modal-english-reader" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 hidden z-50">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-4xl w-full p-5 sm:p-7 space-y-4 relative flex flex-col max-h-[92vh]">
+      <button type="button" onclick="closeEnglishReaderModal()" class="absolute right-4 top-4 text-slate-400 hover:text-slate-700 transition p-1 cursor-pointer">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+
+      <div class="border-b border-slate-200 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 pr-8">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="eng-reader-level" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-200">Beginner</span>
+          <span class="text-xs font-bold text-slate-700" id="eng-reader-title">Reading Passage</span>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="eng-reader-position" class="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">Lesson 1 of 6</span>
+          <div class="inline-flex items-center gap-1 bg-slate-100 rounded-lg px-1.5 py-0.5 border border-slate-200">
+            <button type="button" onclick="adjustEnglishFontSize(-1)" class="px-1.5 py-0.5 text-[11px] font-bold text-slate-700 hover:text-emerald-700 cursor-pointer" title="Decrease Font Size">A-</button>
+            <button type="button" onclick="adjustEnglishFontSize(1)" class="px-1.5 py-0.5 text-[11px] font-bold text-slate-700 hover:text-emerald-700 cursor-pointer" title="Increase Font Size">A+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audio Read-Aloud Controls -->
+      <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-3 flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" id="btn-eng-play" onclick="playEnglishPassageAudio()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition flex items-center gap-1.5 shadow-2xs cursor-pointer">
+            <i class="fa-solid fa-volume-high"></i> <span>Read Aloud</span>
+          </button>
+          <button type="button" id="btn-eng-stop" onclick="stopEnglishPassageAudio()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold px-3 py-1.5 rounded-lg text-xs transition flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-stop"></i> <span>Stop</span>
+          </button>
+          <label class="text-[11px] font-semibold text-emerald-900 flex items-center gap-1.5 ml-1">
+            <span>Speed:</span>
+            <select id="eng-reader-speed" class="border border-emerald-300 rounded-md px-2 py-1 text-[11px] font-bold bg-white text-slate-700 outline-none">
+              <option value="0.75">0.75x (Slow)</option>
+              <option value="0.9" selected>0.9x (Clear)</option>
+              <option value="1.0">1.0x (Normal)</option>
+              <option value="1.15">1.15x (Fast)</option>
+            </select>
+          </label>
+        </div>
+        <span class="text-[11px] text-emerald-800 font-medium"><i class="fa-regular fa-hand-pointer mr-1"></i>Tap any word to hear pronunciation</span>
+      </div>
+
+      <div id="eng-reader-scroll" class="overflow-y-auto space-y-5 pr-1 flex-1">
+        <!-- Passage Text (Interactive Words) -->
+        <div id="eng-reader-body" class="bg-slate-50/70 p-4 sm:p-5 rounded-xl border border-slate-200 font-serif text-slate-800 leading-loose text-base select-text"></div>
+
+        <!-- Vocabulary Builder -->
+        <div class="bg-amber-50/60 border border-amber-200 rounded-xl p-4 space-y-2.5">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
+            <i class="fa-solid fa-spell-check text-amber-600"></i> <span>Key Vocabulary &amp; Meanings</span>
+          </h4>
+          <div id="eng-reader-vocab" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- Comprehension Check -->
+        <div class="bg-sky-50/60 border border-sky-200 rounded-xl p-4 space-y-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-900 flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-question text-sky-600"></i> <span>Quick Comprehension Check</span>
+          </h4>
+          <div id="eng-reader-quiz" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-200 pt-3 flex items-center justify-between flex-wrap gap-2">
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-eng-prev" onclick="navigateEnglishReader(-1)" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold transition cursor-pointer">
+            <i class="fa-solid fa-chevron-left text-[10px] mr-1"></i>Previous
+          </button>
+          <button type="button" id="btn-eng-next" onclick="navigateEnglishReader(1)" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold transition cursor-pointer">
+            Next<i class="fa-solid fa-chevron-right text-[10px] ml-1"></i>
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-eng-mark-read" onclick="markCurrentEnglishPassageRead()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-2xs cursor-pointer">
+            <i class="fa-solid fa-check mr-1"></i>Mark as Completed
+          </button>
+          <button type="button" onclick="closeEnglishReaderModal()" class="px-4 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition cursor-pointer">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT STUDENT ENGLISH PASSAGE -->
+  <div id="modal-add-english-passage" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden z-50 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-lg w-full p-6 space-y-4 relative max-h-[92vh] overflow-y-auto my-4">
+      <button type="button" onclick="closeModal('modal-add-english-passage')" class="absolute right-4 top-4 text-slate-400 hover:text-slate-600 cursor-pointer">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <div>
+        <h3 id="eng-form-modal-title" class="text-base font-bold text-slate-800">Add English Reading Passage</h3>
+        <p class="text-xs text-slate-500">Create a graded reading lesson for Student English.</p>
+      </div>
+      <form id="form-add-english-passage" onsubmit="handleSaveEnglishPassage(event)" class="space-y-3">
+        <input type="hidden" id="eng-form-id">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Passage Title *</label>
+          <input type="text" id="eng-form-title" required placeholder="e.g. The Value of Time" class="w-full border border-slate-300 rounded-lg p-2 text-xs outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Reading Level *</label>
+          <select id="eng-form-level" class="w-full border border-slate-300 rounded-lg p-2 text-xs outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+            <option value="Beginner">Beginner (Class VI–VII)</option>
+            <option value="Intermediate">Intermediate (Class VIII–IX)</option>
+            <option value="Advanced">Advanced (Class X)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Reading Passage Text *</label>
+          <textarea id="eng-form-body" rows="5" required placeholder="Enter the English reading passage..." class="w-full border border-slate-300 rounded-lg p-2 text-xs outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Vocabulary (one per line: word - meaning)</label>
+          <textarea id="eng-form-vocab" rows="3" placeholder="curiosity - strong desire to know&#10;determination - firmness of purpose" class="w-full border border-slate-300 rounded-lg p-2 text-xs outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-add-english-passage')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg border border-slate-300">Cancel</button>
+          <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 text-xs rounded-lg shadow-xs cursor-pointer">Save Passage</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL: ADD / PUBLISH E-MAGAZINE ARTICLE -->
   <div id="modal-add-emagazine" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden z-50 overflow-y-auto">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-lg w-full p-6 space-y-4 relative max-h-[92vh] overflow-y-auto my-4">
@@ -7926,6 +8108,13 @@
               try { localStorage.setItem('zphs_past_magazines', JSON.stringify(pastMagazinesList)); } catch(e){}
             }
           }
+          if (cloudData.zphs_english_passages !== undefined && typeof englishPassages !== 'undefined') {
+            var cloudEng = extractArray(cloudData.zphs_english_passages);
+            if (cloudEng.length > 0) {
+              englishPassages = cloudEng;
+              try { localStorage.setItem('zphs_english_passages', JSON.stringify(englishPassages)); } catch(e){}
+            }
+          }
           if (typeof syncOfficialDobs === 'function') {
             syncOfficialDobs();
           }
@@ -7979,6 +8168,9 @@
           });
           syncToCloud('zphs_past_magazines', seedPast);
         }
+        if ((!data.zphs_english_passages || extractArray(data.zphs_english_passages).length === 0) && typeof englishPassages !== 'undefined' && englishPassages.length > 0) {
+          syncToCloud('zphs_english_passages', englishPassages);
+        }
       })
       .catch(function() {});
     }
@@ -8007,6 +8199,7 @@
       renderHolidays();
       renderActivities();
       if (typeof renderEmagazine === 'function') renderEmagazine();
+      if (typeof renderStudentEnglish === 'function') renderStudentEnglish();
       renderTimetable(currentTimetableClass || 'Class 10');
       if (typeof renderClasswiseStudents === 'function') renderClasswiseStudents();
       if (currentUser && currentUser.role === 'student' && typeof renderStudentPortalView === 'function') renderStudentPortalView();
@@ -8142,6 +8335,7 @@
       else if (tabId === 'holidays') renderHolidays();
       else if (tabId === 'activities') renderActivities();
       else if (tabId === 'emagazine') renderEmagazine();
+      else if (tabId === 'student-english') renderStudentEnglish();
       else if (tabId === 'mdm') renderMDMTable();
       else if (tabId === 'timetable') renderTimetable(currentTimetableClass || 'Class 10');
       else if (tabId === 'exams') {
@@ -10809,6 +11003,7 @@
       if (typeof renderTimetable === 'function') renderTimetable();
       if (typeof renderActivities === 'function') renderActivities();
       if (typeof renderEmagazine === 'function') renderEmagazine();
+      if (typeof renderStudentEnglish === 'function') renderStudentEnglish();
       if (typeof renderHolidays === 'function') renderHolidays();
       if (typeof renderNotices === 'function') renderNotices();
       if (typeof renderMDMTable === 'function') renderMDMTable();
@@ -14863,6 +15058,422 @@
       } else {
         alert('Please allow popups to download the full E-Magazine issue.');
       }
+    }
+
+    // --- STUDENT ENGLISH READING & FLUENCY LAB ENGINE ---
+    var defaultEnglishPassages = [
+      {
+        id: 'eng-1',
+        title: 'My Morning Routine at School',
+        level: 'Beginner',
+        readTime: '2 min read',
+        body: 'Every morning, I wake up early at six o\'clock. I brush my teeth, take a bath, and wear my neat school uniform. After eating a healthy breakfast, I pack my books and walk to ZPHS Girls High School in Gajwel with my friends.\n\nAt school, we gather in the assembly ground at nine o\'clock. We sing the prayer song, listen to the daily news, and learn a new English word every day. Reading for fifteen minutes daily helps me speak clearly and understand my lessons better.',
+        vocab: [
+          { word: 'uniform', meaning: 'special clothes worn by students (పాఠశాల దుస్తులు)' },
+          { word: 'gather', meaning: 'come together in a group (కలవడం)' },
+          { word: 'healthy', meaning: 'good for the body and mind (ఆరోగ్యకరమైన)' },
+          { word: 'clearly', meaning: 'in a way that is easy to hear and understand (స్పష్టంగా)' }
+        ],
+        quiz: [
+          { q: 'What time does the student wake up every morning?', options: ['Five o\'clock', 'Six o\'clock', 'Seven o\'clock'], ans: 1 },
+          { q: 'What helps the student speak clearly?', options: ['Reading for fifteen minutes daily', 'Skipping breakfast', 'Sleeping in class'], ans: 0 }
+        ]
+      },
+      {
+        id: 'eng-2',
+        title: 'The Power of Reading Books',
+        level: 'Beginner',
+        readTime: '2 min read',
+        body: 'Books are our best friends. A good book can take us to new places without leaving our classroom. When we read stories, we meet brave characters, learn about nature, and discover how people solve problems.\n\nIn our school library, there are storybooks, science magazines, and dictionaries. Whenever we find a difficult word, we check its meaning and use it in a simple sentence. Little by little, our vocabulary grows stronger every week.',
+        vocab: [
+          { word: 'discover', meaning: 'find something new (కనుగొనడం)' },
+          { word: 'characters', meaning: 'people or animals in a story (పాత్రలు)' },
+          { word: 'vocabulary', meaning: 'the words a person knows and uses (పదజాలం)' },
+          { word: 'dictionary', meaning: 'a book that gives meanings of words (నిఘంటువు)' }
+        ],
+        quiz: [
+          { q: 'What should we do when we find a difficult word?', options: ['Ignore it', 'Check its meaning and use it in a sentence', 'Close the book'], ans: 1 }
+        ]
+      },
+      {
+        id: 'eng-3',
+        title: 'Dr. A.P.J. Abdul Kalam: The Missile Man',
+        level: 'Intermediate',
+        readTime: '3 min read',
+        body: 'Dr. Avul Pakir Jainulabdeen Abdul Kalam was born in Rameswaram, Tamil Nadu, in a humble family. As a young boy, he sold newspapers to support his education, yet he never stopped dreaming big.\n\nThrough hard work, curiosity, and discipline, he became one of India\'s greatest aerospace scientists and later served as the eleventh President of India. He always told students: "Dream is not that which you see while sleeping; it is something that does not let you sleep." His life teaches us that determination can overcome any difficulty.',
+        vocab: [
+          { word: 'humble', meaning: 'modest and simple, not proud (సాధారణమైన / వినయపూర్వకమైన)' },
+          { word: 'curiosity', meaning: 'a strong desire to learn or know (తెలుసుకోవాలనే ఆసక్తి)' },
+          { word: 'determination', meaning: 'firmness of purpose (దృఢ సంకల్పం)' },
+          { word: 'overcome', meaning: 'succeed in dealing with a problem (అధిగమించడం)' }
+        ],
+        quiz: [
+          { q: 'Where was Dr. A.P.J. Abdul Kalam born?', options: ['Hyderabad', 'Rameswaram', 'Bengaluru'], ans: 1 },
+          { q: 'Which quality did Dr. Kalam encourage students to have?', options: ['Laziness', 'Determination and big dreams', 'Fear of failure'], ans: 1 }
+        ]
+      },
+      {
+        id: 'eng-4',
+        title: 'Protecting Our Green Campus',
+        level: 'Intermediate',
+        readTime: '3 min read',
+        body: 'Trees are the lungs of our planet. They absorb carbon dioxide, release fresh oxygen, and provide cool shade during hot summer afternoons. At ZPGHS Gajwel, students participate actively in planting native saplings and watering them every week.\n\nWe also practice keeping our classrooms plastic-free and sorting dry waste from wet waste. When every student takes responsibility for one small green habit, the entire school becomes cleaner, healthier, and more beautiful.',
+        vocab: [
+          { word: 'absorb', meaning: 'take in or soak up (శోషించుకోవడం)' },
+          { word: 'saplings', meaning: 'young trees (చిన్న మొక్కలు)' },
+          { word: 'responsibility', meaning: 'a duty to take care of something (బాధ్యత)' }
+        ],
+        quiz: [
+          { q: 'Why are trees called the lungs of our planet?', options: ['They absorb carbon dioxide and release oxygen', 'They use plastic', 'They block sunlight'], ans: 0 }
+        ]
+      },
+      {
+        id: 'eng-5',
+        title: 'Digital Literacy & Safe Internet Habits',
+        level: 'Advanced',
+        readTime: '4 min read',
+        body: 'Modern technology has transformed how students learn. With a smartphone or computer, learners in rural and urban schools alike can access educational videos, online dictionaries, and science simulations within seconds.\n\nHowever, responsible digital citizenship requires caution. Students should verify information from trusted educational sources, protect their personal passwords, and balance screen time with outdoor games and face-to-face conversations. Technology works best when it serves as a tool for curiosity rather than a distraction.',
+        vocab: [
+          { word: 'transformed', meaning: 'changed completely in form or nature (పూర్తిగా మార్చివేసింది)' },
+          { word: 'verify', meaning: 'check that something is true or accurate (నిర్ధారించడం)' },
+          { word: 'distraction', meaning: 'something that takes attention away (పరధ్యానం)' }
+        ],
+        quiz: [
+          { q: 'What is a key habit of responsible digital citizenship?', options: ['Sharing passwords with strangers', 'Verifying information from trusted sources', 'Spending all night on screens'], ans: 1 }
+        ]
+      },
+      {
+        id: 'eng-6',
+        title: 'Confidence Through Public Speaking',
+        level: 'Advanced',
+        readTime: '3 min read',
+        body: 'Speaking in front of an audience can feel intimidating at first, even for bright students. Yet communication is a skill that improves rapidly with regular practice. Starting with short morning assembly announcements or reading a paragraph aloud in class builds steady confidence.\n\nGood speakers focus on three simple habits: maintaining calm posture, speaking at a measured pace, and making eye contact with listeners. Over time, hesitation fades, and every student discovers the power of her own voice.',
+        vocab: [
+          { word: 'intimidating', meaning: 'frightening or making one feel nervous (భయపెట్టేలా)' },
+          { word: 'rapidly', meaning: 'very quickly (వేగంగా)' },
+          { word: 'hesitation', meaning: 'pausing because of uncertainty (సంకోచం)' }
+        ],
+        quiz: [
+          { q: 'Which habit helps make a good public speaker?', options: ['Speaking as fast as possible', 'Maintaining calm posture and measured pace', 'Looking at the floor'], ans: 1 }
+        ]
+      }
+    ];
+
+    var englishPassages = loadStorageArray('zphs_english_passages', defaultEnglishPassages);
+    var currentEnglishLevelFilter = 'All';
+    var currentEnglishReaderIndex = 0;
+    var currentEnglishFontSize = 16;
+
+    function getCompletedEnglishIds() {
+      try {
+        var raw = localStorage.getItem('zphs_english_read_ids');
+        if (raw) return JSON.parse(raw) || [];
+      } catch(e) {}
+      return [];
+    }
+
+    function saveAndSyncEnglishPassages() {
+      try { localStorage.setItem('zphs_english_passages', JSON.stringify(englishPassages)); } catch(e) {}
+      if (typeof syncToCloud === 'function') syncToCloud('zphs_english_passages', englishPassages);
+    }
+
+    function renderStudentEnglish() {
+      var grid = document.getElementById('english-passages-grid');
+      if (!grid) return;
+      if (!englishPassages || englishPassages.length === 0) {
+        englishPassages = cloneDefaultArray(defaultEnglishPassages);
+      }
+
+      var canManage = canManageEmagazine();
+      document.querySelectorAll('.english-admin-action').forEach(function(el) {
+        if (canManage) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+
+      var completed = getCompletedEnglishIds();
+      var completedCount = englishPassages.filter(function(p) { return completed.includes(String(p.id)); }).length;
+      var progBadge = document.getElementById('english-progress-badge');
+      if (progBadge) progBadge.textContent = completedCount + ' / ' + englishPassages.length + ' Completed';
+
+      var navBadge = document.getElementById('nav-english-count-badge');
+      if (navBadge) navBadge.textContent = englishPassages.length + (englishPassages.length === 1 ? ' Lesson' : ' Lessons');
+
+      var filtered = englishPassages.filter(function(p) {
+        return currentEnglishLevelFilter === 'All' || (p.level || '').toLowerCase() === currentEnglishLevelFilter.toLowerCase();
+      });
+
+      var counter = document.getElementById('english-filter-counter');
+      if (counter) counter.textContent = 'Showing ' + filtered.length + ' of ' + englishPassages.length + ' Passages';
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="col-span-full py-10 text-center bg-white rounded-2xl border border-dashed border-slate-300 p-6 space-y-2"><i class="fa-solid fa-book-open text-3xl text-emerald-300"></i><h4 class="text-sm font-bold text-slate-700">No passages in this level yet</h4><button type="button" onclick="filterEnglishLevel(\'All\')" class="px-3 py-1.5 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg cursor-pointer">Show All Levels</button></div>';
+        return;
+      }
+
+      var levelBadges = {
+        'Beginner': 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        'Intermediate': 'bg-sky-100 text-sky-800 border-sky-200',
+        'Advanced': 'bg-purple-100 text-purple-800 border-purple-200'
+      };
+
+      grid.innerHTML = filtered.map(function(p) {
+        var isDone = completed.includes(String(p.id));
+        var badgeCls = levelBadges[p.level] || 'bg-slate-100 text-slate-800 border-slate-200';
+        var safeId = '\'' + escapeEmagText(String(p.id)) + '\'';
+        var preview = (p.body || '').replace(/\s+/g, ' ').substring(0, 130) + '...';
+        return '<div class="bg-white rounded-2xl border border-slate-200 shadow-2xs hover:shadow-md hover:border-emerald-300 transition p-5 flex flex-col justify-between space-y-3">' +
+          '<div class="space-y-2">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ' + badgeCls + '">' + escapeEmagText(p.level || 'Beginner') + '</span>' +
+              (isDone ? '<span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full"><i class="fa-solid fa-check mr-1"></i>Completed</span>' : '<span class="text-[11px] text-slate-400 font-medium"><i class="fa-regular fa-clock text-[10px]"></i> ' + escapeEmagText(p.readTime || '2 min read') + '</span>') +
+            '</div>' +
+            '<h3 class="text-base font-bold text-slate-800 leading-snug">' + escapeEmagText(p.title) + '</h3>' +
+            '<p class="text-xs text-slate-600 leading-relaxed line-clamp-3">' + escapeEmagText(preview) + '</p>' +
+          '</div>' +
+          '<div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">' +
+            '<span class="text-[11px] text-slate-500 font-medium"><i class="fa-solid fa-spell-check text-amber-600 mr-1"></i>' + ((p.vocab || []).length) + ' Words</span>' +
+            '<div class="flex items-center gap-1.5">' +
+              (canManage ? '<button type="button" onclick="openEditEnglishPassageModal(' + safeId + ')" class="px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-600 text-indigo-600 hover:text-white text-xs font-bold transition cursor-pointer" title="Edit"><i class="fa-solid fa-pen-to-square text-[10px]"></i></button><button type="button" onclick="deleteEnglishPassage(' + safeId + ')" class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-xs font-bold transition cursor-pointer" title="Delete"><i class="fa-solid fa-trash-can text-[10px]"></i></button>' : '') +
+              '<button type="button" onclick="openEnglishReaderModal(' + safeId + ')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-book-open text-[10px]"></i> <span>Start Reading</span></button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function filterEnglishLevel(level) {
+      currentEnglishLevelFilter = level;
+      document.querySelectorAll('.btn-eng-filter').forEach(function(btn) {
+        var txt = btn.textContent.trim().toLowerCase();
+        var active = (level === 'All' && txt.includes('all')) || txt.startsWith(level.toLowerCase());
+        btn.className = active
+          ? 'btn-eng-filter px-3 py-1.5 rounded-lg text-xs font-bold transition bg-emerald-600 text-white shadow-2xs cursor-pointer'
+          : 'btn-eng-filter px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer';
+      });
+      renderStudentEnglish();
+    }
+
+    function speakEnglishText(text, rate, onWordBoundary, onEnd) {
+      if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        var utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-IN';
+        utter.rate = rate || 0.9;
+        if (onWordBoundary) utter.onboundary = onWordBoundary;
+        if (onEnd) utter.onend = onEnd;
+        window.speechSynthesis.speak(utter);
+      } catch(e) {}
+    }
+
+    function stopEnglishPassageAudio() {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch(e) {}
+      }
+      document.querySelectorAll('.eng-word-token').forEach(function(el) {
+        el.classList.remove('bg-amber-200', 'text-slate-950', 'rounded', 'px-0.5');
+      });
+    }
+
+    function closeEnglishReaderModal() {
+      stopEnglishPassageAudio();
+      closeModal('modal-english-reader');
+    }
+
+    function openEnglishReaderModal(id) {
+      if (!englishPassages || englishPassages.length === 0) {
+        englishPassages = cloneDefaultArray(defaultEnglishPassages);
+      }
+      var idx = (id !== undefined && id !== null && id !== '')
+        ? englishPassages.findIndex(function(p) { return String(p.id) === String(id); })
+        : 0;
+      currentEnglishReaderIndex = (idx !== -1) ? idx : 0;
+      populateEnglishReaderModal();
+      openModal('modal-english-reader');
+    }
+
+    function populateEnglishReaderModal() {
+      stopEnglishPassageAudio();
+      var p = englishPassages[currentEnglishReaderIndex];
+      if (!p) return;
+
+      var levelEl = document.getElementById('eng-reader-level');
+      if (levelEl) levelEl.textContent = p.level || 'Beginner';
+      var titleEl = document.getElementById('eng-reader-title');
+      if (titleEl) titleEl.textContent = p.title || '';
+      var posEl = document.getElementById('eng-reader-position');
+      if (posEl) posEl.textContent = 'Lesson ' + (currentEnglishReaderIndex + 1) + ' of ' + englishPassages.length;
+
+      var bodyEl = document.getElementById('eng-reader-body');
+      if (bodyEl) {
+        bodyEl.style.fontSize = currentEnglishFontSize + 'px';
+        var paragraphs = String(p.body || '').split(/\n+/);
+        var wordIdx = 0;
+        bodyEl.innerHTML = paragraphs.map(function(para) {
+          var tokens = para.split(/(\s+)/).map(function(tok) {
+            if (/^\s+$/.test(tok) || !tok) return tok;
+            var cleanWord = tok.replace(/[^a-zA-Z0-9'-]/g, '');
+            var idAttr = 'eng-word-' + (wordIdx++);
+            var safeWord = escapeEmagText(cleanWord);
+            return '<span id="' + idAttr + '" onclick="speakEnglishText(\'' + safeWord + '\', 0.85)" class="eng-word-token cursor-pointer hover:bg-emerald-100 hover:text-emerald-900 rounded transition">' + escapeEmagText(tok) + '</span>';
+          }).join('');
+          return '<p class="mb-3 last:mb-0">' + tokens + '</p>';
+        }).join('');
+      }
+
+      var vocabEl = document.getElementById('eng-reader-vocab');
+      if (vocabEl) {
+        var vocabList = p.vocab || [];
+        vocabEl.innerHTML = vocabList.length > 0 ? vocabList.map(function(v) {
+          var safeW = escapeEmagText(v.word || '');
+          return '<div class="bg-white rounded-lg border border-amber-200 p-2.5 flex items-start justify-between gap-2">' +
+            '<div><span class="text-xs font-extrabold text-amber-900">' + safeW + '</span><div class="text-[11px] text-slate-600">' + escapeEmagText(v.meaning || '') + '</div></div>' +
+            '<button type="button" onclick="speakEnglishText(\'' + safeW + '\', 0.8)" class="shrink-0 w-7 h-7 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 flex items-center justify-center cursor-pointer" title="Pronounce"><i class="fa-solid fa-volume-high text-[10px]"></i></button>' +
+          '</div>';
+        }).join('') : '<p class="text-xs text-slate-500">No vocabulary notes added for this passage.</p>';
+      }
+
+      var quizEl = document.getElementById('eng-reader-quiz');
+      if (quizEl) {
+        var quizList = p.quiz || [];
+        quizEl.innerHTML = quizList.length > 0 ? quizList.map(function(qItem, qi) {
+          var optsHtml = (qItem.options || []).map(function(opt, oi) {
+            return '<button type="button" onclick="checkEnglishQuizAnswer(' + qi + ',' + oi + ',' + qItem.ans + ')" class="eng-quiz-opt-' + qi + ' text-left px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-sky-50 text-xs font-medium text-slate-700 transition cursor-pointer">' + escapeEmagText(opt) + '</button>';
+          }).join('');
+          return '<div class="bg-white rounded-xl border border-sky-100 p-3 space-y-2">' +
+            '<div class="text-xs font-bold text-slate-800">' + (qi + 1) + '. ' + escapeEmagText(qItem.q) + '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">' + optsHtml + '</div>' +
+            '<div id="eng-quiz-feedback-' + qi + '" class="text-[11px] font-bold hidden"></div>' +
+          '</div>';
+        }).join('') : '<p class="text-xs text-slate-500">Read the passage aloud and summarize it in your own words.</p>';
+      }
+
+      var prevBtn = document.getElementById('btn-eng-prev');
+      var nextBtn = document.getElementById('btn-eng-next');
+      if (prevBtn) prevBtn.disabled = (currentEnglishReaderIndex <= 0);
+      if (nextBtn) nextBtn.disabled = (currentEnglishReaderIndex >= englishPassages.length - 1);
+    }
+
+    function playEnglishPassageAudio() {
+      var p = englishPassages[currentEnglishReaderIndex];
+      if (!p) return;
+      var speedSel = document.getElementById('eng-reader-speed');
+      var rate = speedSel ? parseFloat(speedSel.value) || 0.9 : 0.9;
+      var plainText = String(p.body || '').replace(/\s+/g, ' ').trim();
+      var wordIdx = 0;
+      speakEnglishText(plainText, rate, function(ev) {
+        if (ev && ev.name === 'word') {
+          document.querySelectorAll('.eng-word-token').forEach(function(el) {
+            el.classList.remove('bg-amber-200', 'text-slate-950', 'rounded', 'px-0.5');
+          });
+          var tokenEl = document.getElementById('eng-word-' + (wordIdx++));
+          if (tokenEl) tokenEl.classList.add('bg-amber-200', 'text-slate-950', 'rounded', 'px-0.5');
+        }
+      }, function() {
+        stopEnglishPassageAudio();
+      });
+    }
+
+    function adjustEnglishFontSize(delta) {
+      currentEnglishFontSize = Math.min(24, Math.max(13, currentEnglishFontSize + delta));
+      var bodyEl = document.getElementById('eng-reader-body');
+      if (bodyEl) bodyEl.style.fontSize = currentEnglishFontSize + 'px';
+    }
+
+    function checkEnglishQuizAnswer(qi, chosen, correct) {
+      var fb = document.getElementById('eng-quiz-feedback-' + qi);
+      if (!fb) return;
+      fb.classList.remove('hidden', 'text-emerald-700', 'text-rose-700');
+      if (chosen === correct) {
+        fb.classList.add('text-emerald-700');
+        fb.textContent = 'Correct! Well done.';
+      } else {
+        fb.classList.add('text-rose-700');
+        fb.textContent = 'Try again — re-read the passage carefully.';
+      }
+    }
+
+    function navigateEnglishReader(dir) {
+      var next = currentEnglishReaderIndex + dir;
+      if (next >= 0 && next < englishPassages.length) {
+        currentEnglishReaderIndex = next;
+        populateEnglishReaderModal();
+        var sc = document.getElementById('eng-reader-scroll');
+        if (sc) sc.scrollTop = 0;
+      }
+    }
+
+    function markCurrentEnglishPassageRead() {
+      var p = englishPassages[currentEnglishReaderIndex];
+      if (!p) return;
+      var list = getCompletedEnglishIds();
+      var sid = String(p.id);
+      if (!list.includes(sid)) {
+        list.push(sid);
+        try { localStorage.setItem('zphs_english_read_ids', JSON.stringify(list)); } catch(e) {}
+      }
+      renderStudentEnglish();
+      alert('Great job! "' + p.title + '" marked as completed.');
+    }
+
+    function openAddEnglishPassageModal() {
+      if (!canManageEmagazine()) { alert('Access Denied: Only staff and administrators can add reading passages.'); return; }
+      var form = document.getElementById('form-add-english-passage');
+      if (form) form.reset();
+      var idEl = document.getElementById('eng-form-id');
+      if (idEl) idEl.value = '';
+      var titleEl = document.getElementById('eng-form-modal-title');
+      if (titleEl) titleEl.textContent = 'Add English Reading Passage';
+      openModal('modal-add-english-passage');
+    }
+
+    function openEditEnglishPassageModal(id) {
+      if (!canManageEmagazine()) { alert('Access Denied: Only staff and administrators can edit reading passages.'); return; }
+      var p = englishPassages.find(function(x) { return String(x.id) === String(id); });
+      if (!p) return;
+      document.getElementById('eng-form-id').value = p.id;
+      document.getElementById('eng-form-title').value = p.title || '';
+      document.getElementById('eng-form-level').value = p.level || 'Beginner';
+      document.getElementById('eng-form-body').value = p.body || '';
+      document.getElementById('eng-form-vocab').value = (p.vocab || []).map(function(v) { return v.word + ' - ' + v.meaning; }).join('\n');
+      document.getElementById('eng-form-modal-title').textContent = 'Edit English Reading Passage';
+      openModal('modal-add-english-passage');
+    }
+
+    function handleSaveEnglishPassage(e) {
+      if (e) e.preventDefault();
+      var editId = (document.getElementById('eng-form-id')?.value || '').trim();
+      var title = (document.getElementById('eng-form-title')?.value || '').trim();
+      var level = document.getElementById('eng-form-level')?.value || 'Beginner';
+      var body = (document.getElementById('eng-form-body')?.value || '').trim();
+      var vocabRaw = (document.getElementById('eng-form-vocab')?.value || '').trim();
+      if (!title || !body) { alert('Please enter title and passage text.'); return; }
+      var vocab = vocabRaw ? vocabRaw.split('\n').map(function(line) {
+        var parts = line.split(/\s*[-:]\s*/);
+        return parts[0] ? { word: parts[0].trim(), meaning: parts.slice(1).join(' - ').trim() } : null;
+      }).filter(Boolean) : [];
+      var words = body.split(/\s+/).filter(Boolean).length;
+      var readTime = Math.max(1, Math.ceil(words / 120)) + ' min read';
+
+      if (editId) {
+        var idx = englishPassages.findIndex(function(x) { return String(x.id) === String(editId); });
+        if (idx !== -1) {
+          englishPassages[idx] = Object.assign({}, englishPassages[idx], { title: title, level: level, body: body, vocab: vocab, readTime: readTime });
+        }
+      } else {
+        englishPassages.unshift({ id: 'eng-' + Date.now(), title: title, level: level, readTime: readTime, body: body, vocab: vocab, quiz: [] });
+      }
+      saveAndSyncEnglishPassages();
+      closeModal('modal-add-english-passage');
+      renderStudentEnglish();
+    }
+
+    function deleteEnglishPassage(id) {
+      if (!canManageEmagazine()) { alert('Access Denied: Only staff and administrators can delete reading passages.'); return; }
+      if (!confirm('Delete this English reading passage?')) return;
+      englishPassages = englishPassages.filter(function(x) { return String(x.id) !== String(id); });
+      saveAndSyncEnglishPassages();
+      renderStudentEnglish();
     }
 
     function handleEmagCategoryChange() {
