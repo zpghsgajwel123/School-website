@@ -3455,10 +3455,10 @@
             <div class="flex items-center gap-2 flex-wrap">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
               <h2 class="text-xl font-bold text-slate-800" data-en="Student English" data-te="విద్యార్థుల ఇంగ్లీష్ రీడింగ్">Student English</h2>
-              <span class="text-xs bg-emerald-100 text-emerald-900 font-bold px-2.5 py-0.5 rounded-full border border-emerald-200">Reading &amp; Fluency Lab</span>
+              <span class="text-xs bg-emerald-100 text-emerald-900 font-bold px-2.5 py-0.5 rounded-full border border-emerald-200">TGSCERT Class-Wise 3-Min Reading</span>
             </div>
-            <p class="text-xs text-slate-500 mt-0.5" data-en="Graded English reading passages with Read-Aloud audio, vocabulary meanings, and comprehension practice." data-te="విద్యార్థుల ఆంగ్ల పఠన సామర్థ్యాన్ని పెంచేందుకు ఆడియో పఠనం, పదాల అర్థాలు మరియు ప్రశ్నలతో కూడిన పాఠాలు.">
-              Graded English reading passages with Read-Aloud audio, vocabulary meanings, and comprehension practice.
+            <p class="text-xs text-slate-500 mt-0.5" data-en="TGSCERT English Textbook lessons arranged class-wise (Class VI to X) and divided into 3-minute reading passages with audio and vocabulary." data-te="TGSCERT ఇంగ్లీష్ పాఠ్యపుస్తకాల ఆధారంగా 6 నుండి 10వ తరగతి వరకు 3 నిమిషాల పఠన భాగాలుగా విభజించిన పాఠాలు.">
+              TGSCERT English Textbook lessons arranged class-wise (Class VI to X) and divided into 3-minute reading passages with audio and vocabulary.
             </p>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
@@ -3486,12 +3486,14 @@
 
         <div class="flex items-center justify-between gap-3 flex-wrap border-b border-slate-200 pb-2">
           <div class="flex items-center gap-1.5 flex-wrap" id="english-level-filters">
-            <button type="button" onclick="filterEnglishLevel('All')" class="btn-eng-filter px-3 py-1.5 rounded-lg text-xs font-bold transition bg-emerald-600 text-white shadow-2xs cursor-pointer">All Levels</button>
-            <button type="button" onclick="filterEnglishLevel('Beginner')" class="btn-eng-filter px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">Beginner (Class VI–VII)</button>
-            <button type="button" onclick="filterEnglishLevel('Intermediate')" class="btn-eng-filter px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">Intermediate (Class VIII–IX)</button>
-            <button type="button" onclick="filterEnglishLevel('Advanced')" class="btn-eng-filter px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">Advanced (Class X)</button>
+            <button type="button" onclick="filterEnglishLevel('All')" class="btn-eng-filter px-3 py-1.5 rounded-lg text-xs font-bold transition bg-emerald-600 text-white shadow-2xs cursor-pointer">All Classes</button>
+            <button type="button" onclick="filterEnglishLevel('Class VI')" class="btn-eng-filter px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">Class VI</button>
+            <button type="button" onclick="filterEnglishLevel('Class VII')" class="btn-eng-filter px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">Class VII</button>
+            <button type="button" onclick="filterEnglishLevel('Class VIII')" class="btn-eng-filter px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">Class VIII</button>
+            <button type="button" onclick="filterEnglishLevel('Class IX')" class="btn-eng-filter px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">Class IX</button>
+            <button type="button" onclick="filterEnglishLevel('Class X')" class="btn-eng-filter px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">Class X</button>
           </div>
-          <span class="text-xs text-slate-500 font-semibold" id="english-filter-counter">Showing 6 Passages</span>
+          <span class="text-xs text-slate-500 font-semibold" id="english-filter-counter">Showing 15 Passages</span>
         </div>
 
         <div id="english-passages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -6407,11 +6409,13 @@
           <input type="text" id="eng-form-title" required placeholder="e.g. The Value of Time" class="w-full border border-slate-300 rounded-lg p-2 text-xs outline-none focus:ring-2 focus:ring-emerald-500">
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Reading Level *</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Class (TGSCERT) *</label>
           <select id="eng-form-level" class="w-full border border-slate-300 rounded-lg p-2 text-xs outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
-            <option value="Beginner">Beginner (Class VI–VII)</option>
-            <option value="Intermediate">Intermediate (Class VIII–IX)</option>
-            <option value="Advanced">Advanced (Class X)</option>
+            <option value="Class VI">Class VI</option>
+            <option value="Class VII">Class VII</option>
+            <option value="Class VIII">Class VIII</option>
+            <option value="Class IX">Class IX</option>
+            <option value="Class X">Class X</option>
           </select>
         </div>
         <div>
@@ -15060,106 +15064,252 @@
       }
     }
 
-    // --- STUDENT ENGLISH READING & FLUENCY LAB ENGINE ---
+    // --- STUDENT ENGLISH READING & FLUENCY LAB ENGINE (TGSCERT CLASS VI TO X) ---
     var defaultEnglishPassages = [
+      // CLASS VI (TGSCERT)
       {
-        id: 'eng-1',
-        title: 'My Morning Routine at School',
-        level: 'Beginner',
-        readTime: '2 min read',
-        body: 'Every morning, I wake up early at six o\'clock. I brush my teeth, take a bath, and wear my neat school uniform. After eating a healthy breakfast, I pack my books and walk to ZPHS Girls High School in Gajwel with my friends.\n\nAt school, we gather in the assembly ground at nine o\'clock. We sing the prayer song, listen to the daily news, and learn a new English word every day. Reading for fifteen minutes daily helps me speak clearly and understand my lessons better.',
-        vocab: [
-          { word: 'uniform', meaning: 'special clothes worn by students (పాఠశాల దుస్తులు)' },
-          { word: 'gather', meaning: 'come together in a group (కలవడం)' },
-          { word: 'healthy', meaning: 'good for the body and mind (ఆరోగ్యకరమైన)' },
-          { word: 'clearly', meaning: 'in a way that is easy to hear and understand (స్పష్టంగా)' }
-        ],
-        quiz: [
-          { q: 'What time does the student wake up every morning?', options: ['Five o\'clock', 'Six o\'clock', 'Seven o\'clock'], ans: 1 },
-          { q: 'What helps the student speak clearly?', options: ['Reading for fifteen minutes daily', 'Skipping breakfast', 'Sleeping in class'], ans: 0 }
-        ]
-      },
-      {
-        id: 'eng-2',
-        title: 'The Power of Reading Books',
-        level: 'Beginner',
-        readTime: '2 min read',
-        body: 'Books are our best friends. A good book can take us to new places without leaving our classroom. When we read stories, we meet brave characters, learn about nature, and discover how people solve problems.\n\nIn our school library, there are storybooks, science magazines, and dictionaries. Whenever we find a difficult word, we check its meaning and use it in a simple sentence. Little by little, our vocabulary grows stronger every week.',
-        vocab: [
-          { word: 'discover', meaning: 'find something new (కనుగొనడం)' },
-          { word: 'characters', meaning: 'people or animals in a story (పాత్రలు)' },
-          { word: 'vocabulary', meaning: 'the words a person knows and uses (పదజాలం)' },
-          { word: 'dictionary', meaning: 'a book that gives meanings of words (నిఘంటువు)' }
-        ],
-        quiz: [
-          { q: 'What should we do when we find a difficult word?', options: ['Ignore it', 'Check its meaning and use it in a sentence', 'Close the book'], ans: 1 }
-        ]
-      },
-      {
-        id: 'eng-3',
-        title: 'Dr. A.P.J. Abdul Kalam: The Missile Man',
-        level: 'Intermediate',
+        id: 'tg-6-1',
+        title: 'Unit 1: Peace and Harmony (Part 1 - The Forest)',
+        level: 'Class VI',
         readTime: '3 min read',
-        body: 'Dr. Avul Pakir Jainulabdeen Abdul Kalam was born in Rameswaram, Tamil Nadu, in a humble family. As a young boy, he sold newspapers to support his education, yet he never stopped dreaming big.\n\nThrough hard work, curiosity, and discipline, he became one of India\'s greatest aerospace scientists and later served as the eleventh President of India. He always told students: "Dream is not that which you see while sleeping; it is something that does not let you sleep." His life teaches us that determination can overcome any difficulty.',
+        body: 'Once upon a time, in a very thick forest, there lived many animals, birds, snakes, and insects. They all lived together happily. They roamed about the jungle, and played together in the open fields without any fear. The peacocks were very proud of their dances, and admired the melodious songs of the cuckoos. The elephants enjoyed watching the fish swimming in the pool.\n\nThe pythons, which were blessed with long bodies, spoke well of the fine fur of the flat-footed rabbits. The tiny ants, which were always busy, tickled the dark buffaloes. They often held musical evenings in a large open field. The elephant and the deer danced, while the mynahs and the parrots sang. The tiger and the bear exhibited gymnastics. They called the moon and his friends, the stars, to be the guests of honour at their musical evenings.',
         vocab: [
-          { word: 'humble', meaning: 'modest and simple, not proud (సాధారణమైన / వినయపూర్వకమైన)' },
-          { word: 'curiosity', meaning: 'a strong desire to learn or know (తెలుసుకోవాలనే ఆసక్తి)' },
-          { word: 'determination', meaning: 'firmness of purpose (దృఢ సంకల్పం)' },
-          { word: 'overcome', meaning: 'succeed in dealing with a problem (అధిగమించడం)' }
+          { word: 'harmony', meaning: 'living together peacefully without fighting (సామరస్యం)' },
+          { word: 'melodious', meaning: 'pleasant to listen to; sweet-sounding (మధురమైన)' },
+          { word: 'admired', meaning: 'looked at with respect and pleasure (మెచ్చుకున్నారు)' },
+          { word: 'gymnastics', meaning: 'physical exercises showing balance and strength (వ్యాయామ క్రీడలు)' }
         ],
         quiz: [
-          { q: 'Where was Dr. A.P.J. Abdul Kalam born?', options: ['Hyderabad', 'Rameswaram', 'Bengaluru'], ans: 1 },
-          { q: 'Which quality did Dr. Kalam encourage students to have?', options: ['Laziness', 'Determination and big dreams', 'Fear of failure'], ans: 1 }
+          { q: 'How did the animals live together in the forest initially?', options: ['With fear', 'Happily without any fear', 'Separated by walls'], ans: 1 },
+          { q: 'Who were invited as guests of honour at the musical evenings?', options: ['The moon and the stars', 'The hunters', 'The village farmers'], ans: 0 }
         ]
       },
       {
-        id: 'eng-4',
-        title: 'Protecting Our Green Campus',
-        level: 'Intermediate',
+        id: 'tg-6-2',
+        title: 'Unit 1: Peace and Harmony (Part 2 - The Jackal\'s Trick)',
+        level: 'Class VI',
         readTime: '3 min read',
-        body: 'Trees are the lungs of our planet. They absorb carbon dioxide, release fresh oxygen, and provide cool shade during hot summer afternoons. At ZPGHS Gajwel, students participate actively in planting native saplings and watering them every week.\n\nWe also practice keeping our classrooms plastic-free and sorting dry waste from wet waste. When every student takes responsibility for one small green habit, the entire school becomes cleaner, healthier, and more beautiful.',
+        body: 'One day a jackal entered the forest. He was dirty, dangerous, and very cunning too. He told the elephants, "You are the biggest animals in the forest. Why should you play with the squirrels and the rabbits?" He poisoned the minds of the peacocks saying, "You are the loveliest birds in the forest. Why do you want to praise the mynahs?"\n\nThe jackal then approached the deer and whispered that the tiger was waiting for a chance to kill them. Slowly, all the animals began suspecting one another. Earlier they had lived together, slept together, and roamed around the forest together. Now they started to put up boundaries and build fences around their properties. Seeing the sad state of the forest, the moon came down as a sadhu and taught them that unity and peace are their greatest strength.',
         vocab: [
-          { word: 'absorb', meaning: 'take in or soak up (శోషించుకోవడం)' },
-          { word: 'saplings', meaning: 'young trees (చిన్న మొక్కలు)' },
-          { word: 'responsibility', meaning: 'a duty to take care of something (బాధ్యత)' }
+          { word: 'cunning', meaning: 'clever in a dishonest or tricky way (మోసపూరితమైన)' },
+          { word: 'suspecting', meaning: 'doubting or not trusting someone (అనుమానించడం)' },
+          { word: 'boundaries', meaning: 'lines or fences dividing areas (సరిహద్దులు)' }
         ],
         quiz: [
-          { q: 'Why are trees called the lungs of our planet?', options: ['They absorb carbon dioxide and release oxygen', 'They use plastic', 'They block sunlight'], ans: 0 }
+          { q: 'Who created distrust among the forest animals?', options: ['The elephant', 'The cunning jackal', 'The sadhu'], ans: 1 }
         ]
       },
       {
-        id: 'eng-5',
-        title: 'Digital Literacy & Safe Internet Habits',
-        level: 'Advanced',
-        readTime: '4 min read',
-        body: 'Modern technology has transformed how students learn. With a smartphone or computer, learners in rural and urban schools alike can access educational videos, online dictionaries, and science simulations within seconds.\n\nHowever, responsible digital citizenship requires caution. Students should verify information from trusted educational sources, protect their personal passwords, and balance screen time with outdoor games and face-to-face conversations. Technology works best when it serves as a tool for curiosity rather than a distraction.',
-        vocab: [
-          { word: 'transformed', meaning: 'changed completely in form or nature (పూర్తిగా మార్చివేసింది)' },
-          { word: 'verify', meaning: 'check that something is true or accurate (నిర్ధారించడం)' },
-          { word: 'distraction', meaning: 'something that takes attention away (పరధ్యానం)' }
-        ],
-        quiz: [
-          { q: 'What is a key habit of responsible digital citizenship?', options: ['Sharing passwords with strangers', 'Verifying information from trusted sources', 'Spending all night on screens'], ans: 1 }
-        ]
-      },
-      {
-        id: 'eng-6',
-        title: 'Confidence Through Public Speaking',
-        level: 'Advanced',
+        id: 'tg-6-3',
+        title: 'Unit 2: Telangana, the Pride of the People',
+        level: 'Class VI',
         readTime: '3 min read',
-        body: 'Speaking in front of an audience can feel intimidating at first, even for bright students. Yet communication is a skill that improves rapidly with regular practice. Starting with short morning assembly announcements or reading a paragraph aloud in class builds steady confidence.\n\nGood speakers focus on three simple habits: maintaining calm posture, speaking at a measured pace, and making eye contact with listeners. Over time, hesitation fades, and every student discovers the power of her own voice.',
+        body: 'Telangana is a land rich in culture, history, and festivals. Hari and his family celebrate the traditions of Telangana with great joy. One of the most colourful festivals is Bathukamma, the festival of flowers, where women and girls arrange seasonal wild blossoms like Tangedu and Gunugu in beautiful conical stacks and sing folk songs together.\n\nAnother grand celebration is Bonalu, offered in gratitude to the Mother Goddess. Telangana is also famous for its handloom sarees of Pochampally, the silver filigree art of Karimnagar, and historic monuments like the Charminar, Golconda Fort, and Thousand Pillar Temple. Every district carries stories of bravery, art, and community spirit.',
         vocab: [
-          { word: 'intimidating', meaning: 'frightening or making one feel nervous (భయపెట్టేలా)' },
-          { word: 'rapidly', meaning: 'very quickly (వేగంగా)' },
-          { word: 'hesitation', meaning: 'pausing because of uncertainty (సంకోచం)' }
+          { word: 'traditions', meaning: 'customs passed down from generation to generation (సంప్రదాయాలు)' },
+          { word: 'gratitude', meaning: 'the feeling of being thankful (కృతజ్ఞత)' },
+          { word: 'monuments', meaning: 'famous old buildings of historical importance (చారిత్రక కట్టడాలు)' }
         ],
         quiz: [
-          { q: 'Which habit helps make a good public speaker?', options: ['Speaking as fast as possible', 'Maintaining calm posture and measured pace', 'Looking at the floor'], ans: 1 }
+          { q: 'Which flowers are commonly used in Bathukamma?', options: ['Tangedu and Gunugu', 'Only roses', 'Plastic flowers'], ans: 0 }
+        ]
+      },
+      // CLASS VII (TGSCERT)
+      {
+        id: 'tg-7-1',
+        title: 'Unit 1: The Town Mouse and the Country Mouse (Part 1)',
+        level: 'Class VII',
+        readTime: '3 min read',
+        body: 'The town mouse and the country mouse were cousins. They often wrote to each other. One day, the country mouse got a letter from his cousin saying he was coming to visit the countryside. The country mouse was very happy and prepared a simple meal of root, sugarcane, and cold water from the stream.\n\nWhen the town mouse arrived, he was surprised to see no sweets, ice cream, or soft bed. The country mouse lived in a quiet hole in the ground, and slept on a bed of dry leaves. The town mouse felt uncomfortable in the quiet village and invited his cousin to visit the city to see how grand life could be there.',
+        vocab: [
+          { word: 'countryside', meaning: 'land outside towns and cities; village area (గ్రామీణ ప్రాంతం)' },
+          { word: 'uncomfortable', meaning: 'not feeling relaxed or at ease (అసౌకర్యంగా)' },
+          { word: 'invited', meaning: 'asked someone politely to come (ఆహ్వానించారు)' }
+        ],
+        quiz: [
+          { q: 'What did the country mouse offer his cousin to eat?', options: ['Pizza and cake', 'Root, sugarcane, and cold water', 'Chocolate'], ans: 1 }
+        ]
+      },
+      {
+        id: 'tg-7-2',
+        title: 'Unit 1: The Town Mouse and the Country Mouse (Part 2)',
+        level: 'Class VII',
+        readTime: '3 min read',
+        body: 'The country mouse travelled to the town and was amazed by the bright lights and tall buildings. Inside the big house, there was a cupboard full of cheese, bread, jam, and delicious fruits. Just as the two cousins began nibbling on a piece of cheese, a loud noise shook the room and a huge cat pounced near them.\n\nBoth mice ran for their lives into a tiny hole. Later, when they crept out again, the housemaid appeared with a broom. Shaking with fear, the country mouse packed his bag and said, "Thank you for the rich food, cousin, but I prefer my simple food in peace rather than rich feasts in constant fear."',
+        vocab: [
+          { word: 'amazed', meaning: 'filled with great surprise or wonder (ఆశ్చర్యపోయారు)' },
+          { word: 'delicious', meaning: 'having a very pleasant taste (రుచికరమైన)' },
+          { word: 'constant', meaning: 'happening all the time without stopping (నిరంతర)' }
+        ],
+        quiz: [
+          { q: 'Why did the country mouse decide to return home?', options: ['He missed his garden', 'He preferred simple food in peace over rich food in fear', 'The food was stale'], ans: 1 }
+        ]
+      },
+      {
+        id: 'tg-7-3',
+        title: 'Unit 2: C.V. Raman, the Pride of India',
+        level: 'Class VII',
+        readTime: '3 min read',
+        body: 'Chandrasekhara Venkata Raman was born on 7th November 1888 at Tiruchirapalli in Tamil Nadu. From his childhood, he had a keen interest in science and asked curious questions about how things worked. Even while working as a government officer in Calcutta, he spent his evenings doing experiments at the Indian Association for the Cultivation of Science.\n\nDuring a sea voyage, Raman wondered why the Mediterranean Sea looked so deeply blue. His careful research on how light scatters led to the discovery of the "Raman Effect" on 28th February 1928. For this great discovery, he was awarded the Nobel Prize in Physics in 1930, and India celebrates February 28 as National Science Day.',
+        vocab: [
+          { word: 'voyage', meaning: 'a long journey by sea (సముద్ర ప్రయాణం)' },
+          { word: 'scatters', meaning: 'throws or spreads in different directions (వెదజల్లుతుంది)' },
+          { word: 'discovery', meaning: 'finding something important for the first time (ఆవిష్కరణ)' }
+        ],
+        quiz: [
+          { q: 'Which day is celebrated as National Science Day in India?', options: ['January 26', 'February 28', 'November 7'], ans: 1 }
+        ]
+      },
+      // CLASS VIII (TGSCERT)
+      {
+        id: 'tg-8-1',
+        title: 'Unit 1: The Tattered Blanket (Part 1 - Gopi\'s Arrival)',
+        level: 'Class VIII',
+        readTime: '3 min read',
+        body: 'When Gopi arrived unexpectedly from Delhi at his ancestral home in the village, his elder sister Kamala was surprised. Their eighty-three-year-old mother was sitting in an armchair on the veranda, her eyes dim with age. Because Gopi rarely visited or wrote letters, his mother struggled at first to recognize him.\n\nKamala reminded her gently that it was Gopi, her son from Delhi. The old mother\'s face lit up briefly, though her memory kept slipping back to the past. Gopi had come not out of deep affection, but to sell his share of the family land, showing how busy city life can sometimes distance people from their roots.',
+        vocab: [
+          { word: 'tattered', meaning: 'old and torn into pieces (చిరిగిపోయిన)' },
+          { word: 'ancestral', meaning: 'belonging to one\'s family from past generations (పూర్వీకుల)' },
+          { word: 'recognize', meaning: 'know someone or something seen before (గుర్తించడం)' }
+        ],
+        quiz: [
+          { q: 'Where did Gopi live and work?', options: ['Gajwel', 'Delhi', 'Chennai'], ans: 1 }
+        ]
+      },
+      {
+        id: 'tg-8-2',
+        title: 'Unit 1: The Tattered Blanket (Part 2 - Mother\'s Question)',
+        level: 'Class VIII',
+        readTime: '3 min read',
+        body: 'Sitting beside her son, the mother asked softly, "Did you bring me a blanket, Gopi? The red one you bought for me is all tattered now, and the cold mist from the paddy fields makes me shiver." Gopi felt embarrassed because he had not brought anything for her; he had only brought his briefcase.\n\nKamala looked at Gopi sadly and asked why he never even found time to write a simple letter to their mother. The story leaves a touching message for every reader: parents do not ask for expensive gifts—they long for love, care, and a few moments of our time.',
+        vocab: [
+          { word: 'shiver', meaning: 'shake slightly because of cold or fear (వణకడం)' },
+          { word: 'embarrassed', meaning: 'feeling ashamed or uncomfortable (సిగ్గుపడ్డారు)' },
+          { word: 'affection', meaning: 'gentle feeling of fondness or love (ఆప్యాయత)' }
+        ],
+        quiz: [
+          { q: 'What did the mother ask Gopi for?', options: ['A new car', 'A blanket', 'Gold ornaments'], ans: 1 }
+        ]
+      },
+      {
+        id: 'tg-8-3',
+        title: 'Unit 2: Oliver Asks for More',
+        level: 'Class VIII',
+        readTime: '3 min read',
+        body: 'Oliver Twist was a poor orphan boy brought up in a harsh workhouse. The boys in the workhouse were given only one small bowl of thin gruel for each meal, and they were always hungry. Their bowls never needed washing because the boys polished them with their spoons till they shone.\n\nOne evening, driven by unbearable hunger, the boys drew lots to decide who would ask the master for more food, and the lot fell on Oliver. Carrying his bowl to the master, Oliver said timidly, "Please, sir, I want some more." The master turned pale with shock, and the cruel board members punished Oliver, highlighting the injustice faced by poor children.',
+        vocab: [
+          { word: 'orphan', meaning: 'a child whose parents have died (అనాథ)' },
+          { word: 'gruel', meaning: 'a thin liquid food of oatmeal boiled in water (గంజి)' },
+          { word: 'timidly', meaning: 'in a shy and fearful manner (భయంగా / సంకోచంతో)' }
+        ],
+        quiz: [
+          { q: 'Why did Oliver ask the master for more gruel?', options: ['He wanted to waste food', 'The boys were starving with only one small bowl', 'He was playing a game'], ans: 1 }
+        ]
+      },
+      // CLASS IX (TGSCERT)
+      {
+        id: 'tg-9-1',
+        title: 'Unit 1: The Snake and the Mirror (Part 1 - The Night)',
+        level: 'Class IX',
+        readTime: '3 min read',
+        body: 'A young homeopathic doctor lived in a small rented room that had no electricity. One hot summer night, after eating at a restaurant, he returned to his room and lit a kerosene lamp. He sat at his table looking into a large mirror, admiring his own appearance and thinking about marrying a rich, kind doctor.\n\nSuddenly, there was a dull thud behind him as if a rubber tube had fallen to the ground. Before he could turn around, a fat cobra slithered over the back of the chair and landed directly on his shoulder, coiling around his left arm above the elbow. The doctor froze like a stone image in flesh and blood.',
+        vocab: [
+          { word: 'slithered', meaning: 'moved smoothly over a surface like a snake (పాకింది)' },
+          { word: 'coiling', meaning: 'winding into rings or spirals (చుట్టుకోవడం)' },
+          { word: 'admiring', meaning: 'looking at with pleasure and pride (మెచ్చుకుంటూ)' }
+        ],
+        quiz: [
+          { q: 'What fell onto the doctor\'s shoulder in his room?', options: ['A lizard', 'A cobra', 'A cat'], ans: 1 }
+        ]
+      },
+      {
+        id: 'tg-9-2',
+        title: 'Unit 1: The Snake and the Mirror (Part 2 - The Escape)',
+        level: 'Class IX',
+        readTime: '3 min read',
+        body: 'Though his body was completely still, the doctor\'s mind was active. He felt the presence of the Creator and silently prayed. Then the snake slowly turned its head and looked into the mirror on the table. Perhaps it was admiring its own beauty or deciding whether to grow a moustache, the doctor joked later!\n\nUnwinding itself from the doctor\'s arm, the snake crept onto the table and moved closer to the mirror. Seizing that exact moment, the doctor quietly got up from the chair, tiptoed out the door, and ran all the way to a friend\'s house until morning.',
+        vocab: [
+          { word: 'presence', meaning: 'the state of being in a place (ఉనికి)' },
+          { word: 'unwinding', meaning: 'uncoiling or loosening from around something (విప్పుకోవడం)' },
+          { word: 'seizing', meaning: 'taking hold of an opportunity quickly (అందిపుచ్చుకోవడం)' }
+        ],
+        quiz: [
+          { q: 'What distracted the snake so the doctor could escape?', options: ['Its own reflection in the mirror', 'A loud thunderclap', 'A barking dog'], ans: 0 }
+        ]
+      },
+      {
+        id: 'tg-9-3',
+        title: 'Unit 2: True Height (Michael Stone)',
+        level: 'Class IX',
+        readTime: '3 min read',
+        body: 'Michael Stone was a young pole vaulter competing at the National Junior Olympics. From childhood, he dreamed of flying like a bird, encouraged by his mother\'s stories and his father\'s strict daily coaching. As the bar was raised higher and higher, only Michael remained in the competition.\n\nStanding at the end of the runway, Michael felt nervous, yet he remembered his mother\'s advice to take deep breaths and relax. He sprinted down the track, planted his pole, and soared cleanly over seventeen feet six and a half inches to set a new record. When the crowd cheered wildly, it was revealed that Michael Stone was blind—proving that true vision comes from determination.',
+        vocab: [
+          { word: 'soared', meaning: 'flew or rose high in the air (ఎత్తుకు ఎగిరారు)' },
+          { word: 'nervous', meaning: 'anxious or worried (ఆందోళనగా)' },
+          { word: 'determination', meaning: 'strong willpower to succeed (దృఢ సంకల్పం)' }
+        ],
+        quiz: [
+          { q: 'What made Michael Stone\'s pole vault record especially remarkable?', options: ['He was blind', 'It was raining heavily', 'He used a wooden stick'], ans: 0 }
+        ]
+      },
+      // CLASS X (TGSCERT)
+      {
+        id: 'tg-10-1',
+        title: 'Unit 1: Attitude Is Altitude (Part 1 - Nick Vujicic)',
+        level: 'Class X',
+        readTime: '3 min read',
+        body: 'Nick Vujicic was born in Melbourne, Australia, with no arms and no legs—only a small foot on his left hip, which he playfully calls his "chicken drumstick." His parents were shocked at first, yet they decided to give him the best life possible and sent him to a mainstream school.\n\nWith his small foot, Nick learned to type on a computer, write with a pen, brush his teeth, and even play football and golf. When he was bullied and felt discouraged as a child, his mother\'s love and his own positive attitude helped him turn every obstacle into an opportunity.',
+        vocab: [
+          { word: 'altitude', meaning: 'height above sea level; level of achievement (ఎత్తు / ఉన్నత స్థితి)' },
+          { word: 'mainstream', meaning: 'normal or regular school system (సాధారణ)' },
+          { word: 'obstacle', meaning: 'something that blocks progress (అడ్డంకి)' }
+        ],
+        quiz: [
+          { q: 'How did Nick Vujicic learn to write and type?', options: ['Using his small left foot', 'Using robotic hands', 'He never learned to write'], ans: 0 }
+        ]
+      },
+      {
+        id: 'tg-10-2',
+        title: 'Unit 1: Attitude Is Altitude (Part 2 - Inspiring Millions)',
+        level: 'Class X',
+        readTime: '3 min read',
+        body: 'At the age of twenty-one, Nick graduated with a degree in Financial Planning and Real Estate. Soon he realized his true calling was to travel around the world as a motivational speaker. He visited dozens of countries and spoke to millions of students, encouraging them never to give up.\n\nNick often tells young people: "If you fail, try again, and again, and again. Your attitude decides how high you rise in life." His story reminds every student at ZPGHS Gajwel that courage, self-belief, and persistence are stronger than any physical limitation.',
+        vocab: [
+          { word: 'motivational', meaning: 'giving encouragement and inspiration (ప్రేరణనిచ్చే)' },
+          { word: 'persistence', meaning: 'continuing firmly despite difficulties (పట్టుదల)' },
+          { word: 'limitation', meaning: 'a restriction or weakness (పరిమితి)' }
+        ],
+        quiz: [
+          { q: 'What is Nick Vujicic\'s main message to students?', options: ['Give up when things are hard', 'Never give up; attitude decides how high you rise', 'Avoid challenges'], ans: 1 }
+        ]
+      },
+      {
+        id: 'tg-10-3',
+        title: 'Unit 3: The Journey',
+        level: 'Class X',
+        readTime: '3 min read',
+        body: 'After spending six months in his peaceful hilly village for his marriage, a young government officer prepared to return to his workplace in the city. He worried about carrying his heavy trunk down the steep, narrow pebble-strewn mountain road. Seeing his hesitation, his elderly father quietly offered to carry the trunk himself.\n\nAs they walked together, the young man noticed his father\'s worn, bare feet and felt a deep pang of guilt. When they reached the bus stop in Dirang, the son gave his father a pair of hunting boots. Looking at his father walking back barefoot on the rocky path while he sat comfortably in the bus, the son realized how silently parents sacrifice for their children.',
+        vocab: [
+          { word: 'hesitation', meaning: 'pausing before doing something (సంకోచం)' },
+          { word: 'pebble-strewn', meaning: 'covered with small stones (చిన్న రాళ్లతో నిండిన)' },
+          { word: 'sacrifice', meaning: 'giving up something valuable for someone else (త్యాగం)' }
+        ],
+        quiz: [
+          { q: 'What did the son give his father at the bus stop?', options: ['A pair of hunting boots', 'A wristwatch', 'A heavy trunk'], ans: 0 }
         ]
       }
     ];
 
-    var englishPassages = loadStorageArray('zphs_english_passages', defaultEnglishPassages);
+    var englishPassages = (function() {
+      var loaded = loadStorageArray('zphs_english_passages', defaultEnglishPassages);
+      var isLegacy = Array.isArray(loaded) && loaded.length > 0 && loaded.every(function(p) { return p && String(p.id || '').startsWith('eng-'); });
+      if (isLegacy) {
+        var fresh = cloneDefaultArray(defaultEnglishPassages);
+        try { localStorage.setItem('zphs_english_passages', JSON.stringify(fresh)); } catch(e) {}
+        return fresh;
+      }
+      return loaded;
+    })();
     var currentEnglishLevelFilter = 'All';
     var currentEnglishReaderIndex = 0;
     var currentEnglishFontSize = 16;
@@ -15211,9 +15361,11 @@
       }
 
       var levelBadges = {
-        'Beginner': 'bg-emerald-100 text-emerald-800 border-emerald-200',
-        'Intermediate': 'bg-sky-100 text-sky-800 border-sky-200',
-        'Advanced': 'bg-purple-100 text-purple-800 border-purple-200'
+        'Class VI': 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        'Class VII': 'bg-teal-100 text-teal-800 border-teal-200',
+        'Class VIII': 'bg-sky-100 text-sky-800 border-sky-200',
+        'Class IX': 'bg-indigo-100 text-indigo-800 border-indigo-200',
+        'Class X': 'bg-purple-100 text-purple-800 border-purple-200'
       };
 
       grid.innerHTML = filtered.map(function(p) {
@@ -15245,7 +15397,7 @@
       currentEnglishLevelFilter = level;
       document.querySelectorAll('.btn-eng-filter').forEach(function(btn) {
         var txt = btn.textContent.trim().toLowerCase();
-        var active = (level === 'All' && txt.includes('all')) || txt.startsWith(level.toLowerCase());
+        var active = (level === 'All' && txt.includes('all')) || txt === level.toLowerCase();
         btn.className = active
           ? 'btn-eng-filter px-3 py-1.5 rounded-lg text-xs font-bold transition bg-emerald-600 text-white shadow-2xs cursor-pointer'
           : 'btn-eng-filter px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer';
