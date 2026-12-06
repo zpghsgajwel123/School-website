@@ -15495,7 +15495,7 @@
       var pool = enInVoices.length > 0 ? enInVoices : voices.filter(function(v) { return (v.lang || '').toLowerCase().startsWith('en'); });
       if (pool.length === 0) return null;
       var key = String(voiceKey || 'female-1').toLowerCase();
-      var isMale = key.startsWith('male');
+      var isMale = key.startsWith('male') || key === 'boy-child';
       var variantIdx = Math.max(0, (parseInt(key.split('-')[1], 10) || 1) - 1);
       var femaleHints = ['female', 'heera', 'neerja', 'raveena', 'aditi', 'priya', 'kanya', 'samantha', 'zira', 'aria'];
       var maleHints = ['male', 'ravi', 'prabhat', 'rishi', 'david', 'mark', 'daniel', 'alex'];
@@ -15535,7 +15535,7 @@
         var voiceKey = gender || (document.getElementById('eng-reader-voice')?.value || 'female-1');
         var selectedVoice = getIndianEnglishVoice(voiceKey);
         if (selectedVoice) utter.voice = selectedVoice;
-        var pitchMap = { 'female-1': 1.08, 'female-2': 1.20, 'female-3': 0.98, 'girl-child': 1.62, 'male-1': 0.85, 'male-2': 0.95, 'male-3': 0.75, 'boy-child': 1.24 };
+        var pitchMap = { 'female-1': 1.08, 'female-2': 1.20, 'female-3': 0.98, 'girl-child': 1.75, 'male-1': 0.85, 'male-2': 0.95, 'male-3': 0.75, 'boy-child': 1.45 };
         utter.pitch = pitchMap[voiceKey] || (String(voiceKey).startsWith('male') ? 0.85 : 1.08);
         if (voiceKey === 'girl-child') utter.rate = Math.min(1.5, utter.rate * 1.08);
         else if (voiceKey === 'boy-child') utter.rate = Math.min(1.5, utter.rate * 1.05);
