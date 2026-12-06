@@ -6338,6 +6338,13 @@
             <i class="fa-solid fa-stop"></i> <span>Stop</span>
           </button>
           <label class="text-[11px] font-semibold text-emerald-900 flex items-center gap-1.5 ml-1">
+            <span>Voice:</span>
+            <select id="eng-reader-voice" class="border border-emerald-300 rounded-md px-2 py-1 text-[11px] font-bold bg-white text-slate-700 outline-none">
+              <option value="female">Indian Female</option>
+              <option value="male">Indian Male</option>
+            </select>
+          </label>
+          <label class="text-[11px] font-semibold text-emerald-900 flex items-center gap-1.5 ml-1">
             <span>Speed:</span>
             <select id="eng-reader-speed" class="border border-emerald-300 rounded-md px-2 py-1 text-[11px] font-bold bg-white text-slate-700 outline-none">
               <option value="0.75">0.75x (Slow)</option>
@@ -15413,13 +15420,53 @@
       renderStudentEnglish();
     }
 
-    function speakEnglishText(text, rate, onWordBoundary, onEnd) {
+    var currentEnglishWordRanges = [];
+    var englishFallbackTimer = null;
+
+    function getIndianEnglishVoice(gender) {
+      if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
+      var voices = window.speechSynthesis.getVoices() || [];
+      var enInVoices = voices.filter(function(v) { return (v.lang || '').toLowerCase().replace('_', '-').startsWith('en-in'); });
+      var pool = enInVoices.length > 0 ? enInVoices : voices.filter(function(v) { return (v.lang || '').toLowerCase().startsWith('en'); });
+      if (pool.length === 0) return null;
+      var femaleHints = ['female', 'heera', 'neerja', 'raveena', 'aditi', 'priya', 'kanya', 'samantha', 'zira', 'aria'];
+      var maleHints = ['male', 'ravi', 'prabhat', 'rishi', 'david', 'mark', 'daniel', 'alex'];
+      var hints = (gender === 'male') ? maleHints : femaleHints;
+      var matched = pool.find(function(v) {
+        var n = (v.name || '').toLowerCase();
+        return hints.some(function(h) { return n.includes(h); });
+      });
+      return matched || pool[0];
+    }
+
+    function clearEnglishWordHighlight() {
+      document.querySelectorAll('.eng-word-token').forEach(function(el) {
+        el.classList.remove('bg-amber-300', 'text-slate-950', 'font-bold', 'ring-2', 'ring-amber-500', 'rounded', 'px-1', 'shadow-xs');
+      });
+    }
+
+    function highlightEnglishWordAt(idx) {
+      clearEnglishWordHighlight();
+      var tokenEl = document.getElementById('eng-word-' + idx);
+      if (tokenEl) {
+        tokenEl.classList.add('bg-amber-300', 'text-slate-950', 'font-bold', 'ring-2', 'ring-amber-500', 'rounded', 'px-1', 'shadow-xs');
+        if (typeof tokenEl.scrollIntoView === 'function') {
+          try { tokenEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch(e) {}
+        }
+      }
+    }
+
+    function speakEnglishText(text, rate, onWordBoundary, onEnd, gender) {
       if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
       try {
         window.speechSynthesis.cancel();
         var utter = new SpeechSynthesisUtterance(text);
         utter.lang = 'en-IN';
         utter.rate = rate || 0.9;
+        var voiceGender = gender || (document.getElementById('eng-reader-voice')?.value || 'female');
+        var selectedVoice = getIndianEnglishVoice(voiceGender);
+        if (selectedVoice) utter.voice = selectedVoice;
+        utter.pitch = (voiceGender === 'male') ? 0.85 : 1.1;
         if (onWordBoundary) utter.onboundary = onWordBoundary;
         if (onEnd) utter.onend = onEnd;
         window.speechSynthesis.speak(utter);
@@ -15427,12 +15474,14 @@
     }
 
     function stopEnglishPassageAudio() {
+      if (englishFallbackTimer) {
+        clearInterval(englishFallbackTimer);
+        englishFallbackTimer = null;
+      }
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         try { window.speechSynthesis.cancel(); } catch(e) {}
       }
-      document.querySelectorAll('.eng-word-token').forEach(function(el) {
-        el.classList.remove('bg-amber-200', 'text-slate-950', 'rounded', 'px-0.5');
-      });
+      clearEnglishWordHighlight();
     }
 
     function closeEnglishReaderModal() {
@@ -15465,18 +15514,29 @@
       if (posEl) posEl.textContent = 'Lesson ' + (currentEnglishReaderIndex + 1) + ' of ' + englishPassages.length;
 
       var bodyEl = document.getElementById('eng-reader-body');
+      currentEnglishWordRanges = [];
       if (bodyEl) {
         bodyEl.style.fontSize = currentEnglishFontSize + 'px';
         var paragraphs = String(p.body || '').split(/\n+/);
         var wordIdx = 0;
-        bodyEl.innerHTML = paragraphs.map(function(para) {
+        var charCursor = 0;
+        bodyEl.innerHTML = paragraphs.map(function(para, pIdx) {
           var tokens = para.split(/(\s+)/).map(function(tok) {
-            if (/^\s+$/.test(tok) || !tok) return tok;
+            if (!tok) return '';
+            if (/^\s+$/.test(tok)) {
+              charCursor += 1;
+              return tok;
+            }
             var cleanWord = tok.replace(/[^a-zA-Z0-9'-]/g, '');
-            var idAttr = 'eng-word-' + (wordIdx++);
+            var idx = wordIdx++;
+            var start = charCursor;
+            var end = charCursor + tok.length;
+            currentEnglishWordRanges.push({ idx: idx, start: start, end: end });
+            charCursor = end;
             var safeWord = escapeEmagText(cleanWord);
-            return '<span id="' + idAttr + '" onclick="speakEnglishText(\'' + safeWord + '\', 0.85)" class="eng-word-token cursor-pointer hover:bg-emerald-100 hover:text-emerald-900 rounded transition">' + escapeEmagText(tok) + '</span>';
+            return '<span id="eng-word-' + idx + '" onclick="speakEnglishText(\'' + safeWord + '\', 0.85)" class="eng-word-token cursor-pointer hover:bg-emerald-100 hover:text-emerald-900 rounded transition">' + escapeEmagText(tok) + '</span>';
           }).join('');
+          if (pIdx < paragraphs.length - 1) charCursor += 1;
           return '<p class="mb-3 last:mb-0">' + tokens + '</p>';
         }).join('');
       }
@@ -15530,21 +15590,46 @@
     function playEnglishPassageAudio() {
       var p = englishPassages[currentEnglishReaderIndex];
       if (!p) return;
+      stopEnglishPassageAudio();
       var speedSel = document.getElementById('eng-reader-speed');
       var rate = speedSel ? parseFloat(speedSel.value) || 0.9 : 0.9;
+      var voiceGender = document.getElementById('eng-reader-voice')?.value || 'female';
       var plainText = String(p.body || '').replace(/\s+/g, ' ').trim();
-      var wordIdx = 0;
+      var boundaryFired = false;
+      var fallbackIdx = 0;
+
+      if (currentEnglishWordRanges.length > 0) {
+        highlightEnglishWordAt(0);
+        var msPerWord = Math.round(380 / rate);
+        englishFallbackTimer = setInterval(function() {
+          if (boundaryFired) {
+            clearInterval(englishFallbackTimer);
+            englishFallbackTimer = null;
+            return;
+          }
+          fallbackIdx++;
+          if (fallbackIdx < currentEnglishWordRanges.length) {
+            highlightEnglishWordAt(fallbackIdx);
+          } else {
+            clearInterval(englishFallbackTimer);
+            englishFallbackTimer = null;
+          }
+        }, msPerWord);
+      }
+
       speakEnglishText(plainText, rate, function(ev) {
-        if (ev && ev.name === 'word') {
-          document.querySelectorAll('.eng-word-token').forEach(function(el) {
-            el.classList.remove('bg-amber-200', 'text-slate-950', 'rounded', 'px-0.5');
-          });
-          var tokenEl = document.getElementById('eng-word-' + (wordIdx++));
-          if (tokenEl) tokenEl.classList.add('bg-amber-200', 'text-slate-950', 'rounded', 'px-0.5');
+        if (ev && typeof ev.charIndex === 'number') {
+          boundaryFired = true;
+          var ci = ev.charIndex;
+          var match = currentEnglishWordRanges.find(function(r) { return ci >= r.start && ci <= r.end; });
+          if (!match) {
+            match = currentEnglishWordRanges.find(function(r) { return r.start >= ci; });
+          }
+          if (match) highlightEnglishWordAt(match.idx);
         }
       }, function() {
         stopEnglishPassageAudio();
-      });
+      }, voiceGender);
     }
 
     function adjustEnglishFontSize(delta) {
