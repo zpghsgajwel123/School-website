@@ -6403,7 +6403,10 @@
             </select>
           </label>
         </div>
-        <span class="text-[11px] text-emerald-800 font-medium"><i class="fa-regular fa-hand-pointer mr-1"></i>Tap any word to start reading from there</span>
+        <div class="inline-flex items-center gap-1 bg-white border border-emerald-300 rounded-lg p-0.5 text-[11px] font-bold">
+          <button type="button" id="btn-eng-tap-word" onclick="setEnglishTapMode('word')" class="px-2 py-1 rounded-md bg-emerald-600 text-white transition cursor-pointer">Tap: Word Sound</button>
+          <button type="button" id="btn-eng-tap-from" onclick="setEnglishTapMode('from')" class="px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer">Tap: Read From Here</button>
+        </div>
       </div>
 
       <div id="eng-reader-scroll" class="overflow-y-auto space-y-5 pr-1 flex-1">
@@ -15570,7 +15573,30 @@
 
     var currentEnglishWordRanges = [];
     var currentEnglishStartWordIndex = 0;
+    var currentEnglishTapMode = 'word';
     var englishFallbackTimer = null;
+
+    function setEnglishTapMode(mode) {
+      currentEnglishTapMode = (mode === 'from') ? 'from' : 'word';
+      var bWord = document.getElementById('btn-eng-tap-word');
+      var bFrom = document.getElementById('btn-eng-tap-from');
+      var act = 'px-2 py-1 rounded-md bg-emerald-600 text-white transition cursor-pointer';
+      var inact = 'px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
+      if (bWord) bWord.className = (currentEnglishTapMode === 'word') ? act : inact;
+      if (bFrom) bFrom.className = (currentEnglishTapMode === 'from') ? act : inact;
+    }
+
+    function handleEnglishWordTap(idx, wordText) {
+      if (currentEnglishTapMode === 'from') {
+        playEnglishPassageAudio(idx);
+      } else {
+        stopEnglishPassageAudio();
+        highlightEnglishWordAt(idx);
+        speakEnglishText(wordText, 0.85, null, function() {
+          clearEnglishWordHighlight();
+        });
+      }
+    }
 
     function getIndianEnglishVoice(voiceKey) {
       if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
@@ -15594,7 +15620,7 @@
 
     function clearEnglishWordHighlight() {
       document.querySelectorAll('.eng-word-token').forEach(function(el) {
-        el.classList.remove('text-purple-900');
+        el.classList.remove('bg-amber-200', 'text-slate-950', 'rounded', 'px-0.5');
         el.style.color = '';
         el.style.textShadow = '';
       });
@@ -15604,9 +15630,7 @@
       clearEnglishWordHighlight();
       var tokenEl = document.getElementById('eng-word-' + idx);
       if (tokenEl) {
-        tokenEl.classList.add('text-purple-900');
-        tokenEl.style.color = '#6b21a8';
-        tokenEl.style.textShadow = '0 0 0.6px #6b21a8';
+        tokenEl.classList.add('bg-amber-200', 'text-slate-950', 'rounded', 'px-0.5');
         if (typeof tokenEl.scrollIntoView === 'function') {
           try { tokenEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch(e) {}
         }
@@ -15695,7 +15719,8 @@
             var end = charCursor + tok.length;
             currentEnglishWordRanges.push({ idx: idx, start: start, end: end });
             charCursor = end;
-            return '<span id="eng-word-' + idx + '" onclick="playEnglishPassageAudio(' + idx + ')" class="eng-word-token cursor-pointer hover:bg-emerald-100 hover:text-emerald-900 rounded transition">' + escapeEmagText(tok) + '</span>';
+            var safeWord = escapeEmagText(cleanWord);
+            return '<span id="eng-word-' + idx + '" data-word="' + safeWord + '" onclick="handleEnglishWordTap(' + idx + ', this.getAttribute(\'data-word\'))" ondblclick="playEnglishPassageAudio(' + idx + ')" class="eng-word-token cursor-pointer hover:bg-amber-100 rounded transition">' + escapeEmagText(tok) + '</span>';
           }).join('');
           if (pIdx < paragraphs.length - 1) charCursor += 1;
           return '<p class="mb-3 last:mb-0">' + tokens + '</p>';
