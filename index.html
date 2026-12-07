@@ -3523,7 +3523,7 @@
         </div>
         <div class="flex items-center gap-1.5 flex-wrap pb-1 hidden" id="english-unit-filters"></div>
 
-        <div id="english-passages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div id="english-passages-grid" class="flex flex-col gap-3">
           <!-- Dynamically populated by renderStudentEnglish() -->
         </div>
         </div>
@@ -15550,21 +15550,19 @@
         var badgeCls = levelBadges[p.level] || 'bg-slate-100 text-slate-800 border-slate-200';
         var safeId = '\'' + escapeEmagText(String(p.id)) + '\'';
         var preview = (p.body || '').replace(/\s+/g, ' ').substring(0, 130) + '...';
-        return '<div class="bg-white rounded-2xl border border-slate-200 shadow-2xs hover:shadow-md hover:border-emerald-300 transition p-5 flex flex-col justify-between space-y-3">' +
-          '<div class="space-y-2">' +
-            '<div class="flex items-center justify-between gap-2">' +
-              '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ' + badgeCls + '">' + escapeEmagText(p.level || 'Beginner') + '</span>' +
-              (isDone ? '<span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full"><i class="fa-solid fa-check mr-1"></i>Completed</span>' : '<span class="text-[11px] text-slate-400 font-medium"><i class="fa-regular fa-clock text-[10px]"></i> ' + escapeEmagText(p.readTime || '2 min read') + '</span>') +
+        return '<div class="bg-white rounded-xl border border-slate-200 shadow-2xs hover:shadow-sm hover:border-emerald-300 transition p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+          '<div class="min-w-0 flex-1 space-y-1">' +
+            '<div class="flex items-center gap-2 flex-wrap">' +
+              '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ' + badgeCls + '">' + escapeEmagText(p.level || 'Class VI') + '</span>' +
+              '<h3 class="text-sm sm:text-base font-bold text-slate-800 leading-snug">' + escapeEmagText(p.title) + '</h3>' +
+              (isDone ? '<span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full"><i class="fa-solid fa-check mr-1"></i>Completed</span>' : '<span class="text-[11px] text-slate-400 font-medium"><i class="fa-regular fa-clock text-[10px]"></i> ' + escapeEmagText(p.readTime || '3 min read') + '</span>') +
             '</div>' +
-            '<h3 class="text-base font-bold text-slate-800 leading-snug">' + escapeEmagText(p.title) + '</h3>' +
-            '<p class="text-xs text-slate-600 leading-relaxed line-clamp-3">' + escapeEmagText(preview) + '</p>' +
+            '<p class="text-xs text-slate-600 line-clamp-1">' + escapeEmagText(preview) + '</p>' +
           '</div>' +
-          '<div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">' +
-            '<span class="text-[11px] text-slate-500 font-medium"><i class="fa-solid fa-spell-check text-amber-600 mr-1"></i>' + ((p.vocab || []).length) + ' Words</span>' +
-            '<div class="flex items-center gap-1.5">' +
-              (canManage ? '<button type="button" onclick="openEditEnglishPassageModal(' + safeId + ')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white text-xs font-bold transition inline-flex items-center gap-1 cursor-pointer" title="Edit Passage"><i class="fa-solid fa-pen-to-square text-[10px]"></i><span>Edit</span></button><button type="button" onclick="deleteEnglishPassage(' + safeId + ')" class="px-2 py-1.5 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-xs font-bold transition cursor-pointer" title="Delete Passage"><i class="fa-solid fa-trash-can text-[10px]"></i></button>' : '') +
-              '<button type="button" onclick="openEnglishReaderModal(' + safeId + ')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-book-open text-[10px]"></i> <span>Start Reading</span></button>' +
-            '</div>' +
+          '<div class="flex items-center gap-2 shrink-0">' +
+            '<span class="text-[11px] text-slate-500 font-medium mr-1 hidden md:inline"><i class="fa-solid fa-spell-check text-amber-600 mr-1"></i>' + ((p.vocab || []).length) + ' Words</span>' +
+            (canManage ? '<button type="button" onclick="openEditEnglishPassageModal(' + safeId + ')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white text-xs font-bold transition inline-flex items-center gap-1 cursor-pointer" title="Edit Passage"><i class="fa-solid fa-pen-to-square text-[10px]"></i><span>Edit</span></button><button type="button" onclick="deleteEnglishPassage(' + safeId + ')" class="px-2 py-1.5 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-xs font-bold transition cursor-pointer" title="Delete Passage"><i class="fa-solid fa-trash-can text-[10px]"></i></button>' : '') +
+            '<button type="button" onclick="openEnglishReaderModal(' + safeId + ')" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-book-open text-[10px]"></i> <span>Start Reading</span></button>' +
           '</div>' +
         '</div>';
       }).join('');
