@@ -6776,6 +6776,44 @@
   </div>
 
   <!-- MODAL: PAST MAGAZINE DIGITAL READER & PDF VIEWER -->
+  <!-- MODAL: ADD ARTICLE TO PAST EDITION -->
+  <div id="modal-add-past-article" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden z-50 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-lg w-full p-6 space-y-4 relative max-h-[92vh] overflow-y-auto my-4">
+      <button type="button" onclick="closeModal('modal-add-past-article')" class="absolute right-4 top-4 text-slate-400 hover:text-slate-600 cursor-pointer">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <div>
+        <h3 class="text-base font-bold text-slate-800">Add Article to Past Edition</h3>
+        <p id="past-art-edition-label" class="text-xs text-slate-500">Add an archived article to this edition.</p>
+      </div>
+      <form id="form-add-past-article" onsubmit="handleSavePastMagazineArticle(event)" class="space-y-3">
+        <input type="hidden" id="past-art-mag-id">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Article Title *</label>
+          <input type="text" id="past-art-title" required placeholder="e.g. Science Exhibition Winners 2024" class="w-full border border-slate-300 rounded-lg p-2 text-xs outline-none focus:ring-2 focus:ring-amber-500">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Category *</label>
+            <input type="text" id="past-art-category" required value="Creative Writing" class="w-full border border-slate-300 rounded-lg p-2 text-xs outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Author Name *</label>
+            <input type="text" id="past-art-author" required placeholder="Student / Teacher Name" class="w-full border border-slate-300 rounded-lg p-2 text-xs outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Article Content *</label>
+          <textarea id="past-art-body" rows="5" required placeholder="Write or paste the archived article..." class="w-full border border-slate-300 rounded-lg p-2 text-xs outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-add-past-article')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg border border-slate-300">Cancel</button>
+          <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-4 py-2 text-xs rounded-lg shadow-xs cursor-pointer">Save to Edition</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="modal-magazine-pdf-viewer" class="fixed inset-0 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 hidden z-50">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-4xl w-full p-4 sm:p-5 space-y-3 relative flex flex-col max-h-[95vh]">
       <div class="border-b border-slate-200 pb-3 flex items-center justify-between pr-8">
@@ -17253,13 +17291,14 @@
             '<div class="text-[10px] text-slate-400 flex items-center gap-2">' +
               '<span><i class="fa-regular fa-file"></i> ' + escapeEmagText(item.fileSize || 'PDF') + '</span>' +
               '<span>•</span>' +
-              '<span><i class="fa-regular fa-calendar"></i> ' + escapeEmagText(item.uploadedDate || 'Archived') + '</span>' +
+              '<span><i class="fa-regular fa-newspaper"></i> ' + getPastMagazineArticles(item).length + ' Articles</span>' +
             '</div>' +
           '</div>' +
           '<div class="bg-slate-50 px-4 py-2.5 border-t border-slate-100 flex items-center justify-between gap-2">' +
             '<button type="button" onclick="viewPastMagazinePdf(\'' + item.id + '\')" class="flex-1 bg-amber-100 hover:bg-amber-500 hover:text-slate-950 text-amber-900 font-bold py-1.5 px-2 rounded-lg text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">' +
               '<i class="fa-solid fa-book-open-reader text-[11px]"></i> <span>Read PDF</span>' +
             '</button>' +
+            (canManage ? '<button type="button" onclick="openAddPastArticleModal(\'' + item.id + '\')" class="bg-purple-100 hover:bg-purple-600 text-purple-800 hover:text-white font-bold py-1.5 px-2.5 rounded-lg text-xs transition flex items-center gap-1 cursor-pointer" title="Add Article to This Edition"><i class="fa-solid fa-plus text-[10px]"></i><span>Article</span></button>' : '') +
             '<button type="button" onclick="downloadPastMagazinePdf(\'' + item.id + '\')" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-1.5 px-2.5 rounded-lg text-xs transition flex items-center gap-1 cursor-pointer" title="Download PDF">' +
               '<i class="fa-solid fa-download text-[11px]"></i>' +
             '</button>' +
@@ -17301,9 +17340,82 @@
       openModal('modal-magazine-pdf-viewer');
     }
 
+    function getPastMagazineArticles(mag) {
+      if (mag && Array.isArray(mag.articles) && mag.articles.length > 0) return mag.articles;
+      var yr = (mag && mag.academicYear) || 'Archive';
+      return [
+        {
+          id: 'def-past-1-' + yr,
+          title: 'Academic Excellence & SSC Toppers (' + yr + ')',
+          category: 'Achievements',
+          author: 'Editorial Committee, ZPGHS Gajwel',
+          body: 'During ' + yr + ', our Class X students achieved outstanding results in the SSC Public Examinations. Regular morning study hours, doubt-clearing sessions, and supportive mentoring by our subject teachers helped every student perform with confidence.'
+        },
+        {
+          id: 'def-past-2-' + yr,
+          title: 'My Proud School Memories (' + yr + ')',
+          category: 'Creative Writing',
+          author: 'Student Contributors',
+          body: 'From science fairs and cultural celebrations like Bathukamma to morning assembly speeches and library reading hours, ' + yr + ' was filled with joyful learning and lifelong friendships at ZPGHS Gajwel.'
+        }
+      ];
+    }
+
+    function openAddPastArticleModal(magId) {
+      if (!canManageEmagazine()) {
+        alert('Access Denied: Only authorized staff and administrators can add articles to past editions.');
+        return;
+      }
+      var mag = pastMagazinesList.find(function(m) { return String(m.id) === String(magId); });
+      if (!mag) return;
+      var form = document.getElementById('form-add-past-article');
+      if (form) form.reset();
+      document.getElementById('past-art-mag-id').value = mag.id;
+      var lbl = document.getElementById('past-art-edition-label');
+      if (lbl) lbl.textContent = 'Edition: ' + mag.title;
+      openModal('modal-add-past-article');
+    }
+
+    function handleSavePastMagazineArticle(e) {
+      if (e) e.preventDefault();
+      var magId = (document.getElementById('past-art-mag-id')?.value || '').trim();
+      var title = (document.getElementById('past-art-title')?.value || '').trim();
+      var category = (document.getElementById('past-art-category')?.value || '').trim() || 'Creative Writing';
+      var author = (document.getElementById('past-art-author')?.value || '').trim();
+      var body = (document.getElementById('past-art-body')?.value || '').trim();
+      if (!magId || !title || !author || !body) {
+        alert('Please fill in all fields.');
+        return;
+      }
+      var mag = pastMagazinesList.find(function(m) { return String(m.id) === String(magId); });
+      if (!mag) return;
+      if (!Array.isArray(mag.articles) || mag.articles.length === 0) {
+        mag.articles = getPastMagazineArticles(mag).slice();
+      }
+      mag.articles.unshift({ id: 'pa-' + Date.now(), title: title, category: category, author: author, body: body });
+      saveAndSyncPastMagazines();
+      closeModal('modal-add-past-article');
+      renderPastMagazines();
+      if (currentViewingPastMag && String(currentViewingPastMag.id) === String(magId)) {
+        viewPastMagazinePdf(magId);
+      }
+      alert('Article added to "' + mag.title + '"!');
+    }
+
     function renderPastMagazineDigitalBookHtml(mag) {
       var is2024 = (mag.academicYear === '2024-25');
-      var is2023 = (mag.academicYear === '2023-24');
+      var pastArticles = getPastMagazineArticles(mag);
+      var articlesPagesHtml = pastArticles.map(function(art, idx) {
+        return '<div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3 leading-relaxed">' +
+          '<div class="border-b border-slate-100 pb-2 flex items-center justify-between">' +
+            '<span class="text-xs font-bold uppercase text-indigo-700 tracking-wider">Article ' + (idx + 1) + ' • ' + escapeEmagText(art.category || 'Article') + '</span>' +
+            '<span class="text-xs text-slate-400">' + escapeEmagText(mag.academicYear) + ' Edition</span>' +
+          '</div>' +
+          '<h3 class="text-lg font-bold text-slate-900">' + escapeEmagText(art.title) + '</h3>' +
+          '<div class="text-xs font-semibold text-purple-700">By ' + escapeEmagText(art.author || 'Contributor') + '</div>' +
+          '<p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line font-serif">' + escapeEmagText(art.body || '') + '</p>' +
+        '</div>';
+      }).join('');
 
       return '<div class="space-y-6 text-slate-800">' +
         // PAGE 1: FRONT COVER
@@ -17394,6 +17506,7 @@
             'Full print-ready edition archived for students, alumni, and educational researchers.' +
           '</div>' +
         '</div>' +
+        articlesPagesHtml +
       '</div>';
     }
 
