@@ -10988,11 +10988,54 @@
     function handleLogout() {
       isAdmin = false;
       currentUser = null;
-      localStorage.removeItem('zphs_current_user');
-      localStorage.removeItem('zphs_is_admin');
+      try {
+        localStorage.removeItem('zphs_current_user');
+        localStorage.removeItem('zphs_is_admin');
+        localStorage.removeItem('zphs_last_activity');
+      } catch (e) {}
       updateUIAuthStatus();
       switchTab('home');
     }
+
+    var IDLE_TIMEOUT_MS = 10 * 60 * 1000; // 10 minutes
+    var _lastActivityTouch = 0;
+
+    function touchUserActivity(force) {
+      if (!currentUser) return;
+      var now = Date.now();
+      if (!force && (now - _lastActivityTouch) < 5000) return;
+      _lastActivityTouch = now;
+      try { localStorage.setItem('zphs_last_activity', String(now)); } catch (e) {}
+    }
+
+    function checkIdleTimeout() {
+      if (!currentUser) return false;
+      var last = 0;
+      try { last = parseInt(localStorage.getItem('zphs_last_activity') || '0', 10) || 0; } catch (e) {}
+      if (!last) {
+        touchUserActivity(true);
+        return false;
+      }
+      if ((Date.now() - last) >= IDLE_TIMEOUT_MS) {
+        handleLogout();
+        alert('Session expired after 10 minutes of inactivity. Please login again.');
+        return true;
+      }
+      return false;
+    }
+
+    (function initIdleLogoutWatcher() {
+      if (typeof window === 'undefined' || typeof document === 'undefined') return;
+      checkIdleTimeout();
+      ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'click'].forEach(function(evt) {
+        document.addEventListener(evt, function() { touchUserActivity(false); }, { passive: true });
+      });
+      document.addEventListener('visibilitychange', function() {
+        if (!document.hidden) checkIdleTimeout();
+      });
+      window.addEventListener('focus', checkIdleTimeout);
+      setInterval(checkIdleTimeout, 15000);
+    })();
 
     function updateUIAuthStatus() {
       var container = document.getElementById('auth-status-container');
