@@ -15047,21 +15047,33 @@
         '</div>' +
       '</div>';
 
+      var pageThemes = [
+        { border: 'border-purple-300', ring: 'ring-purple-50', bar: 'from-purple-600 to-indigo-600', heading: 'text-purple-900', badge: 'bg-purple-700' },
+        { border: 'border-emerald-300', ring: 'ring-emerald-50', bar: 'from-emerald-600 to-teal-600', heading: 'text-emerald-900', badge: 'bg-emerald-700' },
+        { border: 'border-rose-300', ring: 'ring-rose-50', bar: 'from-rose-600 to-pink-600', heading: 'text-rose-900', badge: 'bg-rose-700' },
+        { border: 'border-amber-300', ring: 'ring-amber-50', bar: 'from-amber-600 to-orange-600', heading: 'text-amber-900', badge: 'bg-amber-700' },
+        { border: 'border-sky-300', ring: 'ring-sky-50', bar: 'from-sky-600 to-blue-600', heading: 'text-sky-900', badge: 'bg-sky-700' },
+        { border: 'border-fuchsia-300', ring: 'ring-fuchsia-50', bar: 'from-fuchsia-600 to-violet-600', heading: 'text-fuchsia-900', badge: 'bg-fuchsia-700' }
+      ];
+
       var articlesHtml = articles.map(function(art, i) {
+        var theme = pageThemes[i % pageThemes.length];
         var badgeCls = getEmagCategoryBadgeClass(art.category);
         var safeArtIdArg = '\'' + escapeEmagText(String(art.id)) + '\'';
         var imgBlock = art.image
-          ? '<div class="rounded-xl overflow-hidden border border-slate-200 max-h-72 bg-slate-100">' +
+          ? '<div class="rounded-xl overflow-hidden border ' + theme.border + ' max-h-52 bg-slate-100">' +
               '<img src="' + escapeEmagText(art.image) + '" alt="' + escapeEmagText(art.title || 'Article Photo') + '" class="w-full h-full object-cover" loading="lazy" onerror="this.parentElement.style.display=\'none\'">' +
             '</div>'
           : '';
         var titleTeBlock = art.titleTe
           ? '<div class="text-xs sm:text-sm text-slate-600 font-medium mt-1">' + escapeEmagText(art.titleTe) + '</div>'
           : '';
-        return '<article id="emag-full-article-' + i + '" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">' +
-          '<div class="flex items-center justify-between gap-2 flex-wrap border-b border-slate-100 pb-3">' +
+        return '<article id="emag-full-article-' + i + '" class="bg-white rounded-2xl border-2 ' + theme.border + ' ring-4 ' + theme.ring + ' shadow-sm overflow-hidden">' +
+          '<div class="h-2 bg-gradient-to-r ' + theme.bar + '"></div>' +
+          '<div class="p-5 sm:p-6 space-y-3.5">' +
+          '<div class="flex items-center justify-between gap-2 flex-wrap border-b border-slate-100 pb-2.5">' +
             '<div class="flex items-center gap-2 flex-wrap">' +
-              '<span class="text-[11px] font-extrabold text-white bg-purple-700 px-2.5 py-0.5 rounded-full">Article ' + (i + 1) + ' of ' + articles.length + '</span>' +
+              '<span class="text-[11px] font-extrabold text-white ' + theme.badge + ' px-2.5 py-0.5 rounded-full">Page ' + (i + 1) + ' • Article ' + (i + 1) + ' of ' + articles.length + '</span>' +
               '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ' + badgeCls + '">' + escapeEmagText(art.category) + '</span>' +
             '</div>' +
             '<div class="text-[11px] text-slate-400 font-medium">' +
@@ -15069,28 +15081,29 @@
             '</div>' +
           '</div>' +
           '<div>' +
-            '<h3 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">' + escapeEmagText(art.title || 'Untitled') + '</h3>' +
+            '<h3 class="text-lg sm:text-xl font-black ' + theme.heading + ' leading-snug">' + escapeEmagText(art.title || 'Untitled') + '</h3>' +
             titleTeBlock +
-            '<div class="flex items-center gap-2.5 mt-2 text-xs text-slate-500 font-medium flex-wrap">' +
-              '<span class="flex items-center gap-1.5 text-purple-700 font-bold"><i class="fa-solid fa-feather-pointed"></i> ' + escapeEmagText(art.author || 'Contributor') + '</span>' +
+            '<div class="flex items-center gap-2.5 mt-1.5 text-xs text-slate-500 font-medium flex-wrap">' +
+              '<span class="flex items-center gap-1.5 ' + theme.heading + ' font-bold"><i class="fa-solid fa-feather-pointed"></i> ' + escapeEmagText(art.author || 'Contributor') + '</span>' +
               '<span>•</span>' +
               '<span>' + escapeEmagText(art.classVal || art.role || 'ZPHS Girls Gajwel') + '</span>' +
             '</div>' +
           '</div>' +
           imgBlock +
-          '<div class="text-sm text-slate-700 leading-relaxed whitespace-pre-line bg-slate-50/70 p-4 rounded-xl border border-slate-100 font-serif">' +
+          '<div class="text-[13.5px] text-slate-700 leading-relaxed whitespace-pre-line bg-slate-50/70 p-4 rounded-xl border border-slate-100 font-serif">' +
             escapeEmagText(art.body || art.summary || 'No content provided.') +
           '</div>' +
           '<div class="flex items-center justify-between gap-2 flex-wrap pt-2 border-t border-slate-100">' +
             '<div class="flex items-center gap-2 flex-wrap">' +
               '<button type="button" onclick="focusSingleArticleInReader(' + i + ')" class="px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-800 text-[11px] font-bold transition cursor-pointer"><i class="fa-regular fa-file-lines mr-1"></i>Focus Single View</button>' +
-              '<button type="button" onclick="printEmagazineArticleByIndex(' + i + ')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition cursor-pointer"><i class="fa-solid fa-print mr-1"></i>Print Article</button>' +
+              '<button type="button" onclick="printEmagazineArticleByIndex(' + i + ')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition cursor-pointer"><i class="fa-solid fa-print mr-1"></i>Print Page</button>' +
               (canManage ? (
                 '<button type="button" onclick="openEditEmagazineModal(' + safeArtIdArg + ')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-600 text-indigo-600 hover:text-white text-[11px] font-bold transition cursor-pointer"><i class="fa-solid fa-pen-to-square mr-1"></i>Edit</button>' +
                 '<button type="button" onclick="deleteEmagazineArticle(' + safeArtIdArg + ')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-[11px] font-bold transition cursor-pointer"><i class="fa-solid fa-trash-can mr-1"></i>Delete</button>'
               ) : '') +
             '</div>' +
-            '<button type="button" onclick="scrollEmagReaderToTop()" class="text-[11px] font-bold text-slate-500 hover:text-purple-700 transition cursor-pointer"><i class="fa-solid fa-arrow-up mr-1"></i>Top / Contents</button>' +
+            '<span class="text-[10px] font-bold text-slate-400">Sankalp 2026-27 • Page ' + (i + 1) + '</span>' +
+          '</div>' +
           '</div>' +
         '</article>';
       }).join('');
@@ -15280,28 +15293,30 @@
       }).join('');
 
       var fullHtml = '<!DOCTYPE html><html><head>' + (baseHref ? '<base href="' + baseHref + '">' : '') + '<title>SANKALP - Annual School E-Magazine 2026-27 (ZPHS Girls Gajwel)</title>' +
-        '<style>@media print{.page-break{page-break-after:always;}}' +
-        'body{font-family:Georgia,serif;line-height:1.8;color:#1e293b;max-width:850px;margin:40px auto;padding:20px;}' +
-        '.cover{text-align:center;padding:80px 20px;border:8px double #6b21a8;border-radius:20px;background:#faf5ff;margin-bottom:50px;}' +
-        '.cover h1{font-size:38px;color:#581c87;margin:10px 0;letter-spacing:2px;}' +
-        '.cover h2{font-size:20px;color:#9333ea;font-family:sans-serif;margin-top:0;}' +
-        '.cover p{font-size:16px;color:#475569;font-family:sans-serif;}' +
-        '.toc{margin-bottom:50px;padding:25px;border:1px solid #e2e8f0;border-radius:14px;background:#fff;font-family:sans-serif;font-size:13px;}' +
-        '.article{margin-bottom:50px;padding-bottom:30px;border-bottom:1px dashed #cbd5e1;}' +
-        '.article-cat{font-family:sans-serif;font-size:12px;font-weight:bold;color:#7e22ce;text-transform:uppercase;}' +
-        '.article-title{font-size:22px;color:#0f172a;margin:8px 0;font-weight:bold;}' +
-        '.article-meta{font-family:sans-serif;font-size:13px;color:#64748b;margin-bottom:15px;}' +
-        '.article-body{font-size:14.5px;line-height:1.8;color:#334155;white-space:pre-line;}' +
+        '<style>@page{size:A4;margin:10mm;}@media print{.page-break{page-break-after:always;break-after:page;}}' +
+        'body{font-family:Georgia,serif;line-height:1.55;color:#1e293b;max-width:820px;margin:16px auto;padding:10px;}' +
+        '.cover{text-align:center;padding:60px 20px;border:8px double #6b21a8;border-radius:20px;background:#faf5ff;margin-bottom:30px;}' +
+        '.cover h1{font-size:36px;color:#581c87;margin:10px 0;letter-spacing:2px;}' +
+        '.cover h2{font-size:18px;color:#9333ea;font-family:sans-serif;margin-top:0;}' +
+        '.cover p{font-size:14px;color:#475569;font-family:sans-serif;}' +
+        '.toc{margin-bottom:30px;padding:20px;border:2px solid #d8b4fe;border-radius:14px;background:#fff;font-family:sans-serif;font-size:12.5px;}' +
+        '.article{margin-bottom:24px;padding:20px 24px;border:2px solid #cbd5e1;border-radius:14px;background:#fff;page-break-inside:avoid;break-inside:avoid;}' +
+        '.article-cat{font-family:sans-serif;font-size:11px;font-weight:bold;text-transform:uppercase;letter-spacing:0.6px;}' +
+        '.article-title{font-size:19px;margin:6px 0 4px 0;font-weight:900;}' +
+        '.article-meta{font-family:sans-serif;font-size:12px;color:#64748b;margin-bottom:10px;border-bottom:1px solid #e2e8f0;padding-bottom:6px;}' +
+        '.article-body{font-size:12.5px;line-height:1.55;color:#334155;white-space:pre-line;}' +
         '</style></head><body>' +
         '<div class="cover page-break"><p style="font-weight:bold;letter-spacing:1px;">ZILLA PARISHAD HIGH SCHOOL (GIRLS) GAJWEL</p><div style="display:flex;align-items:center;justify-content:center;gap:15px;margin-bottom:15px;"><img src="school_emblem_logo.jpg" style="max-height:85px;border-radius:50%;border:2px solid #f59e0b;padding:2px;background:#fff;"><img src="sankalp_magazine_logo.jpg" style="max-height:85px;border-radius:10px;background:#ded7c8;padding:4px;"></div><h1 style="color:#1e3a8a;font-weight:900;">SANKALP (సంకల్ప్)</h1><h3 style="color:#ea580c;margin:0 0 10px 0;font-weight:bold;letter-spacing:1px;">THE ECHOES OF ZPGHS GAJWEL</h3><h2>ANNUAL SCHOOL E-MAGAZINE 2026-27</h2><div style="font-style:italic;color:#b45309;font-size:14px;margin:15px 0;">“Lead me from darkness to light • అసతోమా సద్గమయ • చీకటి నుంచి వెలుగు వైపుగా”</div><p style="margin-top:20px;">Inspiring Girls Education, Literary Expression, Arts & Scientific Innovation</p><p style="font-size:13px;color:#64748b;margin-top:40px;">Patron: ' + hmFullName + ', Headmistress<br>Editorial Committee: ZPHS Language & Science Faculty<br>Published: Gajwel, Siddipet District, Telangana • ' + emagazineArticles.length + ' Articles</p></div>' +
         '<div class="toc page-break"><h2 style="margin:0 0 12px 0;color:#581c87;font-size:20px;border-bottom:2px solid #e9d5ff;padding-bottom:8px;">Contents (' + emagazineArticles.length + ' Articles)</h2>' +
         '<table style="width:100%;border-collapse:collapse;text-align:left;"><thead><tr style="background:#faf5ff;color:#6b21a8;"><th style="padding:8px;">#</th><th style="padding:8px;">Article Title</th><th style="padding:8px;">Section</th><th style="padding:8px;">Author</th></tr></thead><tbody>' + tocRows + '</tbody></table></div>' +
         emagazineArticles.map(function(art, i) {
-          var imgHtml = art.image ? '<div style="margin:12px 0 16px 0;text-align:center;"><img src="' + escapeEmagText(art.image) + '" style="max-width:100%;max-height:320px;border-radius:10px;border:1px solid #cbd5e1;object-fit:cover;" alt="' + escapeEmagText(art.title) + '"></div>' : '';
-          var titleTeHtml = art.titleTe ? '<div style="font-size:14px;color:#475569;margin-bottom:6px;">' + escapeEmagText(art.titleTe) + '</div>' : '';
-          return '<div class="article ' + (i < emagazineArticles.length - 1 ? 'page-break' : '') + '">' +
-            '<div class="article-cat">' + (i + 1) + '. ' + escapeEmagText(art.category) + '</div>' +
-            '<div class="article-title">' + escapeEmagText(art.title) + '</div>' +
+          var printPalette = ['#6b21a8', '#047857', '#be123c', '#b45309', '#0369a1', '#7e22ce'];
+          var pCol = printPalette[i % printPalette.length];
+          var imgHtml = art.image ? '<div style="margin:8px 0 10px 0;text-align:center;"><img src="' + escapeEmagText(art.image) + '" style="max-width:100%;max-height:185px;border-radius:10px;border:1px solid ' + pCol + ';object-fit:cover;" alt="' + escapeEmagText(art.title) + '"></div>' : '';
+          var titleTeHtml = art.titleTe ? '<div style="font-size:13px;color:#475569;margin-bottom:4px;">' + escapeEmagText(art.titleTe) + '</div>' : '';
+          return '<div class="article ' + (i < emagazineArticles.length - 1 ? 'page-break' : '') + '" style="border-color:' + pCol + ';border-top:6px solid ' + pCol + ';">' +
+            '<div class="article-cat" style="color:' + pCol + ';">Page ' + (i + 1) + ' • ' + escapeEmagText(art.category) + '</div>' +
+            '<div class="article-title" style="color:' + pCol + ';">' + escapeEmagText(art.title) + '</div>' +
             titleTeHtml +
             '<div class="article-meta">Author: <strong>' + escapeEmagText(art.author) + '</strong> (' + escapeEmagText(art.classVal || art.role || 'Contributor') + ') • Date: ' + escapeEmagText(art.date || '2026-27') + '</div>' +
             imgHtml +
