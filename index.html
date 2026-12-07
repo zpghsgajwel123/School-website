@@ -14862,6 +14862,8 @@
               '</div>' +
               '<div class="flex items-center gap-1.5">' +
                 (canManage ? (
+                  '<button type="button" onclick="moveEmagazineArticle(' + safeArtIdArg + ', -1)" class="px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer" title="Move Up (Earlier)"><i class="fa-solid fa-arrow-up text-[10px]"></i></button>' +
+                  '<button type="button" onclick="moveEmagazineArticle(' + safeArtIdArg + ', 1)" class="px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer" title="Move Down (Later)"><i class="fa-solid fa-arrow-down text-[10px]"></i></button>' +
                   '<button type="button" onclick="openEditEmagazineModal(' + safeArtIdArg + ')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-600 text-indigo-600 hover:text-white text-xs font-bold transition flex items-center gap-1 cursor-pointer" title="Edit Article"><i class="fa-solid fa-pen-to-square text-[10px]"></i> <span>Edit</span></button>' +
                   '<button type="button" onclick="deleteEmagazineArticle(' + safeArtIdArg + ')" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-xs font-bold transition flex items-center gap-1 cursor-pointer" title="Delete Article"><i class="fa-solid fa-trash-can text-[10px]"></i> <span>Delete</span></button>'
                 ) : '') +
@@ -14890,6 +14892,21 @@
     function findEmagArticleIndexById(id) {
       if (!emagazineArticles || emagazineArticles.length === 0) return -1;
       return emagazineArticles.findIndex(function(a) { return a && String(a.id) === String(id); });
+    }
+
+    function moveEmagazineArticle(id, direction) {
+      if (!canManageEmagazine()) {
+        alert('Access Denied: Only authorized staff and administrators can rearrange magazine articles.');
+        return;
+      }
+      var idx = findEmagArticleIndexById(id);
+      var targetIdx = idx + direction;
+      if (idx === -1 || targetIdx < 0 || targetIdx >= emagazineArticles.length) return;
+      var temp = emagazineArticles[idx];
+      emagazineArticles[idx] = emagazineArticles[targetIdx];
+      emagazineArticles[targetIdx] = temp;
+      saveAndSyncEmagazineArticles();
+      renderEmagazine();
     }
 
     function deleteEmagazineArticle(id) {
