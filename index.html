@@ -10891,26 +10891,29 @@
       var isHM = (staffCode === '2133745' || staffCode === '1808557' || desigStr.includes('ghm') || desigStr.includes('headmaster'));
       var isNonTeach = (matchedStaff.type === 'non-teaching' || (s.role && s.role.toLowerCase().includes('non-teaching')) || desigStr.includes('record assistant') || desigStr.includes('office assistant') || desigStr.includes('subordinate'));
 
-      isAdmin = isHM;
-      currentUser = {
-        id: s.id,
-        name: s.name,
-        designation: s.designation || (isNonTeach ? 'Non-Teaching Staff' : 'Teacher'),
-        code: staffCode,
-        category: isNonTeach ? 'non-teaching' : 'teaching',
-        isHeadmaster: isHM,
-        isNonTeaching: isNonTeach,
-        role: isHM ? 'headmaster' : (isNonTeach ? 'non-teaching' : 'teacher')
-      };
+      claimCloudSession('staff_' + staffCode, s.name, function() {
+        isAdmin = isHM;
+        currentUser = {
+          id: s.id,
+          name: s.name,
+          designation: s.designation || (isNonTeach ? 'Non-Teaching Staff' : 'Teacher'),
+          code: staffCode,
+          category: isNonTeach ? 'non-teaching' : 'teaching',
+          isHeadmaster: isHM,
+          isNonTeaching: isNonTeach,
+          role: isHM ? 'headmaster' : (isNonTeach ? 'non-teaching' : 'teacher')
+        };
 
-      try {
-        localStorage.setItem('zphs_current_user', JSON.stringify(currentUser));
-        localStorage.setItem('zphs_is_admin', isHM ? 'true' : 'false');
-      } catch (err) {}
+        try {
+          localStorage.setItem('zphs_current_user', JSON.stringify(currentUser));
+          localStorage.setItem('zphs_is_admin', isHM ? 'true' : 'false');
+        } catch (err) {}
 
-      updateUIAuthStatus();
-      closeModal('modal-login');
-      pullFromCloud(renderAllViews);
+        touchUserActivity(true);
+        updateUIAuthStatus();
+        closeModal('modal-login');
+        pullFromCloud(renderAllViews);
+      });
     }
 
     // Helper: Normalize DOB to 8-digit DDMMYYYY string
@@ -10962,32 +10965,92 @@
         return;
       }
 
-      isAdmin = false;
-      currentUser = {
-        role: 'student',
-        id: matchedStudent.id,
-        name: matchedStudent.name,
-        pen: matchedStudent.pen,
-        admNo: matchedStudent.admNo,
-        classVal: matchedStudent.classVal,
-        section: matchedStudent.section,
-        studentData: matchedStudent
-      };
+      claimCloudSession('student_' + (matchedStudent.pen || inputPen), matchedStudent.name, function() {
+        isAdmin = false;
+        currentUser = {
+          role: 'student',
+          id: matchedStudent.id,
+          name: matchedStudent.name,
+          pen: matchedStudent.pen,
+          admNo: matchedStudent.admNo,
+          classVal: matchedStudent.classVal,
+          section: matchedStudent.section,
+          studentData: matchedStudent
+        };
 
+        try {
+          localStorage.setItem('zphs_current_user', JSON.stringify(currentUser));
+          localStorage.setItem('zphs_is_admin', 'false');
+        } catch (err) {}
+
+        touchUserActivity(true);
+        updateUIAuthStatus();
+        closeModal('modal-login');
+        renderStudentPortalView();
+        switchTab('student-portal');
+      });
+    }
+
+    function getSessionUserKey(u) {
+      if (!u) return '';
+      if (u.role === 'student') return 'student_' + String(u.pen || u.admNo || u.id || '').trim();
+      return 'staff_' + String(u.code || u.id || '').trim();
+    }
+
+    function getLocalSessionId() {
+      var sid = '';
       try {
-        localStorage.setItem('zphs_current_user', JSON.stringify(currentUser));
-        localStorage.setItem('zphs_is_admin', 'false');
-      } catch (err) {}
+        sid = localStorage.getItem('zphs_session_id') || '';
+        if (!sid) {
+          sid = 'sess_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+          localStorage.setItem('zphs_session_id', sid);
+        }
+      } catch (e) {}
+      return sid;
+    }
 
-      updateUIAuthStatus();
-      closeModal('modal-login');
-      renderStudentPortalView();
-      switchTab('student-portal');
+    function claimCloudSession(userKey, displayName, onSuccess) {
+      if (!FIREBASE_DB_URL || !userKey) {
+        if (onSuccess) onSuccess();
+        return;
+      }
+      var sid = getLocalSessionId();
+      var url = FIREBASE_DB_URL.replace(/\/+$/, '') + '/zphs_active_sessions/' + encodeURIComponent(userKey) + '.json?t=' + Date.now();
+      fetch(url)
+        .then(function(res) { return res.ok ? res.json() : null; })
+        .then(function(existing) {
+          if (existing && existing.sessionId && existing.sessionId !== sid && (Date.now() - (existing.lastActive || 0)) < IDLE_TIMEOUT_MS) {
+            alert('Dual Login Blocked: "' + (displayName || userKey) + '" is already logged in on another device or browser.\n\nPlease logout from the other session first (or wait 10 minutes for idle timeout).');
+            return;
+          }
+          var putUrl = FIREBASE_DB_URL.replace(/\/+$/, '') + '/zphs_active_sessions/' + encodeURIComponent(userKey) + '.json';
+          return fetch(putUrl, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ sessionId: sid, name: displayName || '', lastActive: Date.now() })
+          }).then(function() {
+            if (onSuccess) onSuccess();
+          });
+        })
+        .catch(function() {
+          if (onSuccess) onSuccess();
+        });
+    }
+
+    function releaseCloudSession(user) {
+      var key = getSessionUserKey(user);
+      if (!FIREBASE_DB_URL || !key) return;
+      var delUrl = FIREBASE_DB_URL.replace(/\/+$/, '') + '/zphs_active_sessions/' + encodeURIComponent(key) + '.json';
+      try {
+        fetch(delUrl, { method: 'DELETE' }).catch(function() {});
+      } catch (e) {}
     }
 
     function handleLogout() {
+      var prevUser = currentUser;
       isAdmin = false;
       currentUser = null;
+      releaseCloudSession(prevUser);
       try {
         localStorage.removeItem('zphs_current_user');
         localStorage.removeItem('zphs_is_admin');
