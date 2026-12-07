@@ -15436,13 +15436,16 @@
 
     function getEnglishUnitInfo(title) {
       var t = String(title || '');
-      var uMatch = /unit\s*(\d+)/i.exec(t);
-      var pMatch = /(?:part\s*|\()(\d+)\)?/i.exec(t.replace(/unit\s*\d+/i, ''));
+      var uMatch = /unit\s*[-:]?\s*(\d+)/i.exec(t);
+      var rest = t.replace(/unit\s*[-:]?\s*\d+\s*[:\-]?\s*/i, '');
+      var pMatch = /(?:part\s*[-:]?\s*|\()(\d+)\)?/i.exec(rest);
       var unitNum = uMatch ? parseInt(uMatch[1], 10) : 999;
       var partNum = pMatch ? parseInt(pMatch[1], 10) : 0;
+      var baseName = rest.replace(/\(?\s*(?:part\s*[-:]?\s*)?\d+[^)]*\)?/gi, '').trim().toLowerCase();
       return {
         unitNum: unitNum,
         partNum: partNum,
+        baseName: baseName,
         unitLabel: uMatch ? ('Unit ' + unitNum) : 'Other'
       };
     }
@@ -15521,6 +15524,7 @@
         var ia = getEnglishUnitInfo(a.title);
         var ib = getEnglishUnitInfo(b.title);
         if (ia.unitNum !== ib.unitNum) return ia.unitNum - ib.unitNum;
+        if (ia.baseName !== ib.baseName) return ia.baseName.localeCompare(ib.baseName);
         if (ia.partNum !== ib.partNum) return ia.partNum - ib.partNum;
         return String(a.title || '').localeCompare(String(b.title || ''));
       });
