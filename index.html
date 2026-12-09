@@ -731,11 +731,11 @@
           <i class="fa-regular fa-calendar-days w-5 text-center"></i>
           <span data-en="Time Table" data-te="సమయ పట్టిక (Timetable)">Time Table</span>
         </a>
-        <a href="#exams" onclick="switchTab('exams')" id="nav-exams" class="nav-item admin-section-nav hidden flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+        <a href="#exams" onclick="switchTab('exams')" id="nav-exams" class="nav-item hidden flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition" title="Temporarily Disabled">
           <i class="fa-solid fa-file-pen w-5 text-center"></i>
           <span data-en="Examination Details" data-te="పరీక్షల వివరాలు">Examination Details</span>
         </a>
-        <a href="#results" onclick="switchTab('results')" id="nav-results" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+        <a href="#results" onclick="switchTab('results')" id="nav-results" class="nav-item hidden flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition" title="Temporarily Disabled">
           <i class="fa-solid fa-square-poll-vertical w-5 text-center text-emerald-600"></i>
           <span data-en="Exam Results" data-te="పరీక్ష ఫలితాలు (Results)">Exam Results</span>
         </a>
@@ -763,7 +763,7 @@
           <span data-en="Picture Reading" data-te="చిత్ర పఠనం (Picture Reading)">Picture Reading</span>
           <span class="ml-auto text-[10px] bg-indigo-100 text-indigo-800 font-bold px-1.5 py-0.5 rounded-full border border-indigo-200">19 Topics</span>
         </a>
-        <a href="#holidays" onclick="switchTab('holidays')" id="nav-holidays" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+        <a href="#holidays" onclick="switchTab('holidays')" id="nav-holidays" class="nav-item hidden flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition" title="Temporarily Disabled">
           <i class="fa-solid fa-umbrella-beach w-5 text-center"></i>
           <span data-en="Holidays List" data-te="సెలవుల జాబితా">Holidays List</span>
         </a>
@@ -8395,6 +8395,9 @@
 
     // Navigation & Tab Switcher
     function switchTab(tabId) {
+      if (tabId === 'exams' || tabId === 'results' || tabId === 'holidays') {
+        tabId = 'home';
+      }
       // Access control guard: Protected sections require Staff / Administrator account
       var protectedTabs = ['students', 'students-classwise', 'staff', 'certificates', 'administration', 'admin-assign-teachers', 'admin-bonafide-register', 'admin-delete-log', 'exams', 'mdm', 'yearwise-students'];
       if (protectedTabs.includes(tabId)) {
