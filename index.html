@@ -22160,8 +22160,14 @@ var currentTimetableClass = 'Class 10';
       } else {
         var initial = (member.name || 'S').trim().charAt(0).toUpperCase();
         var includeSvcPhoto = !document.getElementById('service-cert-include-photo') || document.getElementById('service-cert-include-photo').checked;
-      if (prevPhotoContainer) prevPhotoContainer.classList.toggle('hidden', !includeSvcPhoto);
-      if (printPhotoContainer) printPhotoContainer.classList.toggle('hidden', !includeSvcPhoto);
+      if (prevPhotoContainer) {
+        prevPhotoContainer.classList.toggle('hidden', !includeSvcPhoto);
+        prevPhotoContainer.style.display = includeSvcPhoto ? '' : 'none';
+      }
+      if (printPhotoContainer) {
+        printPhotoContainer.classList.toggle('hidden', !includeSvcPhoto);
+        printPhotoContainer.style.display = includeSvcPhoto ? '' : 'none';
+      }
 
       var placeholderHTML = '<div style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#f8fafc; font-size:10px; color:#475569; text-align:center; padding:2px;"><div style="width:34px; height:34px; border-radius:50%; background:#e2e8f0; color:#1e293b; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; margin-bottom:2px;">' + initial + '</div><span style="font-size:8px; font-weight:700; text-transform:uppercase;">Photo</span></div>';
         if (prevPhotoContainer) prevPhotoContainer.innerHTML = placeholderHTML;
