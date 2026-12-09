@@ -4526,7 +4526,13 @@
                   BONAFIDE AND STUDY CERTIFICATE
                 </h2>
               </div>
-              <div class="w-20 h-24 border border-black bg-slate-50 rounded-xs flex items-center justify-center overflow-hidden shrink-0 shadow-2xs" id="preview-cert-photo-container">
+              <div class="flex items-center justify-between gap-2 pb-1">
+          <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer select-none">
+            <input type="checkbox" id="cert-include-photo" checked onchange="updateBonafidePreview()" class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+            <span>With Student Photo</span>
+          </label>
+        </div>
+        <div class="w-20 h-24 border border-black bg-slate-50 rounded-xs flex items-center justify-center overflow-hidden shrink-0 shadow-2xs" id="preview-cert-photo-container">
                 <img id="preview-cert-photo" src="" class="w-full h-full object-cover hidden" alt="Student Photo">
                 <span id="preview-cert-photo-placeholder" class="text-[9px] text-center text-slate-500 font-sans p-1 leading-tight">Affix Student Photo</span>
               </div>
@@ -4650,6 +4656,12 @@
 
       <!-- Controls Row: Student & Exam Selection -->
       <div class="space-y-3 bg-sky-50/50 p-3.5 rounded-xl border border-sky-200/80 text-xs">
+        <div class="flex items-center justify-end">
+          <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer select-none">
+            <input type="checkbox" id="progress-include-photo" checked onchange="updateProgressCardPreview()" class="rounded border-slate-300 text-sky-600 focus:ring-sky-500">
+            <span>With Student Photo</span>
+          </label>
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
           <div class="sm:col-span-2">
             <label class="block font-semibold text-slate-700 mb-1">Select Student:</label>
@@ -12148,6 +12160,12 @@
       var elDOB = document.getElementById('preview-cert-dob'); if (elDOB) elDOB.innerText = dobVal;
       var elDOBWords = document.getElementById('preview-cert-dob-words'); if (elDOBWords) elDOBWords.innerText = dobWords;
       var elPurpose = document.getElementById('preview-cert-purpose'); if (elPurpose) elPurpose.innerText = purpose;
+
+      var includeCertPhoto = !document.getElementById('cert-include-photo') || document.getElementById('cert-include-photo').checked;
+      ['preview-cert-photo-container', 'print-cert-photo-container'].forEach(function(cid) {
+        var box = document.getElementById(cid);
+        if (box) box.classList.toggle('hidden', !includeCertPhoto);
+      });
 
       // Update Student Photo in Bonafide Certificate (Preview & Print)
       var photoUrl = student.photo || '';
@@ -20599,8 +20617,12 @@ var currentTimetableClass = 'Class 10';
         var elMed = document.getElementById(prefix + '-prog-medium'); if (elMed) elMed.innerText = currentProgressMedium || 'English';
 
         // Student Photo in Progress Card (Preview & Print)
+        var includeProgPhoto = !document.getElementById('progress-include-photo') || document.getElementById('progress-include-photo').checked;
         var elPhoto = document.getElementById(prefix + '-prog-photo');
         var elPhotoPlc = document.getElementById(prefix + '-prog-photo-placeholder');
+        if (elPhoto && elPhoto.parentElement) {
+          elPhoto.parentElement.classList.toggle('hidden', !includeProgPhoto);
+        }
         if (elPhoto && elPhotoPlc) {
           if (student.photo) {
             elPhoto.src = student.photo;
@@ -22137,7 +22159,11 @@ var currentTimetableClass = 'Class 10';
         if (photoStatus) photoStatus.innerText = serviceCertPhotoOverrides[key] ? 'Custom photo uploaded for certificate' : 'Photo loaded from staff profile';
       } else {
         var initial = (member.name || 'S').trim().charAt(0).toUpperCase();
-        var placeholderHTML = '<div style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#f8fafc; font-size:10px; color:#475569; text-align:center; padding:2px;"><div style="width:34px; height:34px; border-radius:50%; background:#e2e8f0; color:#1e293b; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; margin-bottom:2px;">' + initial + '</div><span style="font-size:8px; font-weight:700; text-transform:uppercase;">Photo</span></div>';
+        var includeSvcPhoto = !document.getElementById('service-cert-include-photo') || document.getElementById('service-cert-include-photo').checked;
+      if (prevPhotoContainer) prevPhotoContainer.classList.toggle('hidden', !includeSvcPhoto);
+      if (printPhotoContainer) printPhotoContainer.classList.toggle('hidden', !includeSvcPhoto);
+
+      var placeholderHTML = '<div style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#f8fafc; font-size:10px; color:#475569; text-align:center; padding:2px;"><div style="width:34px; height:34px; border-radius:50%; background:#e2e8f0; color:#1e293b; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; margin-bottom:2px;">' + initial + '</div><span style="font-size:8px; font-weight:700; text-transform:uppercase;">Photo</span></div>';
         if (prevPhotoContainer) prevPhotoContainer.innerHTML = placeholderHTML;
         if (printPhotoContainer) printPhotoContainer.innerHTML = placeholderHTML;
         if (photoThumb) photoThumb.innerHTML = '<span class="text-amber-300 text-xs"><i class="fa-solid fa-user"></i></span>';
@@ -22594,6 +22620,10 @@ var currentTimetableClass = 'Class 10';
             <div>
               <span class="block font-bold text-slate-800 text-[11px]">Staff Photograph on Certificate</span>
               <span class="text-[10px] text-slate-500" id="service-cert-photo-status">Using saved staff profile photo</span>
+              <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 mt-1 cursor-pointer select-none">
+                <input type="checkbox" id="service-cert-include-photo" checked onchange="updateServiceCertPreview()" class="rounded border-slate-300 text-amber-600 focus:ring-amber-500">
+                <span>With Staff Photo</span>
+              </label>
             </div>
           </div>
           <div class="flex items-center gap-1.5 flex-wrap">
